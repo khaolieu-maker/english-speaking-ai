@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<link rel="manifest" href="/static/manifest.json">
+<meta name="theme-color" content="#2563eb">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Luyện Nói Tiếng Anh</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 760px; margin: 30px auto; padding: 0 16px; background: #f6f7f9; color: #1f2937; }
+    .card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+    select, button, input { padding: 10px 12px; border-radius: 8px; border: 1px solid #d1d5db; font-size: 14px; }
+    button { background: #2563eb; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    button.mic.active { background: #dc2626; }
+    button.secondary { background: #e5e7eb; color: #111827; }
+    #chatBox { height: 380px; overflow-y: auto; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px; background: #fafafa; margin-bottom: 14px; }
+    .msg { margin-bottom: 12px; padding: 10px 12px; border-radius: 10px; max-width: 85%; line-height: 1.5; white-space: pre-wrap; }
+    .user { background: #dbeafe; margin-left: auto; }
+    .ai { background: #f3f4f6; }
+    .input-row { display: flex; gap: 8px; }
+    .input-row input { flex: 1; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>AI Luyện Nói Tiếng Anh Theo Cấp Độ</h2>
+    <div class="controls">
+      <label for="level">Cấp độ:</label>
+      <select id="level">
+        <option value="beginner">1. Không biết gì / Mất gốc</option>
+        <option value="intermediate">2. Trung cấp</option>
+        <option value="advanced">3. Chuyên nghiệp</option>
+      </select>
+      <button id="micBtn" class="mic" type="button">Bắt đầu nói (Mic)</button>
+      <button id="clearBtn" class="secondary" type="button">Xóa hội thoại</button>
+    </div>
+
+    <div id="chatBox"></div>
+
+    <form id="chatForm" class="input-row">
+      <input id="msgInput" type="text" placeholder="Nói vào mic hoặc gõ câu tiếng Anh / tiếng Việt..." autocomplete="off" />
+      <button type="submit">Gửi</button>
+    </form>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById("chatBox");
+    const msgInput = document.getElementById("msgInput");
+    const levelSelect = document.getElementById("level");
+    const micBtn = document.getElementById("micBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const chatForm = document.getElementById("chatForm");
+
+    let history = [];
+
+    function appendMessage(role, text) {
+      const div = document.createElement("div");
+      div.className = `msg ${role}`;
+      div.textContent = text;
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const englishOnly = text.replace(/\([^)]*\)/g, "").trim();
+      const utter = new SpeechSynthesisUtterance(englishOnly || text);
+      utter.lang = "en-US";
+      window.speechSynthesis.speak(utter);
+    }
+
+    async function sendMessage(text) {
+      if (!text.trim()) return;
+      appendMessage("user", text);
+      msgInput.value = "";
+
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: text,
+          level: levelSelect.value,
+          history
+        })
+      });
+
+      const data = await res.json();
+      if (data.error) {
+        appendMessage("ai", "Lỗi: " + data.error);
+        return;
+      }
+
+      appendMessage("ai", data.reply);
+      history.push({ role: "user", text });
+      history.push({ role: "model", text: data.reply });
+      speakText(data.reply);
+    }
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendMessage(msgInput.value);
+    });
+
+    clearBtn.addEventListener("click", () => {
+      history = [];
+      chatBox.innerHTML = "";
+    });
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      const recognition = new SpeechRecognition();
+      recognition.lang = "en-US";
+      recognition.interimResults = false;
+
+      recognition.onstart = () => micBtn.classList.add("active");
+      recognition.onend = () => micBtn.classList.remove("active");
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        sendMessage(transcript);
+      };
+
+      micBtn.addEventListener("click", () => {
+        recognition.start();
+      });
+    } else {
+      micBtn.disabled = true;
+      micBtn.textContent = "Trình duyệt không hỗ trợ Mic";
+    }
+  </script>
+</body>
+</html>
