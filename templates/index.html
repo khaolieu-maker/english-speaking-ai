@@ -7,10 +7,10 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="AI Luyện Nói" />
+  <meta name="apple-mobile-web-app-title" content="kkay English" />
   <link rel="manifest" href="/static/manifest.json" />
   <link rel="apple-touch-icon" href="/static/icon-192.png" />
-  <title>AI Luyện Nói Tiếng Anh</title>
+  <title>kkay — AI Luyện Nói Tiếng Anh</title>
   <style>
     :root {
       --bg-page: #edf3ff;
@@ -49,7 +49,6 @@
       --shadow-card: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
 
-    /* Màu nền & điểm nhấn riêng cho từng chế độ */
     body.mode-chat {
       --bg-page: #edf3ff;
       --mode-accent: #2563eb;
@@ -170,6 +169,348 @@
       }
     }
 
+    /* ==================== LOGO KKAY XUYÊN SUỐT ==================== */
+    .kkay-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      user-select: none;
+    }
+
+    .kkay-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #16a34a 0%, #2563eb 55%, #7c3aed 100%);
+      padding: 2px;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kkay-mark-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kkay-wordmark {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #15803d 0%, #2563eb 55%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1;
+    }
+
+    .kkay-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #2563eb;
+      border: 1px solid #bfdbfe;
+    }
+
+    /* ==================== MÀN 1: CHÀO MỪNG KIỂU DUOLINGO ==================== */
+    .overlay-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%);
+      overflow-y: auto;
+    }
+
+    .overlay-screen.hidden {
+      display: none;
+    }
+
+    .screen-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 28px;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lang-picker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+
+    .lang-picker select {
+      width: auto;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      padding: 2px 4px;
+    }
+
+    .welcome-hero {
+      flex: 1;
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 28px 36px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .welcome-art {
+      position: relative;
+      min-height: 330px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(34, 197, 94, 0.15) 0%, transparent 55%),
+        radial-gradient(circle at 75% 70%, rgba(37, 99, 235, 0.15) 0%, transparent 55%),
+        #f8fbff;
+      border: 1.5px solid var(--border);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .mascot-float {
+      width: 158px;
+      height: 158px;
+      animation: mascotFloat 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 14px 24px rgba(37, 99, 235, 0.16));
+    }
+
+    .cute-pill {
+      position: absolute;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-1 { top: 22px; left: 22px; color: #15803d; background: #f0fdf4; border-color: #bbf7d0; }
+    .pill-2 { top: 28px; right: 22px; color: #1d4ed8; background: #eff6ff; border-color: #bfdbfe; }
+    .pill-3 { bottom: 24px; left: 26px; color: #6d28d9; background: #f5f3ff; border-color: #ddd6fe; }
+    .pill-4 { bottom: 24px; right: 24px; color: #0f766e; background: #f0fdfa; border-color: #99f6e4; }
+
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-9px) scale(1.03); }
+    }
+
+    .welcome-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 22px;
+    }
+
+    .welcome-copy h1 {
+      margin: 0;
+      font-size: clamp(24px, 3.1vw, 33px);
+      line-height: 1.28;
+      font-weight: 800;
+      color: #1e293b;
+      max-width: 460px;
+    }
+
+    .welcome-actions {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-duo-start {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: #22c55e;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #15803d;
+    }
+
+    .btn-duo-start:hover {
+      background: #16a34a;
+    }
+
+    .btn-duo-start:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #15803d;
+    }
+
+    .btn-duo-secondary {
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: #ffffff;
+      color: #2563eb;
+      border: 2px solid #e2e8f0;
+      box-shadow: 0 4px 0 #e2e8f0;
+    }
+
+    .btn-duo-secondary:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    /* ==================== MÀN 2: CHỌN MỤC HỌC SINH ĐỘNG ==================== */
+    .picker-screen {
+      z-index: 25;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(37, 99, 235, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(13, 148, 136, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 75% 88%, rgba(124, 58, 237, 0.12) 0%, transparent 42%),
+        linear-gradient(180deg, #f9fbff 0%, #f1f6ff 100%);
+    }
+
+    .picker-main {
+      flex: 1;
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .picker-heading {
+      text-align: center;
+      max-width: 580px;
+    }
+
+    .picker-heading h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .picker-heading p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .module-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .module-card {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .module-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.1);
+    }
+
+    .module-card.card-chat:hover { border-color: #2563eb; background: #f8fbff; }
+    .module-card.card-vocab:hover { border-color: #0d9488; background: #f4fdf9; }
+    .module-card.card-quiz:hover { border-color: #7c3aed; background: #faf7ff; }
+
+    .module-illustration {
+      width: 102px;
+      height: 102px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .card-chat .module-illustration { background: #eff6ff; border: 1.5px solid #bfdbfe; }
+    .card-vocab .module-illustration { background: #f0fdfa; border: 1.5px solid #99f6e4; }
+    .card-quiz .module-illustration { background: #f5f3ff; border: 1.5px solid #ddd6fe; }
+
+    .module-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .module-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .module-cta {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .card-chat .module-cta { background: #2563eb; }
+    .card-vocab .module-cta { background: #0d9488; }
+    .card-quiz .module-cta { background: #7c3aed; }
+
+    /* ==================== HEADER PHÂN MỤC TRONG APP ==================== */
     .app-header {
       padding: 14px 18px;
       border-bottom: 1px solid var(--border);
@@ -193,12 +534,18 @@
     .title-group {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
+    }
+
+    .mode-status-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .badge-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--mode-accent);
       box-shadow: 0 0 0 4px var(--mode-glow);
@@ -206,18 +553,24 @@
       transition: background-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    h2 {
+    .header-mode-title {
       margin: 0;
-      font-size: 17.5px;
+      font-size: 15px;
       font-weight: 700;
-      letter-spacing: -0.015em;
       color: var(--text);
     }
 
     .subtitle {
-      margin: 2px 0 0;
-      font-size: 12px;
+      margin: 1px 0 0;
+      font-size: 11.5px;
       color: var(--muted);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .stats-bar {
@@ -237,22 +590,22 @@
       color: var(--text);
     }
 
-    .stat-pill.ok {
-      background: #dcfce7;
-      border-color: #86efac;
-      color: #166534;
+    .stat-pill.ok { background: #dcfce7; border-color: #86efac; color: #166534; }
+    .stat-pill.bad { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+    .stat-pill.streak { background: var(--mode-soft); border-color: var(--mode-border); color: var(--mode-accent-hover); }
+
+    .nav-chip-btn {
+      padding: 5px 11px;
+      font-size: 11.5px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
     }
 
-    .stat-pill.bad {
-      background: #fee2e2;
-      border-color: #fca5a5;
-      color: #991b1b;
-    }
-
-    .stat-pill.streak {
-      background: var(--mode-soft);
-      border-color: var(--mode-border);
-      color: var(--mode-accent-hover);
+    .nav-chip-btn:hover {
+      background: var(--surface-muted);
+      color: var(--text);
     }
 
     .section-block {
@@ -470,7 +823,6 @@
       100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
     }
 
-    /* ==================== VÙNG NỘI DUNG THEO CHẾ ĐỘ ==================== */
     #chatBox {
       flex: 1;
       overflow-y: auto;
@@ -531,7 +883,6 @@
       box-shadow: var(--shadow-card);
     }
 
-    /* Thẻ tương tác trực tiếp khi làm Điền chỗ trống (không cần gõ khung chat) */
     .quiz-stage {
       width: 100%;
       max-width: 100%;
@@ -760,6 +1111,28 @@
       outline: none;
     }
 
+    @media (max-width: 860px) {
+      .module-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .welcome-hero {
+        grid-template-columns: 1fr;
+        padding: 16px 20px 32px;
+        gap: 24px;
+      }
+
+      .welcome-art {
+        min-height: 230px;
+      }
+
+      .screen-topbar {
+        padding: 14px 20px;
+      }
+    }
+
     @media (max-width: 600px) {
       body {
         padding: 0;
@@ -776,10 +1149,6 @@
       .app-header {
         padding: 12px;
         gap: 9px;
-      }
-
-      h2 {
-        font-size: 16px;
       }
 
       .mode-tab {
@@ -807,23 +1176,200 @@
   </style>
 </head>
 <body class="mode-chat">
+  <!-- MÀN 1: CHÀO MỪNG KIỂU DUOLINGO -->
+  <section id="welcomeScreen" class="overlay-screen" aria-label="Màn hình chào mừng kkay">
+    <div class="screen-topbar">
+      <div class="kkay-logo">
+        <span class="kkay-mark" aria-hidden="true">
+          <span class="kkay-mark-inner">
+            <svg viewBox="0 0 36 36" width="26" height="26" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 13 L5 5 L15 10 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M28 13 L31 5 L21 10 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="18" cy="20" r="11" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>
+              <circle cx="14.5" cy="19" r="1.8" fill="#0f172a"/>
+              <circle cx="21.5" cy="19" r="1.8" fill="#0f172a"/>
+              <path d="M14.5 23.5 Q18 26.5 21.5 23.5" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </span>
+        <span class="kkay-wordmark">kkay</span>
+        <span class="kkay-tag">English AI</span>
+      </div>
+
+      <div class="lang-picker">
+        <span>GIỌNG ĐỌC:</span>
+        <select id="welcomeVoiceSelect" aria-label="Chọn giọng đọc tiếng Anh">
+          <option value="en-US">TIẾNG ANH (MỸ)</option>
+          <option value="en-GB">TIẾNG ANH (ANH)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="welcome-hero">
+      <div class="welcome-art">
+        <span class="cute-pill pill-1">Mèo bạn đồng hành</span>
+        <span class="cute-pill pill-2">Luyện phản xạ nói</span>
+        <span class="cute-pill pill-3">Trắc nghiệm xanh/đỏ</span>
+        <span class="cute-pill pill-4">Nghe 0.8x &amp; 1.0x</span>
+
+        <div class="mascot-float" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <path d="M28 45 L19 16 L48 32 Z" fill="#fde68a" stroke="#b45309" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M31 41 L24 22 L43 32 Z" fill="#fca5a5"/>
+            <path d="M92 45 L101 16 L72 32 Z" fill="#fde68a" stroke="#b45309" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M89 41 L96 22 L77 32 Z" fill="#fca5a5"/>
+            <ellipse cx="60" cy="66" rx="36" ry="30" fill="#fffbeb" stroke="#b45309" stroke-width="3.2"/>
+            <circle cx="47" cy="62" r="5.5" fill="#1e293b"/>
+            <circle cx="48.8" cy="60.3" r="1.8" fill="#ffffff"/>
+            <circle cx="73" cy="62" r="5.5" fill="#1e293b"/>
+            <circle cx="74.8" cy="60.3" r="1.8" fill="#ffffff"/>
+            <polygon points="60,69 55,75 65,75" fill="#fb7185"/>
+            <path d="M60 75 Q54 81 49 77 M60 75 Q66 81 71 77" fill="none" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse cx="38" cy="72" rx="5.5" ry="3.5" fill="#fda4af" opacity="0.65"/>
+            <ellipse cx="82" cy="72" rx="5.5" ry="3.5" fill="#fda4af" opacity="0.65"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="welcome-copy">
+        <h1>Học nói, từ vựng và phản xạ tiếng Anh cùng kkay theo cách vui nhất!</h1>
+        <div class="welcome-actions">
+          <button id="startLearningBtn" type="button" class="btn-duo-start">Bắt đầu học</button>
+          <button id="continueLearningBtn" type="button" class="btn-duo-secondary">Vào thẳng mục học</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÀN 2: CHỌN MỤC HỌC SINH ĐỘNG -->
+  <section id="modulePickerScreen" class="overlay-screen picker-screen hidden" aria-label="Chọn mục học">
+    <div class="screen-topbar">
+      <div class="kkay-logo">
+        <span class="kkay-mark" aria-hidden="true">
+          <span class="kkay-mark-inner">
+            <svg viewBox="0 0 36 36" width="26" height="26" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 13 L5 5 L15 10 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M28 13 L31 5 L21 10 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="18" cy="20" r="11" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>
+              <circle cx="14.5" cy="19" r="1.8" fill="#0f172a"/>
+              <circle cx="21.5" cy="19" r="1.8" fill="#0f172a"/>
+              <path d="M14.5 23.5 Q18 26.5 21.5 23.5" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </span>
+        <span class="kkay-wordmark">kkay</span>
+        <span class="kkay-tag">Chọn mục học</span>
+      </div>
+
+      <button id="backToWelcomeBtn" type="button" class="nav-chip-btn">Màn chào mừng</button>
+    </div>
+
+    <div class="picker-main">
+      <div class="picker-heading">
+        <h1>Hôm nay bạn muốn luyện gì cùng kkay?</h1>
+        <p>Mỗi mục học có màu sắc và không gian riêng giúp bạn tập trung và ghi nhớ tự nhiên hơn.</p>
+      </div>
+
+      <div class="module-grid">
+        <button type="button" class="module-card card-chat" data-select-mode="chat">
+          <div class="module-illustration" aria-hidden="true">
+            <svg viewBox="0 0 96 96" width="76" height="76" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="48" cy="50" r="30" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+              <path d="M24 30 L18 12 L36 22 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M72 30 L78 12 L60 22 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="38" cy="48" r="4" fill="#1e3a8a"/>
+              <circle cx="58" cy="48" r="4" fill="#1e3a8a"/>
+              <path d="M40 58 Q48 65 56 58" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>
+              <rect x="64" y="14" width="22" height="15" rx="6" fill="#2563eb"/>
+              <circle cx="71" cy="21.5" r="1.5" fill="#ffffff"/>
+              <circle cx="75" cy="21.5" r="1.5" fill="#ffffff"/>
+              <circle cx="79" cy="21.5" r="1.5" fill="#ffffff"/>
+            </svg>
+          </div>
+          <h3 class="module-title">Luyện nói AI</h3>
+          <p class="module-desc">Trò chuyện phản xạ bằng giọng nói hoặc gõ phím, được sửa câu tự nhiên theo cấp độ.</p>
+          <span class="module-cta">Vào luyện nói</span>
+        </button>
+
+        <button type="button" class="module-card card-vocab" data-select-mode="vocab">
+          <div class="module-illustration" aria-hidden="true">
+            <svg viewBox="0 0 96 96" width="76" height="76" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="48" cy="52" r="29" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/>
+              <path d="M25 32 L20 14 L36 24 Z" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M71 32 L76 14 L60 24 Z" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="39" cy="50" r="3.8" fill="#134e4a"/>
+              <circle cx="57" cy="50" r="3.8" fill="#134e4a"/>
+              <path d="M42 59 Q48 64 54 59" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="14" y="14" width="22" height="14" rx="5" fill="#0d9488"/>
+              <path d="M18 19 H32 M18 23 H28" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="module-title">Từ vựng chủ đề</h3>
+          <p class="module-desc">Học từ vựng &amp; cụm từ theo chủ đề yêu thích, có nút nghe phát âm từng mục rõ ràng.</p>
+          <span class="module-cta">Học từ vựng</span>
+        </button>
+
+        <button type="button" class="module-card card-quiz" data-select-mode="fill_blank">
+          <div class="module-illustration" aria-hidden="true">
+            <svg viewBox="0 0 96 96" width="76" height="76" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="48" cy="52" r="29" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+              <path d="M25 32 L20 14 L36 24 Z" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M71 32 L76 14 L60 24 Z" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="39" cy="50" r="3.8" fill="#4c1d95"/>
+              <circle cx="57" cy="50" r="3.8" fill="#4c1d95"/>
+              <circle cx="48" cy="59" r="3.5" fill="#a855f7"/>
+              <circle cx="76" cy="20" r="10" fill="#22c55e"/>
+              <path d="M72 20 L75 23 L81 17" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="module-title">Điền chỗ trống</h3>
+          <p class="module-desc">Bấm chọn trực tiếp đáp án trên thẻ bài tập — đúng nền xanh, sai nền đỏ, đếm chuỗi liên tiếp.</p>
+          <span class="module-cta">Làm bài tập</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LỚP MÈO NGẪU NHIÊN TRÊN NỀN -->
   <div id="catLayer" class="cat-layer" aria-hidden="true"></div>
 
+  <!-- MÀN 3: KHÔNG GIAN HỌC CHÍNH -->
   <div class="app-shell">
     <div class="app-header">
       <div class="title-row">
         <div class="title-group">
-          <span class="badge-dot" aria-hidden="true"></span>
-          <div>
-            <h2>AI Luyện Nói Tiếng Anh</h2>
-            <p class="subtitle" id="modeHint">Luyện phản xạ giao tiếp tiếng Anh theo cấp độ</p>
+          <div class="kkay-logo">
+            <span class="kkay-mark" aria-hidden="true">
+              <span class="kkay-mark-inner">
+                <svg viewBox="0 0 36 36" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 13 L5 5 L15 10 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M28 13 L31 5 L21 10 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+                  <circle cx="18" cy="20" r="11" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>
+                  <circle cx="14.5" cy="19" r="1.8" fill="#0f172a"/>
+                  <circle cx="21.5" cy="19" r="1.8" fill="#0f172a"/>
+                  <path d="M14.5 23.5 Q18 26.5 21.5 23.5" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </span>
+            <span class="kkay-wordmark">kkay</span>
+          </div>
+
+          <div class="mode-status-wrap">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <div>
+              <h2 id="headerModeTitle" class="header-mode-title">Luyện nói AI</h2>
+              <p class="subtitle" id="modeHint">Luyện phản xạ giao tiếp tiếng Anh theo cấp độ</p>
+            </div>
           </div>
         </div>
 
-        <div class="stats-bar" aria-label="Thống kê luyện tập">
-          <span id="statCorrect" class="stat-pill ok">Đúng: 0</span>
-          <span id="statWrong" class="stat-pill bad">Sai: 0</span>
-          <span id="statStreak" class="stat-pill streak">Chuỗi: 0</span>
+        <div class="header-right">
+          <div class="stats-bar" aria-label="Thống kê luyện tập">
+            <span id="statCorrect" class="stat-pill ok">Đúng: 0</span>
+            <span id="statWrong" class="stat-pill bad">Sai: 0</span>
+            <span id="statStreak" class="stat-pill streak">Chuỗi: 0</span>
+          </div>
+          <button id="openPickerBtn" type="button" class="nav-chip-btn">Mục học</button>
         </div>
       </div>
 
@@ -891,7 +1437,16 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "ai_english_pwa_state_v2";
+    const STORAGE_KEY = "kkay_english_pwa_state_v1";
+
+    const welcomeScreen = document.getElementById("welcomeScreen");
+    const modulePickerScreen = document.getElementById("modulePickerScreen");
+    const welcomeVoiceSelect = document.getElementById("welcomeVoiceSelect");
+    const startLearningBtn = document.getElementById("startLearningBtn");
+    const continueLearningBtn = document.getElementById("continueLearningBtn");
+    const backToWelcomeBtn = document.getElementById("backToWelcomeBtn");
+    const openPickerBtn = document.getElementById("openPickerBtn");
+    const moduleCards = document.querySelectorAll(".module-card");
 
     const chatBox = document.getElementById("chatBox");
     const composerBar = document.getElementById("composerBar");
@@ -906,6 +1461,7 @@
     const topicBar = document.getElementById("topicBar");
     const topicInput = document.getElementById("topicInput");
     const generateBtn = document.getElementById("generateBtn");
+    const headerModeTitle = document.getElementById("headerModeTitle");
     const modeHint = document.getElementById("modeHint");
     const modeTabs = document.querySelectorAll(".mode-tab");
     const topicChips = document.querySelectorAll(".chip");
@@ -915,6 +1471,7 @@
     const statStreak = document.getElementById("statStreak");
 
     let currentMode = "chat";
+    let screenStage = "welcome"; // "welcome" | "picker" | "app"
     let histories = {
       chat: [],
       vocab: [],
@@ -930,32 +1487,50 @@
     const MODE_CONFIG = {
       chat: {
         bodyClass: "mode-chat",
+        title: "Luyện nói AI",
         hint: "Luyện phản xạ giao tiếp tiếng Anh theo cấp độ (Tông Xanh Dương)",
         placeholder: "Nói vào mic hoặc gõ câu tiếng Anh / tiếng Việt...",
-        welcome: "Chào bạn! Chọn cấp độ rồi bấm Mic hoặc gõ tin nhắn để bắt đầu luyện nói tiếng Anh nhé."
+        welcome: "Chào bạn! Mình là kkay. Chọn cấp độ rồi bấm Mic hoặc gõ tin nhắn để bắt đầu luyện nói nhé."
       },
       vocab: {
         bodyClass: "mode-vocab",
+        title: "Từ vựng chủ đề",
         hint: "Học từ mới & cụm từ theo chủ đề — bấm Tạo bài mới để lấy bộ từ (Tông Ngọc Lam)",
         placeholder: "Hỏi thêm nghĩa hoặc cách dùng một từ vừa học...",
-        welcome: "Chọn hoặc nhập chủ đề rồi bấm 'Tạo bài mới' để học từ vựng theo chủ đề nhé."
+        welcome: "Chọn hoặc nhập chủ đề rồi bấm 'Tạo bài mới' để học từ vựng cùng kkay nhé."
       },
       fill_blank: {
         bodyClass: "mode-fill_blank",
+        title: "Điền chỗ trống",
         hint: "Bấm chọn trực tiếp đáp án — đúng nền xanh, sai nền đỏ (Tông Tím Oải Hương)",
         placeholder: "Gõ đáp án...",
         welcome: "Chọn chủ đề và bấm 'Tạo bài mới' để bắt đầu làm câu điền vào chỗ trống."
       }
     };
 
+    function applyScreenStage() {
+      welcomeScreen.classList.toggle("hidden", screenStage !== "welcome");
+      modulePickerScreen.classList.toggle("hidden", screenStage !== "picker");
+      saveState();
+    }
+
+    function syncVoiceSelects(source) {
+      if (source === "welcome") {
+        voiceLangSelect.value = welcomeVoiceSelect.value;
+      } else {
+        welcomeVoiceSelect.value = voiceLangSelect.value;
+      }
+      saveState();
+    }
+
     function applyModeTheme() {
       const cfg = MODE_CONFIG[currentMode] || MODE_CONFIG.chat;
       document.body.classList.remove("mode-chat", "mode-vocab", "mode-fill_blank");
       document.body.classList.add(cfg.bodyClass);
+      headerModeTitle.textContent = cfg.title;
       modeHint.textContent = cfg.hint;
       msgInput.placeholder = cfg.placeholder;
       topicBar.classList.toggle("visible", currentMode !== "chat");
-      // Ở chế độ Điền chỗ trống, ẩn khung nhập chat để tập trung bấm chọn đáp án trực tiếp
       composerBar.classList.toggle("hidden-for-quiz", currentMode === "fill_blank");
       modeTabs.forEach((t) => {
         t.classList.toggle("active", t.dataset.mode === currentMode);
@@ -966,6 +1541,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           currentMode,
+          screenStage,
           level: levelSelect.value,
           voiceLang: voiceLangSelect.value,
           speechRate: speechRateSelect.value,
@@ -984,8 +1560,14 @@
         if (parsed.currentMode && MODE_CONFIG[parsed.currentMode]) {
           currentMode = parsed.currentMode;
         }
+        if (["welcome", "picker", "app"].includes(parsed.screenStage)) {
+          screenStage = parsed.screenStage;
+        }
         if (parsed.level) levelSelect.value = parsed.level;
-        if (parsed.voiceLang) voiceLangSelect.value = parsed.voiceLang;
+        if (parsed.voiceLang) {
+          voiceLangSelect.value = parsed.voiceLang;
+          welcomeVoiceSelect.value = parsed.voiceLang;
+        }
         if (parsed.speechRate) speechRateSelect.value = parsed.speechRate;
         if (typeof parsed.topic === "string" && parsed.topic.trim()) {
           topicInput.value = parsed.topic;
@@ -1121,7 +1703,7 @@
 
       const badge = document.createElement("div");
       badge.className = "quiz-badge";
-      badge.textContent = "Trắc nghiệm điền chỗ trống — Bấm trực tiếp vào đáp án";
+      badge.textContent = "kkay Quiz — Bấm trực tiếp vào đáp án";
       stage.appendChild(badge);
 
       const qText = document.createElement("div");
@@ -1162,8 +1744,7 @@
           sendMessage(opt.label, {
             showUserBubble: false,
             autoSpeak: false,
-            sourceChoiceBtn: btn,
-            quizTarget: { stage, banner, feedbackBox }
+            sourceChoiceBtn: btn
           });
         });
         choiceWrap.appendChild(btn);
@@ -1470,6 +2051,41 @@
       }, parseFloat(dur) * 1000);
     }
 
+    startLearningBtn.addEventListener("click", () => {
+      screenStage = "picker";
+      applyScreenStage();
+    });
+
+    continueLearningBtn.addEventListener("click", () => {
+      screenStage = "app";
+      applyScreenStage();
+    });
+
+    backToWelcomeBtn.addEventListener("click", () => {
+      screenStage = "welcome";
+      applyScreenStage();
+    });
+
+    openPickerBtn.addEventListener("click", () => {
+      screenStage = "picker";
+      applyScreenStage();
+    });
+
+    moduleCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const chosenMode = card.dataset.selectMode;
+        if (chosenMode && MODE_CONFIG[chosenMode]) {
+          currentMode = chosenMode;
+          screenStage = "app";
+          applyScreenStage();
+          renderModeWelcome();
+        }
+      });
+    });
+
+    welcomeVoiceSelect.addEventListener("change", () => syncVoiceSelects("welcome"));
+    voiceLangSelect.addEventListener("change", () => syncVoiceSelects("header"));
+
     modeTabs.forEach((tab) => {
       tab.addEventListener("click", () => {
         currentMode = tab.dataset.mode;
@@ -1477,7 +2093,7 @@
       });
     });
 
-    [levelSelect, voiceLangSelect, speechRateSelect, topicInput].forEach((el) => {
+    [levelSelect, speechRateSelect, topicInput].forEach((el) => {
       el.addEventListener("change", saveState);
     });
 
@@ -1549,6 +2165,7 @@
     loadState();
     updateStatsUI();
     renderModeWelcome();
+    applyScreenStage();
   </script>
 </body>
 </html>
