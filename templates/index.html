@@ -345,8 +345,97 @@
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
+    .choice-options {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      white-space: normal;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      font-size: 13.5px;
+      line-height: 1.4;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background: #eff6ff;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .choice-btn.selected-correct {
+      opacity: 1 !important;
+      background: var(--correct-bg) !important;
+      color: var(--correct-text) !important;
+      border: 1.5px solid var(--correct-border) !important;
+    }
+
+    .choice-btn.selected-wrong {
+      opacity: 1 !important;
+      background: var(--wrong-bg) !important;
+      color: var(--wrong-text) !important;
+      border: 1.5px solid var(--wrong-border) !important;
+    }
+
+    .inline-speak-list {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .inline-speak-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 12.5px;
+    }
+
+    .inline-speak-text {
+      color: var(--text);
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .mini-speak-btn {
+      padding: 4px 9px;
+      font-size: 11.5px;
+      border-radius: 7px;
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      flex-shrink: 0;
+    }
+
+    .mini-speak-btn:hover {
+      background: #dbeafe;
+    }
+
+    .msg-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
     .speak-btn {
-      margin-top: 8px;
+      margin-top: 0;
       padding: 5px 10px;
       font-size: 12px;
       border-radius: 8px;
@@ -519,8 +608,8 @@
         welcome: "Chọn hoặc nhập chủ đề rồi bấm 'Tạo bài mới' để học từ vựng theo chủ đề nhé."
       },
       fill_blank: {
-        hint: "Điền từ vào chỗ trống — đúng nền xanh, sai nền đỏ",
-        placeholder: "Nhập đáp án điền vào chỗ trống (VD: A hoặc từ tiếng Anh)...",
+        hint: "Bấm chọn đáp án điền chỗ trống — đúng nền xanh, sai nền đỏ",
+        placeholder: "Bấm chọn đáp án phía trên hoặc gõ đáp án...",
         welcome: "Chọn chủ đề và bấm 'Tạo bài mới' để bắt đầu làm câu điền vào chỗ trống."
       }
     };
@@ -536,13 +625,69 @@
       return { verdict, cleanReply };
     }
 
+    function extractEnglishSpeech(rawLine) {
+      let s = (rawLine || "").trim();
+      s = s.replace(/\([^)]*\)/g, " ");
+      s = s.replace(/^\d+\.\s*/, "").replace(/^Ví dụ:\s*/i, "").replace(/^Câu hoàn chỉnh:\s*/i, "");
+      const dashParts = s.split(/\s+-\s+/);
+      if (dashParts.length > 1) {
+        const hasVietnamese = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+        const englishParts = [];
+        for (const part of dashParts) {
+          if (hasVietnamese.test(part)) break;
+          englishParts.push(part.trim());
+        }
+        if (englishParts.length > 0) {
+          s = englishParts.join(" ");
+        }
+      }
+      return s.replace(/\s+/g, " ").trim();
+    }
+
     function speakText(text) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
-      const englishOnly = text.replace(/\([^)]*\)/g, "").trim();
+      const englishOnly = extractEnglishSpeech(text);
       const utter = new SpeechSynthesisUtterance(englishOnly || text);
       utter.lang = "en-US";
       window.speechSynthesis.speak(utter);
+    }
+
+    function getExtractableEnglishLines(fullText) {
+      const lines = (fullText || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const items = [];
+      for (const line of lines) {
+        const isVocabEntry = /^\d+\.\s+/.test(line);
+        const isExampleLine = /^(Ví dụ|Câu hoàn chỉnh):\s*/i.test(line);
+        const hasBlankLine = /_{3,}/.test(line);
+        if (isVocabEntry || isExampleLine || hasBlankLine) {
+          const speechText = extractEnglishSpeech(line);
+          if (speechText && /[a-zA-Z]{2,}/.test(speechText)) {
+            items.push({
+              label: line.replace(/^\d+\.\s*/, "").replace(/^(Ví dụ|Câu hoàn chỉnh):\s*/i, "").trim(),
+              speech: speechText
+            });
+          }
+        }
+      }
+      return items;
+    }
+
+    function extractChoices(fullText) {
+      const lines = (fullText || "").split(/\r?\n/);
+      const choices = [];
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        const match = line.match(/^([A-D])\.\s*(.+)$/);
+        if (match) {
+          choices.push({
+            key: match[1].toUpperCase(),
+            value: match[2].trim(),
+            label: `${match[1].toUpperCase()}. ${match[2].trim()}`
+          });
+        }
+      }
+      return choices;
     }
 
     function appendMessage(role, text, verdict = null) {
@@ -557,12 +702,74 @@
       div.appendChild(textNode);
 
       if (role === "ai") {
+        if (currentMode === "fill_blank") {
+          const choices = extractChoices(text);
+          if (choices.length > 0) {
+            const choiceWrap = document.createElement("div");
+            choiceWrap.className = "choice-options";
+
+            choices.forEach((opt) => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "choice-btn";
+              btn.textContent = opt.label;
+              btn.dataset.choiceKey = opt.key;
+              btn.addEventListener("click", () => {
+                if (btn.disabled) return;
+                choiceWrap.querySelectorAll(".choice-btn").forEach((b) => {
+                  b.disabled = true;
+                });
+                sendMessage(opt.label, {
+                  showUserBubble: true,
+                  autoSpeak: false,
+                  sourceChoiceBtn: btn
+                });
+              });
+              choiceWrap.appendChild(btn);
+            });
+
+            div.appendChild(choiceWrap);
+          }
+        }
+
+        const englishItems = getExtractableEnglishLines(text);
+        if (englishItems.length > 0) {
+          const listWrap = document.createElement("div");
+          listWrap.className = "inline-speak-list";
+
+          englishItems.forEach((item) => {
+            const row = document.createElement("div");
+            row.className = "inline-speak-item";
+
+            const labelEl = document.createElement("span");
+            labelEl.className = "inline-speak-text";
+            labelEl.textContent = item.label;
+
+            const miniBtn = document.createElement("button");
+            miniBtn.type = "button";
+            miniBtn.className = "mini-speak-btn";
+            miniBtn.textContent = "Nghe";
+            miniBtn.addEventListener("click", () => speakText(item.speech));
+
+            row.appendChild(labelEl);
+            row.appendChild(miniBtn);
+            listWrap.appendChild(row);
+          });
+
+          div.appendChild(listWrap);
+        }
+
+        const actionsWrap = document.createElement("div");
+        actionsWrap.className = "msg-actions";
+
         const speakBtn = document.createElement("button");
         speakBtn.type = "button";
         speakBtn.className = "speak-btn";
         speakBtn.textContent = "Nghe đọc";
         speakBtn.addEventListener("click", () => speakText(text));
-        div.appendChild(speakBtn);
+        actionsWrap.appendChild(speakBtn);
+
+        div.appendChild(actionsWrap);
       }
 
       chatBox.appendChild(div);
@@ -587,7 +794,7 @@
       }
     }
 
-    async function sendMessage(text, { showUserBubble = true, autoSpeak = true } = {}) {
+    async function sendMessage(text, { showUserBubble = true, autoSpeak = true, sourceChoiceBtn = null } = {}) {
       const cleanText = (text || "").trim();
       const topic = (topicInput.value || "Giao tiếp hàng ngày").trim();
 
@@ -625,6 +832,9 @@
 
         if (userBubble && verdict) {
           userBubble.classList.add(verdict);
+        }
+        if (sourceChoiceBtn && verdict) {
+          sourceChoiceBtn.classList.add(verdict === "correct" ? "selected-correct" : "selected-wrong");
         }
 
         appendMessage("ai", cleanReply);
