@@ -13,15 +13,16 @@
   <title>AI Luyện Nói Tiếng Anh</title>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
+      --bg-page: #eef4ff;
+      --surface: rgba(255, 255, 255, 0.94);
       --surface-subtle: #f8fafc;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
-      --user-bg: #2563eb;
+      --primary-soft: #eff6ff;
+      --user-bg: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
       --user-text: #ffffff;
       --correct-bg: #dcfce7;
       --correct-border: #22c55e;
@@ -32,9 +33,9 @@
       --ai-bg: #ffffff;
       --ai-border: #e2e8f0;
       --danger: #dc2626;
-      --radius-lg: 18px;
+      --radius-lg: 20px;
       --radius-md: 12px;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --shadow: 0 18px 42px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(37, 99, 235, 0.05);
     }
 
     * {
@@ -49,11 +50,11 @@
       display: flex;
       justify-content: center;
       padding: 16px;
-      background-color: #eef4ff;
+      background-color: var(--bg-page);
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.20) 0%, transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(14, 165, 233, 0.16) 0%, transparent 38%),
-        radial-gradient(circle at 75% 88%, rgba(99, 102, 241, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 88% 16%, rgba(14, 165, 233, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 78% 88%, rgba(99, 102, 241, 0.12) 0%, transparent 45%),
         linear-gradient(160deg, #f8fbff 0%, #eef3fb 55%, #e6eefb 100%);
       background-attachment: fixed;
     }
@@ -73,14 +74,12 @@
       max-width: 820px;
       height: calc(100dvh - 32px);
       min-height: 540px;
-      background: rgba(255, 255, 255, 0.92);
+      background: var(--surface);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       border-radius: var(--radius-lg);
-      box-shadow:
-        0 20px 45px rgba(15, 23, 42, 0.08),
-        0 2px 8px rgba(37, 99, 235, 0.05);
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -89,8 +88,8 @@
     .random-cat {
       position: absolute;
       opacity: 0;
-      filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.08));
-      animation: catFloat var(--dur, 7s) ease-in-out infinite;
+      filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.06));
+      animation: catFloat var(--dur, 8s) ease-in-out infinite;
       will-change: transform, opacity;
     }
 
@@ -100,14 +99,14 @@
         transform: translate3d(0, 10px, 0) rotate(var(--rot, 0deg)) scale(0.92);
       }
       18% {
-        opacity: var(--max-op, 0.42);
+        opacity: var(--max-op, 0.24);
       }
       50% {
-        opacity: var(--max-op, 0.42);
-        transform: translate3d(var(--drift-x, 8px), var(--drift-y, -10px), 0) rotate(calc(var(--rot, 0deg) + 4deg)) scale(1);
+        opacity: var(--max-op, 0.24);
+        transform: translate3d(var(--drift-x, 8px), var(--drift-y, -10px), 0) rotate(calc(var(--rot, 0deg) + 3deg)) scale(1);
       }
       85% {
-        opacity: var(--max-op, 0.42);
+        opacity: var(--max-op, 0.24);
       }
       100% {
         opacity: 0;
@@ -118,8 +117,7 @@
     .app-header {
       padding: 14px 18px;
       border-bottom: 1px solid var(--border);
-      background:
-        linear-gradient(180deg, rgba(239, 246, 255, 0.88) 0%, rgba(255, 255, 255, 0.96) 100%);
+      background: linear-gradient(180deg, rgba(239, 246, 255, 0.9) 0%, rgba(255, 255, 255, 0.98) 100%);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -129,7 +127,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .title-group {
@@ -143,7 +142,7 @@
       height: 10px;
       border-radius: 50%;
       background: #16a34a;
-      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.15);
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.16);
       flex-shrink: 0;
     }
 
@@ -158,6 +157,41 @@
       margin: 2px 0 0;
       font-size: 12px;
       color: var(--muted);
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .stat-pill.ok {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    .stat-pill.bad {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
+    .stat-pill.streak {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
     }
 
     .mode-tabs {
@@ -179,10 +213,15 @@
       font-weight: 600;
     }
 
+    .mode-tab:hover:not(.active) {
+      color: var(--text);
+      background: #ffffff;
+    }
+
     .mode-tab.active {
       background: var(--primary);
       color: #ffffff;
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.24);
     }
 
     .controls {
@@ -197,15 +236,20 @@
       align-items: center;
       gap: 6px;
       flex: 1;
-      min-width: 185px;
+      min-width: 155px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 3px 10px;
+      padding: 3px 9px;
+    }
+
+    .select-box.compact {
+      flex: 0 1 auto;
+      min-width: 108px;
     }
 
     .select-box label {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--muted);
       white-space: nowrap;
@@ -216,7 +260,7 @@
       border: none;
       background: transparent;
       color: var(--text);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       padding: 6px 2px;
       outline: none;
@@ -268,7 +312,7 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
-      background: #eff6ff;
+      background: var(--primary-soft);
       color: var(--primary);
       border: 1px solid #bfdbfe;
     }
@@ -284,7 +328,7 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -304,6 +348,7 @@
     .btn-primary {
       background: var(--primary);
       color: #ffffff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.2);
     }
 
     .btn-primary:hover:not(:disabled) {
@@ -311,7 +356,7 @@
     }
 
     button.mic {
-      background: #eff6ff;
+      background: var(--primary-soft);
       color: var(--primary);
       border: 1px solid #bfdbfe;
     }
@@ -350,7 +395,7 @@
       background-color: #f4f7fc;
       background-image:
         radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.05) 0%, transparent 55%),
-        radial-gradient(rgba(148, 163, 184, 0.28) 1px, transparent 1px);
+        radial-gradient(rgba(148, 163, 184, 0.26) 1px, transparent 1px);
       background-size: 100% 100%, 18px 18px;
       display: flex;
       flex-direction: column;
@@ -359,7 +404,7 @@
     }
 
     .msg {
-      padding: 12px 15px;
+      padding: 13px 16px;
       border-radius: 16px;
       max-width: 85%;
       line-height: 1.55;
@@ -373,7 +418,7 @@
       color: var(--user-text);
       margin-left: auto;
       border-bottom-right-radius: 5px;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
     }
 
     .msg.user.correct {
@@ -396,7 +441,7 @@
       margin-right: auto;
       border: 1px solid var(--ai-border);
       border-bottom-left-radius: 5px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
     }
 
     .choice-options {
@@ -502,6 +547,19 @@
       background: #e2e8f0;
     }
 
+    .next-q-btn {
+      padding: 5px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+    }
+
+    .next-q-btn:hover {
+      background: #dbeafe;
+    }
+
     .composer {
       padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
       border-top: 1px solid var(--border);
@@ -534,7 +592,7 @@
     @media (max-width: 600px) {
       body {
         padding: 0;
-        background: var(--surface);
+        background: #ffffff;
       }
 
       .app-shell {
@@ -585,6 +643,12 @@
             <p class="subtitle" id="modeHint">Luyện phản xạ giao tiếp tiếng Anh theo cấp độ</p>
           </div>
         </div>
+
+        <div class="stats-bar" aria-label="Thống kê luyện tập">
+          <span id="statCorrect" class="stat-pill ok">Đúng: 0</span>
+          <span id="statWrong" class="stat-pill bad">Sai: 0</span>
+          <span id="statStreak" class="stat-pill streak">Chuỗi: 0</span>
+        </div>
       </div>
 
       <div class="mode-tabs" role="tablist">
@@ -602,6 +666,23 @@
             <option value="advanced">3. Chuyên nghiệp</option>
           </select>
         </div>
+
+        <div class="select-box compact">
+          <label for="voiceLang">Giọng:</label>
+          <select id="voiceLang">
+            <option value="en-US">Mỹ (US)</option>
+            <option value="en-GB">Anh (UK)</option>
+          </select>
+        </div>
+
+        <div class="select-box compact">
+          <label for="speechRate">Tốc độ:</label>
+          <select id="speechRate">
+            <option value="1">1.0x</option>
+            <option value="0.8">0.8x Chậm</option>
+          </select>
+        </div>
+
         <button id="micBtn" class="mic" type="button">Mic</button>
         <button id="clearBtn" class="secondary" type="button">Xóa</button>
       </div>
@@ -631,10 +712,14 @@
   </div>
 
   <script>
+    const STORAGE_KEY = "ai_english_pwa_state_v1";
+
     const chatBox = document.getElementById("chatBox");
     const msgInput = document.getElementById("msgInput");
     const sendBtn = document.getElementById("sendBtn");
     const levelSelect = document.getElementById("level");
+    const voiceLangSelect = document.getElementById("voiceLang");
+    const speechRateSelect = document.getElementById("speechRate");
     const micBtn = document.getElementById("micBtn");
     const clearBtn = document.getElementById("clearBtn");
     const chatForm = document.getElementById("chatForm");
@@ -645,12 +730,20 @@
     const modeTabs = document.querySelectorAll(".mode-tab");
     const topicChips = document.querySelectorAll(".chip");
     const catLayer = document.getElementById("catLayer");
+    const statCorrect = document.getElementById("statCorrect");
+    const statWrong = document.getElementById("statWrong");
+    const statStreak = document.getElementById("statStreak");
 
     let currentMode = "chat";
     let histories = {
       chat: [],
       vocab: [],
       fill_blank: []
+    };
+    let stats = {
+      correct: 0,
+      wrong: 0,
+      streak: 0
     };
 
     const MODE_CONFIG = {
@@ -666,10 +759,73 @@
       },
       fill_blank: {
         hint: "Bấm chọn đáp án điền chỗ trống — đúng nền xanh, sai nền đỏ",
-        placeholder: "Bấm chọn đáp án phía trên hoặc gõ đáp án...",
+        placeholder: "Bấm chọn đáp án A/B/C/D phía trên hoặc gõ đáp án...",
         welcome: "Chọn chủ đề và bấm 'Tạo bài mới' để bắt đầu làm câu điền vào chỗ trống."
       }
     };
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          currentMode,
+          level: levelSelect.value,
+          voiceLang: voiceLangSelect.value,
+          speechRate: speechRateSelect.value,
+          topic: topicInput.value,
+          histories,
+          stats
+        }));
+      } catch (_) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.currentMode && MODE_CONFIG[parsed.currentMode]) {
+          currentMode = parsed.currentMode;
+        }
+        if (parsed.level) levelSelect.value = parsed.level;
+        if (parsed.voiceLang) voiceLangSelect.value = parsed.voiceLang;
+        if (parsed.speechRate) speechRateSelect.value = parsed.speechRate;
+        if (typeof parsed.topic === "string" && parsed.topic.trim()) {
+          topicInput.value = parsed.topic;
+        }
+        if (parsed.histories && typeof parsed.histories === "object") {
+          histories = {
+            chat: Array.isArray(parsed.histories.chat) ? parsed.histories.chat : [],
+            vocab: Array.isArray(parsed.histories.vocab) ? parsed.histories.vocab : [],
+            fill_blank: Array.isArray(parsed.histories.fill_blank) ? parsed.histories.fill_blank : []
+          };
+        }
+        if (parsed.stats && typeof parsed.stats === "object") {
+          stats = {
+            correct: Number(parsed.stats.correct) || 0,
+            wrong: Number(parsed.stats.wrong) || 0,
+            streak: Number(parsed.stats.streak) || 0
+          };
+        }
+      } catch (_) {}
+    }
+
+    function updateStatsUI() {
+      statCorrect.textContent = `Đúng: ${stats.correct}`;
+      statWrong.textContent = `Sai: ${stats.wrong}`;
+      statStreak.textContent = `Chuỗi: ${stats.streak}`;
+    }
+
+    function recordVerdict(verdict) {
+      if (verdict === "correct") {
+        stats.correct += 1;
+        stats.streak += 1;
+      } else if (verdict === "wrong") {
+        stats.wrong += 1;
+        stats.streak = 0;
+      }
+      updateStatsUI();
+      saveState();
+    }
 
     function parseResultTag(rawReply) {
       const text = rawReply || "";
@@ -706,7 +862,8 @@
       window.speechSynthesis.cancel();
       const englishOnly = extractEnglishSpeech(text);
       const utter = new SpeechSynthesisUtterance(englishOnly || text);
-      utter.lang = "en-US";
+      utter.lang = voiceLangSelect.value || "en-US";
+      utter.rate = parseFloat(speechRateSelect.value) || 1;
       window.speechSynthesis.speak(utter);
     }
 
@@ -747,6 +904,10 @@
       return choices;
     }
 
+    function requestNextQuestion() {
+      sendMessage("Câu tiếp theo", { showUserBubble: false, autoSpeak: false });
+    }
+
     function appendMessage(role, text, verdict = null) {
       const div = document.createElement("div");
       div.className = `msg ${role}`;
@@ -759,9 +920,11 @@
       div.appendChild(textNode);
 
       if (role === "ai") {
+        let hasChoices = false;
         if (currentMode === "fill_blank") {
           const choices = extractChoices(text);
           if (choices.length > 0) {
+            hasChoices = true;
             const choiceWrap = document.createElement("div");
             choiceWrap.className = "choice-options";
 
@@ -826,6 +989,15 @@
         speakBtn.addEventListener("click", () => speakText(text));
         actionsWrap.appendChild(speakBtn);
 
+        if (currentMode === "fill_blank" && !hasChoices) {
+          const nextBtn = document.createElement("button");
+          nextBtn.type = "button";
+          nextBtn.className = "next-q-btn";
+          nextBtn.textContent = "Câu tiếp theo";
+          nextBtn.addEventListener("click", requestNextQuestion);
+          actionsWrap.appendChild(nextBtn);
+        }
+
         div.appendChild(actionsWrap);
       }
 
@@ -839,6 +1011,9 @@
       modeHint.textContent = cfg.hint;
       msgInput.placeholder = cfg.placeholder;
       topicBar.classList.toggle("visible", currentMode !== "chat");
+      modeTabs.forEach((t) => {
+        t.classList.toggle("active", t.dataset.mode === currentMode);
+      });
 
       chatBox.innerHTML = "";
       const currentHistory = histories[currentMode];
@@ -849,6 +1024,7 @@
           appendMessage(item.role === "user" ? "user" : "ai", item.text, item.verdict || null);
         });
       }
+      saveState();
     }
 
     async function sendMessage(text, { showUserBubble = true, autoSpeak = true, sourceChoiceBtn = null } = {}) {
@@ -887,6 +1063,9 @@
 
         const { verdict, cleanReply } = parseResultTag(data.reply);
 
+        if (verdict) {
+          recordVerdict(verdict);
+        }
         if (userBubble && verdict) {
           userBubble.classList.add(verdict);
         }
@@ -904,6 +1083,7 @@
           });
         }
         histories[currentMode].push({ role: "model", text: cleanReply });
+        saveState();
 
         if (autoSpeak && currentMode === "chat") {
           speakText(cleanReply);
@@ -954,14 +1134,14 @@
       if (!catLayer) return;
       const palette = CAT_PALETTES[Math.floor(Math.random() * CAT_PALETTES.length)];
       const variant = Math.floor(Math.random() * 4);
-      const size = Math.floor(54 + Math.random() * 46);
+      const size = Math.floor(56 + Math.random() * 42);
       const leftPct = Math.random() * 88;
       const topPct = Math.random() * 86;
-      const rotDeg = Math.floor(-18 + Math.random() * 36);
-      const driftX = Math.floor(-14 + Math.random() * 28) + "px";
-      const driftY = Math.floor(-14 + Math.random() * 28) + "px";
-      const dur = (5.5 + Math.random() * 4).toFixed(1) + "s";
-      const maxOp = (0.32 + Math.random() * 0.25).toFixed(2);
+      const rotDeg = Math.floor(-16 + Math.random() * 32);
+      const driftX = Math.floor(-12 + Math.random() * 24) + "px";
+      const driftY = Math.floor(-12 + Math.random() * 24) + "px";
+      const dur = (6 + Math.random() * 4).toFixed(1) + "s";
+      const maxOp = (0.18 + Math.random() * 0.14).toFixed(2);
 
       const catEl = document.createElement("div");
       catEl.className = "random-cat";
@@ -979,7 +1159,7 @@
       catLayer.appendChild(catEl);
 
       const allCats = catLayer.querySelectorAll(".random-cat");
-      if (allCats.length > 7) {
+      if (allCats.length > 6) {
         allCats[0].remove();
       }
 
@@ -990,11 +1170,13 @@
 
     modeTabs.forEach((tab) => {
       tab.addEventListener("click", () => {
-        modeTabs.forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
         currentMode = tab.dataset.mode;
         renderModeWelcome();
       });
+    });
+
+    [levelSelect, voiceLangSelect, speechRateSelect, topicInput].forEach((el) => {
+      el.addEventListener("change", saveState);
     });
 
     topicChips.forEach((chip) => {
@@ -1002,6 +1184,7 @@
         topicInput.value = chip.dataset.topic;
         histories[currentMode] = [];
         chatBox.innerHTML = "";
+        saveState();
         sendMessage("", { showUserBubble: false, autoSpeak: false });
       });
     });
@@ -1009,6 +1192,7 @@
     generateBtn.addEventListener("click", () => {
       histories[currentMode] = [];
       chatBox.innerHTML = "";
+      saveState();
       sendMessage("", { showUserBubble: false, autoSpeak: false });
     });
 
@@ -1025,8 +1209,12 @@
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRecognition) {
       const recognition = new SpeechRecognition();
-      recognition.lang = "en-US";
+      recognition.lang = voiceLangSelect.value || "en-US";
       recognition.interimResults = false;
+
+      voiceLangSelect.addEventListener("change", () => {
+        recognition.lang = voiceLangSelect.value || "en-US";
+      });
 
       recognition.onstart = () => {
         micBtn.classList.add("active");
@@ -1051,11 +1239,13 @@
 
     if (catLayer) {
       for (let i = 0; i < 3; i++) {
-        setTimeout(spawnRandomCat, i * 650);
+        setTimeout(spawnRandomCat, i * 700);
       }
-      setInterval(spawnRandomCat, 2200);
+      setInterval(spawnRandomCat, 2400);
     }
 
+    loadState();
+    updateStatsUI();
     renderModeWelcome();
   </script>
 </body>
