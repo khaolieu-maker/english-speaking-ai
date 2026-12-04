@@ -1805,7 +1805,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "kkay_english_pwa_state_v10";
+    const STORAGE_KEY = "kkay_english_pwa_state_v11";
     const PREFETCH_TARGET = 3;
 
     const welcomeScreen = document.getElementById("welcomeScreen");
@@ -2379,7 +2379,6 @@
       return { verdict, cleanReply };
     }
 
-    /* Kiểm tra xem nội dung giải thích của AI có bị lạc sang câu hỏi khác không */
     function isExplanationOffTopic(explanationText, item) {
       const expLow = (explanationText || "").toLowerCase();
       if (!expLow) return true;
@@ -2403,7 +2402,6 @@
       return false;
     }
 
-    /* Tìm đáp án đúng dựa trên câu hỏi và các lựa chọn có sẵn */
     function inferCorrectChoiceKeyForItem(item, feedbackText, selectedLabel, verdict) {
       const choices = item.choices || [];
       const selMatch = (selectedLabel || "").trim().match(/^([A-D])\b/i);
@@ -2412,7 +2410,6 @@
 
       const qText = (item.questionText || "").toLowerCase();
 
-      /* Các mẫu câu cơ bản thông dụng */
       if (qText.includes("nice to meet you") && qText.includes("is my friend")) {
         const heOpt = choices.find((c) => /\bhe\b/i.test(c.value));
         if (heOpt) return heOpt.key;
@@ -2427,7 +2424,7 @@
         if (choices.some((c) => c.key === candidateKey)) return candidateKey;
       }
 
-      const quotedWords = [...text.matchAll(/['"“]([A-Za-z0-9\s'-]+)['"”]/g)].map((m) => m[1].trim().toLowerCase());
+      const quotedWords = [...text.matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1].trim().toLowerCase());
       for (const opt of choices) {
         const valLow = (opt.value || "").toLowerCase();
         if (valLow && quotedWords.some((qw) => qw === valLow || (qw.length >= 2 && valLow.includes(qw)))) {
@@ -2468,7 +2465,6 @@
       return cleanLines.join("\n").trim();
     }
 
-    /* Tự tạo lời giải thích đúng với câu hỏi hiện tại nếu AI trả lời lạc câu */
     function buildAccurateExplanationForItem(item, rawAiText, selectedLabel) {
       const cleanedAi = sanitizeSingleQuestionExplanation(rawAiText);
       const qLines = (item.questionText || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
@@ -3392,4 +3388,46 @@
       recognition.lang = voiceLangSelect.value || "en-US";
       recognition.interimResults = false;
 
-      voiceLangSelect.addEventListener("change
+      voiceLangSelect.addEventListener("change", () => {
+        recognition.lang = voiceLangSelect.value || "en-US";
+      });
+
+      recognition.onstart = () => {
+        stopSpeaking();
+        micBtn.classList.add("active");
+        micBtn.textContent = "Đang nghe...";
+      };
+      recognition.onend = () => {
+        micBtn.classList.remove("active");
+        micBtn.textContent = "Mic";
+      };
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        sendMessage(transcript, {
+          showUserBubble: true,
+          autoSpeak: currentMode === "chat" || currentMode === "reflex"
+        });
+      };
+
+      micBtn.addEventListener("click", () => {
+        recognition.start();
+      });
+    } else {
+      micBtn.disabled = true;
+      micBtn.textContent = "No Mic";
+    }
+
+    if (catLayer) {
+      for (let i = 0; i < 3; i++) {
+        setTimeout(spawnRandomCat, i * 700);
+      }
+      setInterval(spawnRandomCat, 2400);
+    }
+
+    loadState();
+    updateStatsUI();
+    renderModeWelcome();
+    applyScreenStage();
+  </script>
+</body>
+</html>
