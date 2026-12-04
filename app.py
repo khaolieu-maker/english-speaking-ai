@@ -27,6 +27,39 @@ LEVEL_PROMPTS = {
     ),
 }
 
+LEVEL_LABELS = {
+    "beginner": "Cơ bản / Mất gốc",
+    "intermediate": "Trung cấp",
+    "advanced": "Chuyên nghiệp",
+}
+
+
+def build_system_instruction(mode: str, level: str, topic: str) -> str:
+    base_level = LEVEL_PROMPTS.get(level, LEVEL_PROMPTS["beginner"])
+    level_name = LEVEL_LABELS.get(level, "Cơ bản / Mất gốc")
+    clean_topic = (topic or "Giao tiếp hàng ngày").strip()
+
+    if mode == "vocab":
+        return (
+            f"Bạn là giáo viên dạy từ vựng tiếng Anh cho trình độ '{level_name}', chủ đề '{clean_topic}'. "
+            "Khi được yêu cầu tạo từ mới hoặc hỏi thêm về từ vựng, hãy trình bày rõ ràng, dễ đọc gồm 5 từ hoặc cụm từ hữu ích nhất theo chủ đề và trình độ. "
+            "Mỗi mục gồm: Từ/cụm từ tiếng Anh - Nghĩa tiếng Việt ngắn gọn - 1 câu ví dụ tiếng Anh kèm dịch nghĩa ngắn trong ngoặc. "
+            "Không dùng dấu hoa thị (**) rườm rà để văn bản đọc rõ ràng."
+        )
+
+    if mode == "fill_blank":
+        return (
+            f"Bạn là gia sư luyện bài tập điền vào chỗ trống tiếng Anh cho trình độ '{level_name}', chủ đề '{clean_topic}'. "
+            "Khi tạo câu hỏi mới: đưa ra ĐÚNG 1 câu tiếng Anh có chỗ trống dùng dấu gạch dưới '_____', "
+            "kèm 3 gợi ý đáp án (A, B, C) và nghĩa tiếng Việt tổng quát của câu trong ngoặc. "
+            "Khi người học gửi đáp án cho câu trước đó: "
+            "DÒNG ĐẦU TIÊN BẮT BUỘC ghi chính xác '[RESULT: CORRECT]' nếu đáp án đúng, hoặc '[RESULT: WRONG]' nếu đáp án sai. "
+            "Từ dòng thứ 2 trở đi: giải thích ngắn gọn lý do bằng tiếng Việt, nêu câu hoàn chỉnh chuẩn, "
+            "rồi đưa ngay 1 câu điền vào chỗ trống mới tiếp theo. Không dùng dấu hoa thị (**)."
+        )
+
+    return base_level
+
 
 @app.route("/")
 def index():
@@ -36,14 +69,24 @@ def index():
 @app.route("/api/chat", methods=["POST"])
 def chat():
     data = request.get_json(force=True)
+    mode = data.get("mode", "chat")
+    topic = (data.get("topic") or "Giao tiếp hàng ngày").strip()
     user_text = (data.get("message") or "").strip()
     level = data.get("level", "beginner")
     history = data.get("history", [])
 
-    if not user_text:
-        return jsonify({"error": "Vui lòng nhập hoặc nói nội dung."}), 400
+    if mode not in ("chat", "vocab", "fill_blank"):
+        mode = "chat"
 
-    system_instruction = LEVEL_PROMPTS.get(level, LEVEL_PROMPTS["beginner"])
+    if not user_text:
+        if mode == "vocab":
+            user_text = f"Hãy cho tôi bộ 5 từ và cụm từ mới hữu ích về chủ đề: {topic}."
+        elif mode == "fill_blank":
+            user_text = f"Hãy tạo 1 câu bài tập điền vào chỗ trống mới về chủ đề: {topic}."
+        else:
+            return jsonify({"error": "Vui lòng nhập hoặc nói nội dung."}), 400
+
+    system_instruction = build_system_instruction(mode, level, topic)
 
     contents = []
     for turn in history[-8:]:
