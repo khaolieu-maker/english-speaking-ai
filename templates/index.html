@@ -65,6 +65,22 @@
         linear-gradient(165deg, #f8fbff 0%, #eef4ff 55%, #e5eefc 100%);
     }
 
+    body.mode-reflex {
+      --bg-page: #fff7ed;
+      --mode-accent: #ea580c;
+      --mode-accent-hover: #c2410c;
+      --mode-soft: #fff7ed;
+      --mode-border: #fed7aa;
+      --mode-glow: rgba(234, 88, 12, 0.16);
+      --mode-surface: #fffaf5;
+      --mode-dot: rgba(234, 88, 12, 0.17);
+      --user-bg: linear-gradient(135deg, #c2410c 0%, #ea580c 55%, #f97316 100%);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(234, 88, 12, 0.17) 0%, transparent 42%),
+        radial-gradient(circle at 88% 16%, rgba(245, 158, 11, 0.14) 0%, transparent 40%),
+        linear-gradient(165deg, #fffdf9 0%, #fff7ed 55%, #ffedd5 100%);
+    }
+
     body.mode-vocab {
       --bg-page: #ecfdf5;
       --mode-accent: #0d9488;
@@ -97,8 +113,14 @@
         linear-gradient(165deg, #faf8ff 0%, #f5f3ff 55%, #ede9fe 100%);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: clip;
     }
 
     body {
@@ -126,7 +148,8 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 840px;
+      max-width: 900px;
+      min-width: 0;
       height: calc(100dvh - 32px);
       min-height: 560px;
       background: rgba(255, 255, 255, 0.95);
@@ -173,17 +196,19 @@
     .kkay-logo {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       user-select: none;
+      flex-shrink: 0;
+      min-width: 0;
     }
 
     .kkay-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #16a34a 0%, #2563eb 55%, #7c3aed 100%);
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #16a34a 0%, #2563eb 50%, #ea580c 100%);
       padding: 2px;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -193,7 +218,7 @@
     .kkay-mark-inner {
       width: 100%;
       height: 100%;
-      border-radius: 10px;
+      border-radius: 9px;
       background: #ffffff;
       display: flex;
       align-items: center;
@@ -201,10 +226,10 @@
     }
 
     .kkay-wordmark {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 900;
       letter-spacing: -0.03em;
-      background: linear-gradient(135deg, #15803d 0%, #2563eb 55%, #7c3aed 100%);
+      background: linear-gradient(135deg, #15803d 0%, #2563eb 55%, #ea580c 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -212,26 +237,30 @@
     }
 
     .kkay-tag {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 2px 6px;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
       border-radius: 999px;
       background: #eff6ff;
       color: #2563eb;
       border: 1px solid #bfdbfe;
+      white-space: nowrap;
     }
 
-    /* ==================== MÀN 1: CHÀO MỪNG KIỂU DUOLINGO ==================== */
+    /* ==================== MÀN HÌNH PHỦ (CHÀO MỪNG & CHỌN MỤC HỌC) ==================== */
     .overlay-screen {
       position: fixed;
       inset: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: clip;
+      overflow-y: auto;
       z-index: 30;
       display: flex;
       flex-direction: column;
       background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%);
-      overflow-y: auto;
     }
 
     .overlay-screen.hidden {
@@ -242,30 +271,32 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 28px;
+      padding: 12px 16px;
       max-width: 1120px;
       width: 100%;
+      min-width: 0;
       margin: 0 auto;
-      gap: 12px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .lang-picker {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--muted);
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 4px 12px;
+      padding: 4px 10px;
+      max-width: 100%;
     }
 
     .lang-picker select {
       width: auto;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       color: var(--text-secondary);
       padding: 2px 4px;
@@ -275,59 +306,69 @@
       flex: 1;
       max-width: 1040px;
       width: 100%;
+      min-width: 0;
       margin: 0 auto;
-      padding: 20px 28px 36px;
+      padding: 8px 16px 24px;
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
       align-items: center;
-      gap: 36px;
+      gap: 24px;
     }
 
     .welcome-art {
-      position: relative;
-      min-height: 330px;
+      width: 100%;
+      min-width: 0;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      border-radius: 28px;
+      justify-content: space-between;
+      gap: 10px;
+      border-radius: 24px;
       background:
         radial-gradient(circle at 30% 30%, rgba(34, 197, 94, 0.15) 0%, transparent 55%),
         radial-gradient(circle at 75% 70%, rgba(37, 99, 235, 0.15) 0%, transparent 55%),
         #f8fbff;
       border: 1.5px solid var(--border);
-      padding: 24px;
+      padding: 14px;
       box-shadow: var(--shadow-card);
     }
 
+    .pill-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .mascot-float {
-      width: 158px;
-      height: 158px;
+      width: 118px;
+      height: 118px;
+      flex-shrink: 0;
       animation: mascotFloat 3.2s ease-in-out infinite;
-      filter: drop-shadow(0 14px 24px rgba(37, 99, 235, 0.16));
+      filter: drop-shadow(0 12px 20px rgba(37, 99, 235, 0.14));
     }
 
     .cute-pill {
-      position: absolute;
-      padding: 7px 13px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: #ffffff;
       border: 1.5px solid var(--border);
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
-      font-size: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      font-size: 11px;
       font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      white-space: nowrap;
     }
 
-    .pill-1 { top: 22px; left: 22px; color: #15803d; background: #f0fdf4; border-color: #bbf7d0; }
-    .pill-2 { top: 28px; right: 22px; color: #1d4ed8; background: #eff6ff; border-color: #bfdbfe; }
-    .pill-3 { bottom: 24px; left: 26px; color: #6d28d9; background: #f5f3ff; border-color: #ddd6fe; }
-    .pill-4 { bottom: 24px; right: 24px; color: #0f766e; background: #f0fdfa; border-color: #99f6e4; }
+    .pill-1 { color: #15803d; background: #f0fdf4; border-color: #bbf7d0; }
+    .pill-2 { color: #c2410c; background: #fff7ed; border-color: #fed7aa; }
+    .pill-3 { color: #6d28d9; background: #f5f3ff; border-color: #ddd6fe; }
+    .pill-4 { color: #0f766e; background: #f0fdfa; border-color: #99f6e4; }
 
     @keyframes mascotFloat {
       0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-9px) scale(1.03); }
+      50% { transform: translateY(-6px) scale(1.02); }
     }
 
     .welcome-copy {
@@ -335,12 +376,14 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 22px;
+      gap: 16px;
+      min-width: 0;
+      width: 100%;
     }
 
     .welcome-copy h1 {
       margin: 0;
-      font-size: clamp(24px, 3.1vw, 33px);
+      font-size: clamp(20px, 3vw, 30px);
       line-height: 1.28;
       font-weight: 800;
       color: #1e293b;
@@ -352,14 +395,14 @@
       max-width: 340px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .btn-duo-start {
       width: 100%;
-      padding: 14px 20px;
+      padding: 13px 16px;
       border-radius: 14px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -379,9 +422,9 @@
 
     .btn-duo-secondary {
       width: 100%;
-      padding: 13px 20px;
+      padding: 12px 16px;
       border-radius: 14px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -396,117 +439,143 @@
       border-color: #cbd5e1;
     }
 
-    /* ==================== MÀN 2: CHỌN MỤC HỌC SINH ĐỘNG ==================== */
+    /* ==================== MÀN CHỌN MỤC HỌC ==================== */
     .picker-screen {
       z-index: 25;
       background:
-        radial-gradient(circle at 12% 12%, rgba(37, 99, 235, 0.14) 0%, transparent 40%),
-        radial-gradient(circle at 88% 18%, rgba(13, 148, 136, 0.14) 0%, transparent 40%),
-        radial-gradient(circle at 75% 88%, rgba(124, 58, 237, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 12% 12%, rgba(37, 99, 235, 0.13) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(234, 88, 12, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 75% 88%, rgba(124, 58, 237, 0.11) 0%, transparent 42%),
         linear-gradient(180deg, #f9fbff 0%, #f1f6ff 100%);
     }
 
     .picker-main {
       flex: 1;
-      max-width: 980px;
+      max-width: 1080px;
       width: 100%;
+      min-width: 0;
       margin: 0 auto;
-      padding: 12px 24px 36px;
+      padding: 6px 16px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 24px;
+      justify-content: center;
+      gap: 14px;
     }
 
     .picker-heading {
+      width: 100%;
       text-align: center;
-      max-width: 580px;
+      max-width: 600px;
     }
 
     .picker-heading h1 {
-      margin: 0 0 8px;
-      font-size: clamp(22px, 2.8vw, 30px);
+      margin: 0 0 4px;
+      font-size: clamp(18px, 2.7vw, 28px);
       font-weight: 800;
       color: var(--text);
+      line-height: 1.25;
     }
 
     .picker-heading p {
       margin: 0;
-      font-size: 13.5px;
+      font-size: 12.5px;
       color: var(--muted);
-      line-height: 1.5;
+      line-height: 1.4;
     }
 
     .module-grid {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
     }
 
     .module-card {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      white-space: normal;
       background: #ffffff;
       border: 2px solid var(--border);
-      border-radius: 22px;
-      padding: 20px 18px;
+      border-radius: 18px;
+      padding: 15px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 12px;
+      gap: 8px;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
       transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .module-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.1);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
     }
 
     .module-card.card-chat:hover { border-color: #2563eb; background: #f8fbff; }
+    .module-card.card-reflex:hover { border-color: #ea580c; background: #fffaf5; }
     .module-card.card-vocab:hover { border-color: #0d9488; background: #f4fdf9; }
     .module-card.card-quiz:hover { border-color: #7c3aed; background: #faf7ff; }
 
     .module-illustration {
-      width: 102px;
-      height: 102px;
-      border-radius: 24px;
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 8px;
+      padding: 6px;
+      flex-shrink: 0;
+    }
+
+    .module-illustration svg {
+      width: 56px;
+      height: 56px;
     }
 
     .card-chat .module-illustration { background: #eff6ff; border: 1.5px solid #bfdbfe; }
+    .card-reflex .module-illustration { background: #fff7ed; border: 1.5px solid #fed7aa; }
     .card-vocab .module-illustration { background: #f0fdfa; border: 1.5px solid #99f6e4; }
     .card-quiz .module-illustration { background: #f5f3ff; border: 1.5px solid #ddd6fe; }
 
     .module-title {
+      width: 100%;
       margin: 0;
-      font-size: 16.5px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--text);
+      line-height: 1.25;
+      overflow-wrap: anywhere;
     }
 
     .module-desc {
+      width: 100%;
       margin: 0;
-      font-size: 13px;
-      line-height: 1.5;
+      font-size: 12px;
+      line-height: 1.38;
       color: var(--muted);
       flex: 1;
+      overflow-wrap: anywhere;
     }
 
     .module-cta {
       width: 100%;
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 13px;
+      padding: 8px 8px;
+      border-radius: 10px;
+      font-size: 12px;
       font-weight: 700;
       color: #ffffff;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .card-chat .module-cta { background: #2563eb; }
+    .card-reflex .module-cta { background: #ea580c; }
     .card-vocab .module-cta { background: #0d9488; }
     .card-quiz .module-cta { background: #7c3aed; }
 
@@ -518,6 +587,7 @@
       display: flex;
       flex-direction: column;
       gap: 11px;
+      min-width: 0;
       transition: background 0.25s ease;
     }
 
@@ -535,12 +605,15 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      flex-wrap: wrap;
+      min-width: 0;
     }
 
     .mode-status-wrap {
       display: flex;
       align-items: center;
       gap: 8px;
+      min-width: 0;
     }
 
     .badge-dot {
@@ -616,12 +689,13 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      min-width: 0;
     }
 
     .mode-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
       background: var(--surface-muted);
       padding: 4px;
       border-radius: var(--radius-sm);
@@ -630,10 +704,13 @@
     .mode-tab {
       background: transparent;
       color: var(--muted);
-      padding: 8px 10px;
+      padding: 8px 8px;
       border-radius: 7px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .mode-tab:hover:not(.active) {
@@ -659,7 +736,7 @@
       align-items: center;
       gap: 6px;
       flex: 1;
-      min-width: 155px;
+      min-width: 150px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
@@ -668,7 +745,7 @@
 
     .select-box.compact {
       flex: 0 1 auto;
-      min-width: 108px;
+      min-width: 104px;
     }
 
     .select-box label {
@@ -823,6 +900,29 @@
       100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
     }
 
+    .reflex-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      background: var(--mode-soft);
+      border: 1px solid var(--mode-border);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .reflex-bar.visible {
+      display: flex;
+    }
+
+    .reflex-timer {
+      font-weight: 800;
+      color: var(--mode-accent-hover);
+    }
+
     #chatBox {
       flex: 1;
       overflow-y: auto;
@@ -836,6 +936,7 @@
       flex-direction: column;
       gap: 14px;
       scroll-behavior: smooth;
+      min-width: 0;
       transition: background-color 0.25s ease;
     }
 
@@ -1111,25 +1212,79 @@
       outline: none;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 980px) {
       .module-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 780px) {
       .welcome-hero {
-        grid-template-columns: 1fr;
-        padding: 16px 20px 32px;
-        gap: 24px;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 8px 14px 20px;
+        gap: 14px;
       }
 
       .welcome-art {
-        min-height: 230px;
+        padding: 12px;
+        gap: 8px;
+      }
+
+      .mascot-float {
+        width: 100px;
+        height: 100px;
       }
 
       .screen-topbar {
-        padding: 14px 20px;
+        padding: 10px 14px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .picker-main {
+        justify-content: flex-start;
+        padding: 6px 12px 16px;
+        gap: 10px;
+      }
+
+      .picker-heading p {
+        display: none;
+      }
+
+      .module-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .module-card {
+        padding: 11px 9px;
+        border-radius: 15px;
+        gap: 6px;
+      }
+
+      .module-illustration {
+        width: 52px;
+        height: 52px;
+        border-radius: 13px;
+      }
+
+      .module-illustration svg {
+        width: 40px;
+        height: 40px;
+      }
+
+      .module-title {
+        font-size: 13px;
+      }
+
+      .module-desc {
+        display: none;
+      }
+
+      .module-cta {
+        padding: 7px 6px;
+        font-size: 11px;
+        border-radius: 8px;
       }
     }
 
@@ -1144,6 +1299,10 @@
         border-radius: 0;
         border: none;
         box-shadow: none;
+      }
+
+      .mode-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .app-header {
@@ -1182,7 +1341,7 @@
       <div class="kkay-logo">
         <span class="kkay-mark" aria-hidden="true">
           <span class="kkay-mark-inner">
-            <svg viewBox="0 0 36 36" width="26" height="26" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 36 36" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
               <path d="M8 13 L5 5 L15 10 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
               <path d="M28 13 L31 5 L21 10 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
               <circle cx="18" cy="20" r="11" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>
@@ -1207,10 +1366,10 @@
 
     <div class="welcome-hero">
       <div class="welcome-art">
-        <span class="cute-pill pill-1">Mèo bạn đồng hành</span>
-        <span class="cute-pill pill-2">Luyện phản xạ nói</span>
-        <span class="cute-pill pill-3">Trắc nghiệm xanh/đỏ</span>
-        <span class="cute-pill pill-4">Nghe 0.8x &amp; 1.0x</span>
+        <div class="pill-row">
+          <span class="cute-pill pill-1">Mèo kkay</span>
+          <span class="cute-pill pill-2">Luyện phản xạ</span>
+        </div>
 
         <div class="mascot-float" aria-hidden="true">
           <svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -1229,10 +1388,15 @@
             <ellipse cx="82" cy="72" rx="5.5" ry="3.5" fill="#fda4af" opacity="0.65"/>
           </svg>
         </div>
+
+        <div class="pill-row">
+          <span class="cute-pill pill-3">Trắc nghiệm xanh/đỏ</span>
+          <span class="cute-pill pill-4">Nghe 0.8x &amp; 1.0x</span>
+        </div>
       </div>
 
       <div class="welcome-copy">
-        <h1>Học nói, từ vựng và phản xạ tiếng Anh cùng kkay theo cách vui nhất!</h1>
+        <h1>Học nói, phản xạ và từ vựng tiếng Anh cùng kkay theo cách vui nhất!</h1>
         <div class="welcome-actions">
           <button id="startLearningBtn" type="button" class="btn-duo-start">Bắt đầu học</button>
           <button id="continueLearningBtn" type="button" class="btn-duo-secondary">Vào thẳng mục học</button>
@@ -1247,7 +1411,7 @@
       <div class="kkay-logo">
         <span class="kkay-mark" aria-hidden="true">
           <span class="kkay-mark-inner">
-            <svg viewBox="0 0 36 36" width="26" height="26" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 36 36" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
               <path d="M8 13 L5 5 L15 10 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
               <path d="M28 13 L31 5 L21 10 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
               <circle cx="18" cy="20" r="11" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>
@@ -1267,63 +1431,72 @@
     <div class="picker-main">
       <div class="picker-heading">
         <h1>Hôm nay bạn muốn luyện gì cùng kkay?</h1>
-        <p>Mỗi mục học có màu sắc và không gian riêng giúp bạn tập trung và ghi nhớ tự nhiên hơn.</p>
+        <p>Chọn một mục học bên dưới — mỗi mục đều có màu nền và nhịp luyện tập riêng.</p>
       </div>
 
       <div class="module-grid">
         <button type="button" class="module-card card-chat" data-select-mode="chat">
           <div class="module-illustration" aria-hidden="true">
-            <svg viewBox="0 0 96 96" width="76" height="76" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="48" cy="50" r="30" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
-              <path d="M24 30 L18 12 L36 22 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M72 30 L78 12 L60 22 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
-              <circle cx="38" cy="48" r="4" fill="#1e3a8a"/>
-              <circle cx="58" cy="48" r="4" fill="#1e3a8a"/>
-              <path d="M40 58 Q48 65 56 58" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>
-              <rect x="64" y="14" width="22" height="15" rx="6" fill="#2563eb"/>
-              <circle cx="71" cy="21.5" r="1.5" fill="#ffffff"/>
-              <circle cx="75" cy="21.5" r="1.5" fill="#ffffff"/>
-              <circle cx="79" cy="21.5" r="1.5" fill="#ffffff"/>
+            <svg viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="44" cy="46" r="27" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4"/>
+              <path d="M22 28 L17 11 L33 20 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M66 28 L71 11 L55 20 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="35" cy="44" r="3.6" fill="#1e3a8a"/>
+              <circle cx="53" cy="44" r="3.6" fill="#1e3a8a"/>
+              <path d="M37 54 Q44 60 51 54" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/>
             </svg>
           </div>
           <h3 class="module-title">Luyện nói AI</h3>
-          <p class="module-desc">Trò chuyện phản xạ bằng giọng nói hoặc gõ phím, được sửa câu tự nhiên theo cấp độ.</p>
+          <p class="module-desc">Trò chuyện tự do bằng Mic hoặc gõ phím, được sửa câu tự nhiên.</p>
           <span class="module-cta">Vào luyện nói</span>
+        </button>
+
+        <button type="button" class="module-card card-reflex" data-select-mode="reflex">
+          <div class="module-illustration" aria-hidden="true">
+            <svg viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="44" cy="46" r="27" fill="#ffedd5" stroke="#ea580c" stroke-width="2.4"/>
+              <path d="M22 28 L17 11 L33 20 Z" fill="#fff7ed" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M66 28 L71 11 L55 20 Z" fill="#fff7ed" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="35" cy="44" r="3.6" fill="#9a3412"/>
+              <circle cx="53" cy="44" r="3.6" fill="#9a3412"/>
+              <polygon points="66,10 56,24 64,24 60,36 74,20 65,20" fill="#f97316"/>
+            </svg>
+          </div>
+          <h3 class="module-title">Luyện nói phản xạ</h3>
+          <p class="module-desc">Câu hỏi nhanh theo tình huống, bấm Mic trả lời bật ngay phản xạ.</p>
+          <span class="module-cta">Luyện phản xạ</span>
         </button>
 
         <button type="button" class="module-card card-vocab" data-select-mode="vocab">
           <div class="module-illustration" aria-hidden="true">
-            <svg viewBox="0 0 96 96" width="76" height="76" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="48" cy="52" r="29" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/>
-              <path d="M25 32 L20 14 L36 24 Z" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M71 32 L76 14 L60 24 Z" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round"/>
-              <circle cx="39" cy="50" r="3.8" fill="#134e4a"/>
-              <circle cx="57" cy="50" r="3.8" fill="#134e4a"/>
-              <path d="M42 59 Q48 64 54 59" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round"/>
-              <rect x="14" y="14" width="22" height="14" rx="5" fill="#0d9488"/>
-              <path d="M18 19 H32 M18 23 H28" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+            <svg viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="44" cy="48" r="26" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.4"/>
+              <path d="M23 30 L18 13 L33 22 Z" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M65 30 L70 13 L55 22 Z" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="36" cy="46" r="3.5" fill="#134e4a"/>
+              <circle cx="52" cy="46" r="3.5" fill="#134e4a"/>
+              <path d="M39 55 Q44 60 49 55" fill="none" stroke="#0d9488" stroke-width="2.4" stroke-linecap="round"/>
             </svg>
           </div>
           <h3 class="module-title">Từ vựng chủ đề</h3>
-          <p class="module-desc">Học từ vựng &amp; cụm từ theo chủ đề yêu thích, có nút nghe phát âm từng mục rõ ràng.</p>
+          <p class="module-desc">Học từ vựng &amp; ví dụ theo chủ đề, nghe phát âm từng mục rõ ràng.</p>
           <span class="module-cta">Học từ vựng</span>
         </button>
 
         <button type="button" class="module-card card-quiz" data-select-mode="fill_blank">
           <div class="module-illustration" aria-hidden="true">
-            <svg viewBox="0 0 96 96" width="76" height="76" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="48" cy="52" r="29" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
-              <path d="M25 32 L20 14 L36 24 Z" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M71 32 L76 14 L60 24 Z" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round"/>
-              <circle cx="39" cy="50" r="3.8" fill="#4c1d95"/>
-              <circle cx="57" cy="50" r="3.8" fill="#4c1d95"/>
-              <circle cx="48" cy="59" r="3.5" fill="#a855f7"/>
-              <circle cx="76" cy="20" r="10" fill="#22c55e"/>
-              <path d="M72 20 L75 23 L81 17" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="44" cy="48" r="26" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.4"/>
+              <path d="M23 30 L18 13 L33 22 Z" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M65 30 L70 13 L55 22 Z" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="36" cy="46" r="3.5" fill="#4c1d95"/>
+              <circle cx="52" cy="46" r="3.5" fill="#4c1d95"/>
+              <circle cx="70" cy="18" r="9" fill="#22c55e"/>
+              <path d="M66.5 18 L69.2 20.7 L74 15.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
           <h3 class="module-title">Điền chỗ trống</h3>
-          <p class="module-desc">Bấm chọn trực tiếp đáp án trên thẻ bài tập — đúng nền xanh, sai nền đỏ, đếm chuỗi liên tiếp.</p>
+          <p class="module-desc">Bấm chọn đáp án trực tiếp — đúng nền xanh, sai nền đỏ.</p>
           <span class="module-cta">Làm bài tập</span>
         </button>
       </div>
@@ -1375,7 +1548,8 @@
 
       <div class="section-block">
         <div class="mode-tabs" role="tablist">
-          <button type="button" class="mode-tab active" data-mode="chat">Luyện nói</button>
+          <button type="button" class="mode-tab active" data-mode="chat">Luyện nói AI</button>
+          <button type="button" class="mode-tab" data-mode="reflex">Luyện nói phản xạ</button>
           <button type="button" class="mode-tab" data-mode="vocab">Từ vựng chủ đề</button>
           <button type="button" class="mode-tab" data-mode="fill_blank">Điền chỗ trống</button>
         </div>
@@ -1424,6 +1598,14 @@
           <button type="button" class="chip" data-topic="Du lịch & Hỏi đường">Du lịch &amp; Hỏi đường</button>
         </div>
       </div>
+
+      <div id="reflexBar" class="reflex-bar">
+        <span>Bấm <strong>Tình huống mới</strong> để nhận câu hỏi ngắn, rồi bấm <strong>Mic</strong> trả lời ngay!</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="reflexTimer" class="reflex-timer">0.0s</span>
+          <button id="newPromptBtn" type="button" class="btn-primary" style="padding:6px 11px;font-size:12px;">Tình huống mới</button>
+        </div>
+      </div>
     </div>
 
     <div id="chatBox"></div>
@@ -1437,7 +1619,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "kkay_english_pwa_state_v1";
+    const STORAGE_KEY = "kkay_english_pwa_state_v2";
 
     const welcomeScreen = document.getElementById("welcomeScreen");
     const modulePickerScreen = document.getElementById("modulePickerScreen");
@@ -1459,6 +1641,9 @@
     const clearBtn = document.getElementById("clearBtn");
     const chatForm = document.getElementById("chatForm");
     const topicBar = document.getElementById("topicBar");
+    const reflexBar = document.getElementById("reflexBar");
+    const reflexTimerEl = document.getElementById("reflexTimer");
+    const newPromptBtn = document.getElementById("newPromptBtn");
     const topicInput = document.getElementById("topicInput");
     const generateBtn = document.getElementById("generateBtn");
     const headerModeTitle = document.getElementById("headerModeTitle");
@@ -1470,10 +1655,19 @@
     const statWrong = document.getElementById("statWrong");
     const statStreak = document.getElementById("statStreak");
 
+    const REFLEX_PROMPTS = [
+      "What did you eat for breakfast today?",
+      "How do you usually get to work or school?",
+      "What do you do when you feel stressed?",
+      "If you had a free Sunday, what would you do?",
+      "How would you politely ask someone for directions?"
+    ];
+
     let currentMode = "chat";
-    let screenStage = "welcome"; // "welcome" | "picker" | "app"
+    let screenStage = "welcome";
     let histories = {
       chat: [],
+      reflex: [],
       vocab: [],
       fill_blank: []
     };
@@ -1483,19 +1677,28 @@
       streak: 0
     };
     let activeQuizCard = null;
+    let reflexStartTime = null;
+    let reflexIntervalId = null;
 
     const MODE_CONFIG = {
       chat: {
         bodyClass: "mode-chat",
         title: "Luyện nói AI",
-        hint: "Luyện phản xạ giao tiếp tiếng Anh theo cấp độ (Tông Xanh Dương)",
+        hint: "Trò chuyện giao tiếp tiếng Anh tự do (Tông Xanh Dương)",
         placeholder: "Nói vào mic hoặc gõ câu tiếng Anh / tiếng Việt...",
-        welcome: "Chào bạn! Mình là kkay. Chọn cấp độ rồi bấm Mic hoặc gõ tin nhắn để bắt đầu luyện nói nhé."
+        welcome: "Chào bạn! Mình là kkay. Bấm Mic hoặc gõ câu để bắt đầu trò chuyện tiếng Anh nhé."
+      },
+      reflex: {
+        bodyClass: "mode-reflex",
+        title: "Luyện nói phản xạ",
+        hint: "Trả lời nhanh theo câu hỏi tình huống — bấm Mic để nói ngay (Tông Cam San Hô)",
+        placeholder: "Trả lời nhanh bằng tiếng Anh (hoặc bấm Mic để nói)...",
+        welcome: "Bấm 'Tình huống mới' để nhận câu hỏi ngắn và phản xạ trả lời ngay bằng Mic nhé!"
       },
       vocab: {
         bodyClass: "mode-vocab",
         title: "Từ vựng chủ đề",
-        hint: "Học từ mới & cụm từ theo chủ đề — bấm Tạo bài mới để lấy bộ từ (Tông Ngọc Lam)",
+        hint: "Học từ mới & cụm từ theo chủ đề (Tông Ngọc Lam)",
         placeholder: "Hỏi thêm nghĩa hoặc cách dùng một từ vừa học...",
         welcome: "Chọn hoặc nhập chủ đề rồi bấm 'Tạo bài mới' để học từ vựng cùng kkay nhé."
       },
@@ -1507,6 +1710,34 @@
         welcome: "Chọn chủ đề và bấm 'Tạo bài mới' để bắt đầu làm câu điền vào chỗ trống."
       }
     };
+
+    function startReflexTimer() {
+      stopReflexTimer();
+      reflexStartTime = Date.now();
+      reflexTimerEl.textContent = "0.0s";
+      reflexIntervalId = setInterval(() => {
+        if (!reflexStartTime) return;
+        const elapsed = ((Date.now() - reflexStartTime) / 1000).toFixed(1);
+        reflexTimerEl.textContent = `${elapsed}s`;
+      }, 100);
+    }
+
+    function stopReflexTimer() {
+      if (reflexIntervalId) {
+        clearInterval(reflexIntervalId);
+        reflexIntervalId = null;
+      }
+    }
+
+    function triggerReflexPrompt() {
+      const promptText = REFLEX_PROMPTS[Math.floor(Math.random() * REFLEX_PROMPTS.length)];
+      const formatted = `Phản xạ nhanh:\n${promptText}`;
+      appendMessage("ai", formatted);
+      histories.reflex.push({ role: "model", text: formatted });
+      saveState();
+      speakText(promptText);
+      startReflexTimer();
+    }
 
     function applyScreenStage() {
       welcomeScreen.classList.toggle("hidden", screenStage !== "welcome");
@@ -1525,13 +1756,14 @@
 
     function applyModeTheme() {
       const cfg = MODE_CONFIG[currentMode] || MODE_CONFIG.chat;
-      document.body.classList.remove("mode-chat", "mode-vocab", "mode-fill_blank");
+      document.body.classList.remove("mode-chat", "mode-reflex", "mode-vocab", "mode-fill_blank");
       document.body.classList.add(cfg.bodyClass);
       headerModeTitle.textContent = cfg.title;
       modeHint.textContent = cfg.hint;
-      msgInput.placeholder = cfg.placeholder;
-      topicBar.classList.toggle("visible", currentMode !== "chat");
+      topicBar.classList.toggle("visible", currentMode === "vocab" || currentMode === "fill_blank");
+      reflexBar.classList.toggle("visible", currentMode === "reflex");
       composerBar.classList.toggle("hidden-for-quiz", currentMode === "fill_blank");
+      msgInput.placeholder = cfg.placeholder;
       modeTabs.forEach((t) => {
         t.classList.toggle("active", t.dataset.mode === currentMode);
       });
@@ -1575,6 +1807,7 @@
         if (parsed.histories && typeof parsed.histories === "object") {
           histories = {
             chat: Array.isArray(parsed.histories.chat) ? parsed.histories.chat : [],
+            reflex: Array.isArray(parsed.histories.reflex) ? parsed.histories.reflex : [],
             vocab: Array.isArray(parsed.histories.vocab) ? parsed.histories.vocab : [],
             fill_blank: Array.isArray(parsed.histories.fill_blank) ? parsed.histories.fill_blank : []
           };
@@ -1621,7 +1854,7 @@
     function extractEnglishSpeech(rawLine) {
       let s = (rawLine || "").trim();
       s = s.replace(/\([^)]*\)/g, " ");
-      s = s.replace(/^\d+\.\s*/, "").replace(/^Ví dụ:\s*/i, "").replace(/^Câu hoàn chỉnh:\s*/i, "");
+      s = s.replace(/^\d+\.\s*/, "").replace(/^(Ví dụ|Câu hoàn chỉnh|Phản xạ nhanh):\s*/i, "");
       const dashParts = s.split(/\s+-\s+/);
       if (dashParts.length > 1) {
         const hasVietnamese = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
@@ -1912,25 +2145,38 @@
       const cleanText = (text || "").trim();
       const topic = (topicInput.value || "Giao tiếp hàng ngày").trim();
 
-      if (!cleanText && currentMode === "chat") return;
+      if (!cleanText && (currentMode === "chat" || currentMode === "reflex")) return;
+
+      let elapsedSuffix = "";
+      if (currentMode === "reflex" && reflexStartTime) {
+        const sec = ((Date.now() - reflexStartTime) / 1000).toFixed(1);
+        elapsedSuffix = ` (Phản xạ: ${sec}s)`;
+        stopReflexTimer();
+        reflexStartTime = null;
+      }
 
       let userBubble = null;
       if (showUserBubble && cleanText) {
-        userBubble = appendMessage("user", cleanText);
+        userBubble = appendMessage("user", cleanText + elapsedSuffix);
       }
 
       msgInput.value = "";
       sendBtn.disabled = true;
       generateBtn.disabled = true;
 
+      const apiMode = currentMode === "reflex" ? "chat" : currentMode;
+      const payloadMessage = currentMode === "reflex"
+        ? `Hãy đóng vai luyện phản xạ nói ngắn gọn, tự nhiên và sửa lỗi nếu có cho câu trả lời này: "${cleanText}"`
+        : cleanText;
+
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            mode: currentMode,
+            mode: apiMode,
             topic,
-            message: cleanText,
+            message: payloadMessage,
             level: levelSelect.value,
             history: histories[currentMode].map(({ role, text }) => ({ role, text }))
           })
@@ -1959,14 +2205,14 @@
         if (cleanText) {
           histories[currentMode].push({
             role: "user",
-            text: cleanText,
+            text: cleanText + elapsedSuffix,
             verdict: verdict
           });
         }
         histories[currentMode].push({ role: "model", text: cleanReply });
         saveState();
 
-        if (autoSpeak && currentMode === "chat") {
+        if (autoSpeak && (currentMode === "chat" || currentMode === "reflex")) {
           speakText(cleanReply);
         }
       } catch (err) {
@@ -2083,6 +2329,8 @@
       });
     });
 
+    newPromptBtn.addEventListener("click", triggerReflexPrompt);
+
     welcomeVoiceSelect.addEventListener("change", () => syncVoiceSelects("welcome"));
     voiceLangSelect.addEventListener("change", () => syncVoiceSelects("header"));
 
@@ -2116,10 +2364,14 @@
 
     chatForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      sendMessage(msgInput.value, { showUserBubble: true, autoSpeak: currentMode === "chat" });
+      sendMessage(msgInput.value, {
+        showUserBubble: true,
+        autoSpeak: currentMode === "chat" || currentMode === "reflex"
+      });
     });
 
     clearBtn.addEventListener("click", () => {
+      stopReflexTimer();
       histories[currentMode] = [];
       renderModeWelcome();
     });
@@ -2144,7 +2396,10 @@
       };
       recognition.onresult = (event) => {
         const transcript = event.results[0][0].transcript;
-        sendMessage(transcript, { showUserBubble: true, autoSpeak: currentMode === "chat" });
+        sendMessage(transcript, {
+          showUserBubble: true,
+          autoSpeak: currentMode === "chat" || currentMode === "reflex"
+        });
       };
 
       micBtn.addEventListener("click", () => {
