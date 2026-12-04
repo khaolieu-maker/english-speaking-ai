@@ -1087,6 +1087,16 @@
       gap: 12px;
     }
 
+    .quiz-stage.answered-correct {
+      border-color: var(--correct-border);
+      background: #f6fef9;
+    }
+
+    .quiz-stage.answered-wrong {
+      border-color: var(--wrong-border);
+      background: #fff8f8;
+    }
+
     .quiz-badge {
       align-self: flex-start;
       padding: 4px 10px;
@@ -1157,6 +1167,7 @@
       background: var(--correct-bg) !important;
       color: var(--correct-text) !important;
       border: 1.5px solid var(--correct-border) !important;
+      font-weight: 700;
     }
 
     .choice-btn.selected-wrong {
@@ -1164,6 +1175,7 @@
       background: var(--wrong-bg) !important;
       color: var(--wrong-text) !important;
       border: 1.5px solid var(--wrong-border) !important;
+      font-weight: 700;
     }
 
     .verdict-banner {
@@ -1249,6 +1261,14 @@
     .speak-btn:hover {
       background: #e2e8f0;
       color: var(--text);
+    }
+
+    .speak-btn.speaking,
+    .mini-speak-btn.speaking {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fca5a5;
+      font-weight: 700;
     }
 
     .translate-btn {
@@ -1731,7 +1751,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "kkay_english_pwa_state_v3";
+    const STORAGE_KEY = "kkay_english_pwa_state_v4";
 
     const welcomeScreen = document.getElementById("welcomeScreen");
     const modulePickerScreen = document.getElementById("modulePickerScreen");
@@ -1800,6 +1820,11 @@
     let reflexStartTime = null;
     let reflexIntervalId = null;
 
+    /* Quản lý trạng thái đọc & toggle dừng khi bấm lần 2 */
+    let activeSpeechKey = null;
+    let activeSpeechButton = null;
+    let activeSpeechDefaultLabel = "";
+
     const MODE_CONFIG = {
       chat: {
         bodyClass: "mode-chat",
@@ -1831,6 +1856,98 @@
       }
     };
 
+    function resetActiveSpeechUI() {
+      if (activeSpeechButton) {
+        activeSpeechButton.classList.remove("speaking");
+        if (activeSpeechDefaultLabel) {
+          activeSpeechButton.textContent = activeSpeechDefaultLabel;
+        }
+      }
+      activeSpeechKey = null;
+      activeSpeechButton = null;
+      activeSpeechDefaultLabel = "";
+    }
+
+    function stopSpeaking() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      resetActiveSpeechUI();
+    }
+
+    function pickVoice(langCode) {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+
+      const targetLower = (langCode || "en-US").toLowerCase();
+      if (targetLower.startsWith("vi")) {
+        return (
+          voices.find((v) => v.lang && v.lang.toLowerCase() === "vi-vn") ||
+          voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("vi")) ||
+          null
+        );
+      }
+
+      return (
+        voices.find((v) => v.lang && v.lang.toLowerCase() === targetLower) ||
+        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(targetLower.slice(0, 2))) ||
+        null
+      );
+    }
+
+    function toggleSpeak({ text, lang = null, speechKey = null, buttonEl = null, defaultLabel = "" }) {
+      if (!("speechSynthesis" in window)) return;
+      const content = (text || "").trim();
+      if (!content) return;
+
+      const resolvedLang = lang || voiceLangSelect.value || "en-US";
+      const resolvedKey = speechKey || `${resolvedLang}::${content}`;
+
+      if (activeSpeechKey === resolvedKey) {
+        stopSpeaking();
+        return;
+      }
+
+      stopSpeaking();
+
+      const utter = new SpeechSynthesisUtterance(content);
+      utter.lang = resolvedLang;
+      utter.rate = parseFloat(speechRateSelect.value) || 1;
+      const matchedVoice = pickVoice(resolvedLang);
+      if (matchedVoice) {
+        utter.voice = matchedVoice;
+      }
+
+      activeSpeechKey = resolvedKey;
+      activeSpeechButton = buttonEl || null;
+      activeSpeechDefaultLabel = defaultLabel || (buttonEl ? buttonEl.textContent : "");
+
+      if (activeSpeechButton) {
+        activeSpeechButton.classList.add("speaking");
+        activeSpeechButton.textContent = "Dừng đọc";
+      }
+
+      utter.onend = () => {
+        if (activeSpeechKey === resolvedKey) {
+          resetActiveSpeechUI();
+        }
+      };
+      utter.onerror = () => {
+        if (activeSpeechKey === resolvedKey) {
+          resetActiveSpeechUI();
+        }
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    if ("speechSynthesis" in window && typeof window.speechSynthesis.addEventListener === "function") {
+      window.speechSynthesis.addEventListener("voiceschanged", () => {
+        window.speechSynthesis.getVoices();
+      });
+    }
+
     function updateReflexErrorBadge() {
       reflexErrorBadge.textContent = `Lỗi dịch: ${reflexSession.translationErrors}`;
     }
@@ -1860,7 +1977,11 @@
       appendMessage("ai", formatted);
       histories.reflex.push({ role: "model", text: formatted });
       saveState();
-      speakText(promptText);
+      toggleSpeak({
+        text: promptText,
+        lang: voiceLangSelect.value || "en-US",
+        speechKey: `reflex-prompt-${reflexSession.promptCount}`
+      });
       startReflexTimer();
     }
 
@@ -1886,6 +2007,7 @@
     }
 
     function finishReflexSession() {
+      stopSpeaking();
       stopReflexTimer();
       reflexStartTime = null;
 
@@ -1933,7 +2055,15 @@
           listenBtn.type = "button";
           listenBtn.className = "mini-speak-btn";
           listenBtn.textContent = "Nghe gốc";
-          listenBtn.addEventListener("click", () => speakText(item.original));
+          listenBtn.addEventListener("click", () => {
+            toggleSpeak({
+              text: item.original,
+              lang: voiceLangSelect.value || "en-US",
+              speechKey: `summary-en-${idx}`,
+              buttonEl: listenBtn,
+              defaultLabel: "Nghe gốc"
+            });
+          });
 
           row.appendChild(content);
           row.appendChild(listenBtn);
@@ -2034,14 +2164,22 @@
       }
 
       playViBtn.onclick = () => {
-        if (!("speechSynthesis" in window)) return;
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(translatedText);
-        utter.lang = "vi-VN";
-        utter.rate = parseFloat(speechRateSelect.value) || 1;
-        window.speechSynthesis.speak(utter);
+        toggleSpeak({
+          text: translatedText,
+          lang: "vi-VN",
+          speechKey: `vi-trans-${normalizedKey}`,
+          buttonEl: playViBtn,
+          defaultLabel: "Nghe dịch"
+        });
       };
-      playViBtn.click();
+
+      toggleSpeak({
+        text: translatedText,
+        lang: "vi-VN",
+        speechKey: `vi-trans-${normalizedKey}`,
+        buttonEl: playViBtn,
+        defaultLabel: "Nghe dịch"
+      });
     }
 
     function applyScreenStage() {
@@ -2166,6 +2304,7 @@
       return { verdict, cleanReply };
     }
 
+    /* Trích xuất tiếng Anh khi đọc tiếng Anh (không dùng cho tiếng Việt) */
     function extractEnglishSpeech(rawLine) {
       let s = (rawLine || "").trim();
       s = s.replace(/\([^)]*\)/g, " ");
@@ -2185,23 +2324,13 @@
       return s.replace(/\s+/g, " ").trim();
     }
 
-    function speakText(text) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const englishOnly = extractEnglishSpeech(text);
-      const utter = new SpeechSynthesisUtterance(englishOnly || text);
-      utter.lang = voiceLangSelect.value || "en-US";
-      utter.rate = parseFloat(speechRateSelect.value) || 1;
-      window.speechSynthesis.speak(utter);
-    }
-
     function getExtractableEnglishLines(fullText) {
       const lines = (fullText || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
       const items = [];
       for (const line of lines) {
         const isVocabEntry = /^\d+\.\s+/.test(line);
         const isExampleLine = /^(Ví dụ|Câu hoàn chỉnh):\s*/i.test(line);
-        const hasBlankLine = /_{3,}/.test(line);
+        const hasBlankLine = /_{2,}/.test(line);
         if (isVocabEntry || isExampleLine || hasBlankLine) {
           const speechText = extractEnglishSpeech(line);
           if (speechText && /[a-zA-Z]{2,}/.test(speechText)) {
@@ -2232,22 +2361,54 @@
       return choices;
     }
 
-    function stripChoiceLines(fullText) {
-      return (fullText || "")
+    /* Lấy riêng phần câu hỏi hiện tại (bỏ lời giải thích câu trước và bỏ dòng đáp án A-D) */
+    function extractActiveQuestionDisplay(fullText) {
+      const rawLines = (fullText || "")
         .split(/\r?\n/)
-        .filter((line) => !/^\s*[A-D]\.\s*.+$/.test(line.trim()))
-        .join("\n")
-        .trim();
+        .map((l) => l.trim())
+        .filter((line) => line && !/^[A-D]\.\s*.+$/.test(line));
+
+      const afterNextMarkerIdx = rawLines.findIndex((l) => /^câu tiếp theo\s*:?$/i.test(l));
+      let scopedLines = afterNextMarkerIdx >= 0 ? rawLines.slice(afterNextMarkerIdx + 1) : rawLines;
+
+      const filtered = scopedLines.filter((line) => {
+        if (/^đáp án đúng là\b/i.test(line)) return false;
+        if (/^câu hoàn chỉnh\s*:/i.test(line)) return false;
+        if (/^giải thích\s*:/i.test(line)) return false;
+        return true;
+      });
+
+      return (filtered.join("\n") || scopedLines.join("\n") || fullText || "").trim();
+    }
+
+    /* Chỉ lấy câu hỏi tiếng Anh đang làm để đọc (không đọc hết từ đầu hay giải thích) */
+    function extractCurrentQuestionSpeech(displayQuestionText) {
+      const lines = (displayQuestionText || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const blankLine = lines.find((l) => /_{2,}/.test(l));
+      if (blankLine) {
+        return blankLine.replace(/_{2,}/g, "blank").trim();
+      }
+      const englishLine = [...lines].reverse().find((l) => /^[A-Za-z0-9\s',.?!-]+$/.test(l) && /[a-zA-Z]{2,}/.test(l));
+      return (englishLine || displayQuestionText || "").trim();
     }
 
     function requestNextQuestion() {
-      sendMessage("Câu tiếp theo", { showUserBubble: false, autoSpeak: false });
+      stopSpeaking();
+      sendMessage("Câu tiếp theo", { showUserBubble: false, autoSpeak: false, isNextQuestion: true });
     }
 
-    function renderQuizCard(questionText, choices) {
+    function renderQuizCard(questionText, choices, options = {}) {
+      const { verdict = null, feedbackText = "", selectedLabel = "" } = options;
+      stopSpeaking();
       chatBox.innerHTML = "";
+
+      const displayQuestion = extractActiveQuestionDisplay(questionText);
+      const questionSpeechText = extractCurrentQuestionSpeech(displayQuestion);
+
       const stage = document.createElement("div");
       stage.className = "quiz-stage";
+      if (verdict === "correct") stage.classList.add("answered-correct");
+      if (verdict === "wrong") stage.classList.add("answered-wrong");
 
       const badge = document.createElement("div");
       badge.className = "quiz-badge";
@@ -2256,16 +2417,27 @@
 
       const qText = document.createElement("div");
       qText.className = "quiz-question-text";
-      qText.textContent = stripChoiceLines(questionText) || questionText;
+      qText.textContent = displayQuestion;
       stage.appendChild(qText);
 
       const banner = document.createElement("div");
       banner.className = "verdict-banner";
+      if (verdict === "correct") {
+        banner.classList.add("visible", "correct");
+        banner.textContent = `ĐÚNG — Bạn đã chọn: ${selectedLabel}`;
+      } else if (verdict === "wrong") {
+        banner.classList.add("visible", "wrong");
+        banner.textContent = `SAI — Bạn đã chọn: ${selectedLabel}`;
+      }
       stage.appendChild(banner);
 
       const feedbackBox = document.createElement("div");
       feedbackBox.className = "sub-card";
-      feedbackBox.style.display = "none";
+      feedbackBox.style.display = feedbackText ? "block" : "none";
+      if (feedbackText) {
+        feedbackBox.innerHTML = `<div class="sub-card-title">Giải thích đáp án vừa chọn</div><div class="msg-body"></div>`;
+        feedbackBox.querySelector(".msg-body").textContent = feedbackText;
+      }
       stage.appendChild(feedbackBox);
 
       const choiceCard = document.createElement("div");
@@ -2273,7 +2445,7 @@
 
       const choiceTitle = document.createElement("div");
       choiceTitle.className = "sub-card-title";
-      choiceTitle.textContent = "Chọn 1 đáp án";
+      choiceTitle.textContent = verdict ? "Kết quả lựa chọn của bạn" : "Chọn 1 đáp án";
       choiceCard.appendChild(choiceTitle);
 
       const choiceWrap = document.createElement("div");
@@ -2284,6 +2456,15 @@
         btn.type = "button";
         btn.className = "choice-btn";
         btn.textContent = opt.label;
+
+        const isChosen = selectedLabel && opt.label.toLowerCase() === selectedLabel.trim().toLowerCase();
+        if (verdict) {
+          btn.disabled = true;
+          if (isChosen) {
+            btn.classList.add(verdict === "correct" ? "selected-correct" : "selected-wrong");
+          }
+        }
+
         btn.addEventListener("click", () => {
           if (btn.disabled) return;
           choiceWrap.querySelectorAll(".choice-btn").forEach((b) => {
@@ -2292,7 +2473,8 @@
           sendMessage(opt.label, {
             showUserBubble: false,
             autoSpeak: false,
-            sourceChoiceBtn: btn
+            sourceChoiceBtn: btn,
+            activeQuestionContext: questionText
           });
         });
         choiceWrap.appendChild(btn);
@@ -2308,7 +2490,15 @@
       speakBtn.type = "button";
       speakBtn.className = "speak-btn";
       speakBtn.textContent = "Nghe đọc câu hỏi";
-      speakBtn.addEventListener("click", () => speakText(questionText));
+      speakBtn.addEventListener("click", () => {
+        toggleSpeak({
+          text: questionSpeechText,
+          lang: voiceLangSelect.value || "en-US",
+          speechKey: `quiz-q-${questionSpeechText}`,
+          buttonEl: speakBtn,
+          defaultLabel: "Nghe đọc câu hỏi"
+        });
+      });
       actionsWrap.appendChild(speakBtn);
 
       const nextBtn = document.createElement("button");
@@ -2321,7 +2511,17 @@
       stage.appendChild(actionsWrap);
       chatBox.appendChild(stage);
       chatBox.scrollTop = chatBox.scrollHeight;
-      activeQuizCard = { stage, banner, feedbackBox, questionText };
+
+      activeQuizCard = {
+        stage,
+        banner,
+        feedbackBox,
+        questionText,
+        choices,
+        verdict,
+        feedbackText,
+        selectedLabel
+      };
     }
 
     function appendMessage(role, text, verdict = null) {
@@ -2332,26 +2532,13 @@
           return chatBox.firstElementChild;
         }
         if (activeQuizCard) {
-          const { banner, feedbackBox } = activeQuizCard;
-          banner.classList.add("visible");
-          if (verdict === "correct") {
-            banner.classList.remove("wrong");
-            banner.classList.add("correct");
-            banner.textContent = "Chính xác! Bạn đã chọn đúng đáp án.";
-          } else if (verdict === "wrong") {
-            banner.classList.remove("correct");
-            banner.classList.add("wrong");
-            banner.textContent = "Chưa chính xác! Xem giải thích bên dưới hoặc bấm Câu tiếp theo.";
-          } else {
-            banner.classList.remove("wrong");
-            banner.classList.add("correct");
-            banner.textContent = "Đã ghi nhận lựa chọn của bạn:";
-          }
-          feedbackBox.style.display = "block";
-          feedbackBox.innerHTML = `<div class="sub-card-title">Giải thích &amp; gợi ý</div><div class="msg-body"></div>`;
-          feedbackBox.querySelector(".msg-body").textContent = text;
-          chatBox.scrollTop = chatBox.scrollHeight;
-          return feedbackBox;
+          const { questionText, choices: savedChoices, selectedLabel } = activeQuizCard;
+          renderQuizCard(questionText, savedChoices, {
+            verdict,
+            feedbackText: text,
+            selectedLabel
+          });
+          return activeQuizCard.feedbackBox;
         }
       }
 
@@ -2380,7 +2567,7 @@
           const listWrap = document.createElement("div");
           listWrap.className = "inline-speak-list";
 
-          englishItems.forEach((item) => {
+          englishItems.forEach((item, idx) => {
             const row = document.createElement("div");
             row.className = "inline-speak-item";
 
@@ -2392,7 +2579,15 @@
             miniBtn.type = "button";
             miniBtn.className = "mini-speak-btn";
             miniBtn.textContent = "Nghe";
-            miniBtn.addEventListener("click", () => speakText(item.speech));
+            miniBtn.addEventListener("click", () => {
+              toggleSpeak({
+                text: item.speech,
+                lang: voiceLangSelect.value || "en-US",
+                speechKey: `mini-${idx}-${item.speech}`,
+                buttonEl: miniBtn,
+                defaultLabel: "Nghe"
+              });
+            });
 
             row.appendChild(labelEl);
             row.appendChild(miniBtn);
@@ -2410,7 +2605,16 @@
         speakBtn.type = "button";
         speakBtn.className = "speak-btn";
         speakBtn.textContent = "Nghe đọc";
-        speakBtn.addEventListener("click", () => speakText(text));
+        const defaultSpeakText = extractEnglishSpeech(text) || text;
+        speakBtn.addEventListener("click", () => {
+          toggleSpeak({
+            text: defaultSpeakText,
+            lang: voiceLangSelect.value || "en-US",
+            speechKey: `msg-${defaultSpeakText}`,
+            buttonEl: speakBtn,
+            defaultLabel: "Nghe đọc"
+          });
+        });
         actionsWrap.appendChild(speakBtn);
 
         if (currentMode === "reflex") {
@@ -2444,6 +2648,7 @@
     }
 
     function renderModeWelcome() {
+      stopSpeaking();
       applyModeTheme();
       activeQuizCard = null;
       const cfg = MODE_CONFIG[currentMode];
@@ -2451,9 +2656,11 @@
       const currentHistory = histories[currentMode];
 
       if (currentMode === "fill_blank" && currentHistory.length > 0) {
-        const lastAi = [...currentHistory].reverse().find((m) => m.role === "model");
-        if (lastAi && extractChoices(lastAi.text).length > 0) {
-          renderQuizCard(lastAi.text, extractChoices(lastAi.text));
+        const lastAiWithChoices = [...currentHistory]
+          .reverse()
+          .find((m) => m.role === "model" && extractChoices(m.text).length > 0);
+        if (lastAiWithChoices) {
+          renderQuizCard(lastAiWithChoices.text, extractChoices(lastAiWithChoices.text));
           saveState();
           return;
         }
@@ -2469,11 +2676,24 @@
       saveState();
     }
 
-    async function sendMessage(text, { showUserBubble = true, autoSpeak = true, sourceChoiceBtn = null } = {}) {
+    async function sendMessage(
+      text,
+      {
+        showUserBubble = true,
+        autoSpeak = true,
+        sourceChoiceBtn = null,
+        activeQuestionContext = "",
+        isNextQuestion = false
+      } = {}
+    ) {
       const cleanText = (text || "").trim();
       const topic = (topicInput.value || "Giao tiếp hàng ngày").trim();
 
       if (!cleanText && (currentMode === "chat" || currentMode === "reflex")) return;
+
+      if (currentMode === "fill_blank" && activeQuizCard && !isNextQuestion) {
+        activeQuizCard.selectedLabel = cleanText;
+      }
 
       let elapsedSuffix = "";
       if (currentMode === "reflex" && reflexStartTime) {
@@ -2497,6 +2717,10 @@
         ? `Hãy đóng vai luyện phản xạ nói ngắn gọn, tự nhiên và sửa lỗi nếu có cho câu trả lời này: "${cleanText}"`
         : cleanText;
 
+      const historyForApi = currentMode === "fill_blank" && isNextQuestion
+        ? []
+        : histories[currentMode].map(({ role, text }) => ({ role, text }));
+
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
@@ -2506,7 +2730,7 @@
             topic,
             message: payloadMessage,
             level: levelSelect.value,
-            history: histories[currentMode].map(({ role, text }) => ({ role, text }))
+            history: historyForApi
           })
         });
 
@@ -2528,7 +2752,11 @@
           sourceChoiceBtn.classList.add(verdict === "correct" ? "selected-correct" : "selected-wrong");
         }
 
-        appendMessage("ai", cleanReply, verdict);
+        const replyToShow = currentMode === "fill_blank" && isNextQuestion
+          ? extractActiveQuestionDisplay(cleanReply) + (extractChoices(cleanReply).length ? "\n" + extractChoices(cleanReply).map((c) => c.label).join("\n") : "")
+          : cleanReply;
+
+        appendMessage("ai", replyToShow, verdict);
 
         if (cleanText) {
           histories[currentMode].push({
@@ -2537,11 +2765,15 @@
             verdict: verdict
           });
         }
-        histories[currentMode].push({ role: "model", text: cleanReply });
+        histories[currentMode].push({ role: "model", text: replyToShow });
         saveState();
 
         if (autoSpeak && (currentMode === "chat" || currentMode === "reflex")) {
-          speakText(cleanReply);
+          toggleSpeak({
+            text: extractEnglishSpeech(replyToShow) || replyToShow,
+            lang: voiceLangSelect.value || "en-US",
+            speechKey: `auto-${Date.now()}`
+          });
         }
       } catch (err) {
         appendMessage("ai", "Lỗi kết nối máy chủ. Vui lòng thử lại.");
@@ -2626,27 +2858,32 @@
     }
 
     startLearningBtn.addEventListener("click", () => {
+      stopSpeaking();
       screenStage = "picker";
       applyScreenStage();
     });
 
     continueLearningBtn.addEventListener("click", () => {
+      stopSpeaking();
       screenStage = "app";
       applyScreenStage();
     });
 
     backToWelcomeBtn.addEventListener("click", () => {
+      stopSpeaking();
       screenStage = "welcome";
       applyScreenStage();
     });
 
     openPickerBtn.addEventListener("click", () => {
+      stopSpeaking();
       screenStage = "picker";
       applyScreenStage();
     });
 
     moduleCards.forEach((card) => {
       card.addEventListener("click", () => {
+        stopSpeaking();
         const chosenMode = card.dataset.selectMode;
         if (chosenMode && MODE_CONFIG[chosenMode]) {
           currentMode = chosenMode;
@@ -2676,23 +2913,28 @@
 
     topicChips.forEach((chip) => {
       chip.addEventListener("click", () => {
+        stopSpeaking();
         topicInput.value = chip.dataset.topic;
         histories[currentMode] = [];
+        activeQuizCard = null;
         chatBox.innerHTML = "";
         saveState();
-        sendMessage("", { showUserBubble: false, autoSpeak: false });
+        sendMessage("", { showUserBubble: false, autoSpeak: false, isNextQuestion: true });
       });
     });
 
     generateBtn.addEventListener("click", () => {
+      stopSpeaking();
       histories[currentMode] = [];
+      activeQuizCard = null;
       chatBox.innerHTML = "";
       saveState();
-      sendMessage("", { showUserBubble: false, autoSpeak: false });
+      sendMessage("", { showUserBubble: false, autoSpeak: false, isNextQuestion: true });
     });
 
     chatForm.addEventListener("submit", (e) => {
       e.preventDefault();
+      stopSpeaking();
       sendMessage(msgInput.value, {
         showUserBubble: true,
         autoSpeak: currentMode === "chat" || currentMode === "reflex"
@@ -2700,9 +2942,11 @@
     });
 
     clearBtn.addEventListener("click", () => {
+      stopSpeaking();
       stopReflexTimer();
       reflexStartTime = null;
       histories[currentMode] = [];
+      activeQuizCard = null;
       if (currentMode === "reflex") {
         reflexSession = {
           promptCount: 0,
@@ -2724,6 +2968,7 @@
       });
 
       recognition.onstart = () => {
+        stopSpeaking();
         micBtn.classList.add("active");
         micBtn.textContent = "Đang nghe...";
       };
