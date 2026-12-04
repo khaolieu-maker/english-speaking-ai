@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#2563eb" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="AI Luyện Nói" />
@@ -526,7 +527,7 @@
 
     function parseResultTag(rawReply) {
       const text = rawReply || "";
-      const match = text.match(/^\s*\[RESULT:\s*(CORRECT\vert{}WRONG)\]\s*\r?\n?/i);
+      const match = text.match(/^\s*\[RESULT:\s*(CORRECT|WRONG)\]\s*\r?\n?/i);
       if (!match) {
         return { verdict: null, cleanReply: text };
       }
@@ -649,4 +650,68 @@
       }
     }
 
-    modeTabs.forEach((tab) =>
+    modeTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        modeTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        currentMode = tab.dataset.mode;
+        renderModeWelcome();
+      });
+    });
+
+    topicChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        topicInput.value = chip.dataset.topic;
+        histories[currentMode] = [];
+        chatBox.innerHTML = "";
+        sendMessage("", { showUserBubble: false, autoSpeak: false });
+      });
+    });
+
+    generateBtn.addEventListener("click", () => {
+      histories[currentMode] = [];
+      chatBox.innerHTML = "";
+      sendMessage("", { showUserBubble: false, autoSpeak: false });
+    });
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendMessage(msgInput.value, { showUserBubble: true, autoSpeak: currentMode === "chat" });
+    });
+
+    clearBtn.addEventListener("click", () => {
+      histories[currentMode] = [];
+      renderModeWelcome();
+    });
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      const recognition = new SpeechRecognition();
+      recognition.lang = "en-US";
+      recognition.interimResults = false;
+
+      recognition.onstart = () => {
+        micBtn.classList.add("active");
+        micBtn.textContent = "Đang nghe...";
+      };
+      recognition.onend = () => {
+        micBtn.classList.remove("active");
+        micBtn.textContent = "Mic";
+      };
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        sendMessage(transcript, { showUserBubble: true, autoSpeak: currentMode === "chat" });
+      };
+
+      micBtn.addEventListener("click", () => {
+        recognition.start();
+      });
+    } else {
+      micBtn.disabled = true;
+      micBtn.textContent = "No Mic";
+    }
+
+    renderModeWelcome();
+  </script>
+</body>
+</html>
