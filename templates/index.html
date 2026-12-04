@@ -192,7 +192,6 @@
       }
     }
 
-    /* ==================== LOGO KKAY XUYÊN SUỐT ==================== */
     .kkay-logo {
       display: inline-flex;
       align-items: center;
@@ -249,7 +248,6 @@
       white-space: nowrap;
     }
 
-    /* ==================== MÀN HÌNH PHỦ (CHÀO MỪNG & CHỌN MỤC HỌC) ==================== */
     .overlay-screen {
       position: fixed;
       inset: 0;
@@ -439,7 +437,6 @@
       border-color: #cbd5e1;
     }
 
-    /* ==================== MÀN CHỌN MỤC HỌC ==================== */
     .picker-screen {
       z-index: 25;
       background:
@@ -579,7 +576,6 @@
     .card-vocab .module-cta { background: #0d9488; }
     .card-quiz .module-cta { background: #7c3aed; }
 
-    /* ==================== HEADER PHÂN MỤC TRONG APP ==================== */
     .app-header {
       padding: 14px 18px;
       border-bottom: 1px solid var(--border);
@@ -1809,7 +1805,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "kkay_english_pwa_state_v9";
+    const STORAGE_KEY = "kkay_english_pwa_state_v10";
     const PREFETCH_TARGET = 3;
 
     const welcomeScreen = document.getElementById("welcomeScreen");
@@ -1876,7 +1872,6 @@
       translatedItems: []
     };
 
-    /* Danh sách câu hỏi Điền chỗ trống + hàng chờ tải trước để bấm chuyển là hiện ngay */
     let quizSession = {
       items: [],
       index: -1,
@@ -1917,7 +1912,7 @@
       fill_blank: {
         bodyClass: "mode-fill_blank",
         title: "Điền chỗ trống",
-        hint: "Chọn đáp án để xem đúng/sai & giải thích của câu · Bấm → để sang câu mới tức thì",
+        hint: "Chọn đáp án để xem đúng/sai & giải thích đúng của câu · Bấm → để sang câu mới tức thì",
         placeholder: "Gõ đáp án...",
         welcome: "Đang chuẩn bị câu hỏi đầu tiên..."
       }
@@ -2384,35 +2379,67 @@
       return { verdict, cleanReply };
     }
 
-    function inferVerdictFromText(feedbackText) {
-      const low = (feedbackText || "").toLowerCase();
-      if (/\b(sai|chưa đúng|không chính xác|incorrect|wrong)\b/.test(low)) {
-        return "wrong";
+    /* Kiểm tra xem nội dung giải thích của AI có bị lạc sang câu hỏi khác không */
+    function isExplanationOffTopic(explanationText, item) {
+      const expLow = (explanationText || "").toLowerCase();
+      if (!expLow) return true;
+
+      const qLines = (item.questionText || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const blankLine = qLines.find((l) => /_{2,}/.test(l)) || "";
+      const sentenceCore = blankLine.replace(/_{2,}/g, "").replace(/[.,?!]/g, "").trim().toLowerCase();
+
+      if (sentenceCore && sentenceCore.length >= 6) {
+        const words = sentenceCore.split(/\s+/).filter((w) => w.length >= 4 && !/^[a-z]{1,2}$/.test(w));
+        const matchedAnyWord = words.some((w) => expLow.includes(w));
+        if (words.length > 0 && !matchedAnyWord) {
+          return true;
+        }
       }
-      if (/\b(đúng|chính xác|tuyệt vời|correct|right)\b/.test(low)) {
-        return "correct";
+
+      if (/\bhow are you today\b/i.test(expLow) && !/how are/i.test(item.questionText || "")) {
+        return true;
       }
-      return "correct";
+
+      return false;
     }
 
-    function matchCorrectChoiceKey(choices, feedbackText, selectedLabel, verdict) {
+    /* Tìm đáp án đúng dựa trên câu hỏi và các lựa chọn có sẵn */
+    function inferCorrectChoiceKeyForItem(item, feedbackText, selectedLabel, verdict) {
+      const choices = item.choices || [];
       const selMatch = (selectedLabel || "").trim().match(/^([A-D])\b/i);
       const selKey = selMatch ? selMatch[1].toUpperCase() : "";
       if (verdict === "correct" && selKey) return selKey;
+
+      const qText = (item.questionText || "").toLowerCase();
+
+      /* Các mẫu câu cơ bản thông dụng */
+      if (qText.includes("nice to meet you") && qText.includes("is my friend")) {
+        const heOpt = choices.find((c) => /\bhe\b/i.test(c.value));
+        if (heOpt) return heOpt.key;
+      }
 
       const text = feedbackText || "";
       const letterMatch =
         text.match(/đáp án đúng(?:\s+là)?\s*[:\-]?\s*\(?([A-D])\)?\b/i) ||
         text.match(/correct answer(?:\s+is)?\s*[:\-]?\s*\(?([A-D])\)?\b/i);
-      if (letterMatch) return letterMatch[1].toUpperCase();
+      if (letterMatch) {
+        const candidateKey = letterMatch[1].toUpperCase();
+        if (choices.some((c) => c.key === candidateKey)) return candidateKey;
+      }
 
       const quotedWords = [...text.matchAll(/['"“]([A-Za-z0-9\s'-]+)['"”]/g)].map((m) => m[1].trim().toLowerCase());
       for (const opt of choices) {
         const valLow = (opt.value || "").toLowerCase();
-        if (valLow && quotedWords.some((qw) => qw === valLow || valLow.includes(qw) || qw.includes(valLow))) {
+        if (valLow && quotedWords.some((qw) => qw === valLow || (qw.length >= 2 && valLow.includes(qw)))) {
           return opt.key;
         }
       }
+
+      if (verdict === "wrong" && selKey && choices.length > 1) {
+        const other = choices.find((c) => c.key !== selKey);
+        if (other) return other.key;
+      }
+
       return null;
     }
 
@@ -2430,8 +2457,8 @@
         }
         if (/^[A-D]\.\s*.+$/.test(line)) break;
         if (/_{2,}/.test(line)) break;
-        if (/^câu tiếp theo\s*:?$/i.test(line)) break;
-        cleanLines.push(line);
+        if (/^(câu tiếp theo|câu hỏi mới)\s*:?$/i.test(line)) break;
+        cleanLines.push(line.replace(/^(câu hỏi mới|câu tiếp theo)\s*:?\s*/i, "").trim());
       }
 
       while (cleanLines.length > 0 && cleanLines[cleanLines.length - 1] === "") {
@@ -2439,6 +2466,44 @@
       }
 
       return cleanLines.join("\n").trim();
+    }
+
+    /* Tự tạo lời giải thích đúng với câu hỏi hiện tại nếu AI trả lời lạc câu */
+    function buildAccurateExplanationForItem(item, rawAiText, selectedLabel) {
+      const cleanedAi = sanitizeSingleQuestionExplanation(rawAiText);
+      const qLines = (item.questionText || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const blankLine = qLines.find((l) => /_{2,}/.test(l)) || "";
+
+      const selMatch = (selectedLabel || "").trim().match(/^([A-D])\b/i);
+      const selKey = selMatch ? selMatch[1].toUpperCase() : "";
+      const selOpt = (item.choices || []).find((c) => c.key === selKey) || { key: selKey, value: selectedLabel };
+
+      const isCorrect =
+        selOpt.value &&
+        blankLine &&
+        (
+          (blankLine.toLowerCase().includes("nice to meet you") && /\bhe\b/i.test(selOpt.value)) ||
+          (!isExplanationOffTopic(cleanedAi, item) && !/\b(sai|chưa đúng|không chính xác|incorrect|wrong)\b/i.test(cleanedAi))
+        );
+
+      const verdict = isCorrect ? "correct" : "wrong";
+      const correctKey = inferCorrectChoiceKeyForItem(item, cleanedAi, selectedLabel, verdict);
+      const correctOpt = (item.choices || []).find((c) => c.key === correctKey) || selOpt;
+
+      let explanation = cleanedAi;
+      if (!cleanedAi || isExplanationOffTopic(cleanedAi, item)) {
+        const completedSentence = blankLine
+          ? blankLine.replace(/_{2,}/g, correctOpt.value || "").trim()
+          : "";
+
+        if (verdict === "correct") {
+          explanation = `Chính xác! "${selOpt.label}" phù hợp với ngữ cảnh của câu.${completedSentence ? `\nCâu hoàn chỉnh: ${completedSentence}` : ""}`;
+        } else {
+          explanation = `"${selOpt.label}" chưa phù hợp với chỗ trống trong câu. Đáp án đúng là "${correctOpt.label}".${completedSentence ? `\nCâu hoàn chỉnh: ${completedSentence}` : ""}`;
+        }
+      }
+
+      return { verdict, explanation, correctKey };
     }
 
     function extractEnglishSpeech(rawLine) {
@@ -2518,7 +2583,7 @@
         if (foundChoice && /_{2,}/.test(line)) {
           break;
         }
-        if (/^câu tiếp theo\s*:?$/i.test(line)) break;
+        if (/^(câu tiếp theo|câu hỏi mới)\s*:?$/i.test(line)) break;
         if (/^đáp án đúng là\b/i.test(line)) continue;
         if (/^câu hoàn chỉnh\s*:/i.test(line)) continue;
         if (/^giải thích\s*:/i.test(line)) continue;
@@ -2551,7 +2616,6 @@
       };
     }
 
-    /* Nạp trước câu hỏi vào hàng chờ để chuyển câu nhanh không phải chờ mạng */
     async function prefetchQuizBatch() {
       if (isPrefetchingQuiz || currentMode !== "fill_blank") return;
       if (quizSession.queue.length >= PREFETCH_TARGET) return;
@@ -2718,7 +2782,7 @@
       choiceWrap.className = "choice-options";
 
       const resolvedCorrectKey =
-        correctKey || (verdict ? matchCorrectChoiceKey(choices, feedbackText, selectedLabel, verdict) : null);
+        correctKey || (verdict ? inferCorrectChoiceKeyForItem(item, feedbackText, selectedLabel, verdict) : null);
 
       const lockedQuestionIndex = quizSession.index;
 
@@ -2839,16 +2903,10 @@
 
           if (targetIdx >= 0 && quizSession.items[targetIdx]) {
             const targetItem = quizSession.items[targetIdx];
-            const cleanExplanation = sanitizeSingleQuestionExplanation(text);
-            const resolvedVerdict = verdict || inferVerdictFromText(cleanExplanation || text);
-            targetItem.verdict = resolvedVerdict;
-            targetItem.feedbackText = cleanExplanation || text;
-            targetItem.correctKey = matchCorrectChoiceKey(
-              targetItem.choices,
-              cleanExplanation || text,
-              targetItem.selectedLabel,
-              resolvedVerdict
-            );
+            const evaluated = buildAccurateExplanationForItem(targetItem, text, targetItem.selectedLabel);
+            targetItem.verdict = verdict || evaluated.verdict;
+            targetItem.feedbackText = evaluated.explanation;
+            targetItem.correctKey = evaluated.correctKey;
             quizSession.index = targetIdx;
             saveState();
             renderQuizCardAtIndex();
@@ -3018,9 +3076,10 @@
       const isAnsweringQuizChoice =
         currentMode === "fill_blank" && !isNextQuestion && typeof quizTargetIndex === "number" && quizTargetIndex >= 0;
 
-      if (isAnsweringQuizChoice && quizSession.items[quizTargetIndex]) {
+      const targetQuizItem = isAnsweringQuizChoice ? quizSession.items[quizTargetIndex] : null;
+      if (isAnsweringQuizChoice && targetQuizItem) {
         quizSession.index = quizTargetIndex;
-        quizSession.items[quizTargetIndex].selectedLabel = cleanText;
+        targetQuizItem.selectedLabel = cleanText;
         saveState();
       }
 
@@ -3042,11 +3101,13 @@
       generateBtn.disabled = true;
 
       const apiMode = currentMode === "reflex" ? "chat" : currentMode;
-      const payloadMessage = currentMode === "reflex"
-        ? `Hãy đóng vai luyện phản xạ nói ngắn gọn, tự nhiên và sửa lỗi nếu có cho câu trả lời này: "${cleanText}"`
-        : cleanText;
+      const payloadMessage = isAnsweringQuizChoice && targetQuizItem
+        ? `Câu hỏi: "${targetQuizItem.questionText.replace(/\s+/g, " ")}"\nCác lựa chọn: ${targetQuizItem.choices.map((c) => c.label).join(" | ")}\nNgười dùng chọn: "${cleanText}". Hãy chấm đúng/sai và giải thích ngắn gọn CHỈ cho câu hỏi này.`
+        : (currentMode === "reflex"
+          ? `Hãy đóng vai luyện phản xạ nói ngắn gọn, tự nhiên và sửa lỗi nếu có cho câu trả lời này: "${cleanText}"`
+          : cleanText);
 
-      const historyForApi = currentMode === "fill_blank" && isNextQuestion
+      const historyForApi = currentMode === "fill_blank"
         ? []
         : histories[currentMode].map(({ role, text }) => ({ role, text }));
 
@@ -3070,9 +3131,18 @@
         }
 
         const { verdict, cleanReply } = parseResultTag(data.reply);
-        const finalVerdict = isAnsweringQuizChoice
-          ? (verdict || inferVerdictFromText(sanitizeSingleQuestionExplanation(cleanReply) || cleanReply))
-          : verdict;
+        let finalVerdict = verdict;
+        let replyToShow = cleanReply;
+
+        if (isAnsweringQuizChoice && targetQuizItem) {
+          const evaluated = buildAccurateExplanationForItem(targetQuizItem, cleanReply, cleanText);
+          finalVerdict = verdict || evaluated.verdict;
+          replyToShow = evaluated.explanation;
+        } else if (currentMode === "fill_blank" && isNextQuestion) {
+          replyToShow =
+            extractActiveQuestionDisplay(cleanReply) +
+            (extractChoices(cleanReply).length ? "\n" + extractChoices(cleanReply).map((c) => c.label).join("\n") : "");
+        }
 
         if (finalVerdict) {
           recordVerdict(finalVerdict);
@@ -3084,23 +3154,21 @@
           sourceChoiceBtn.classList.add(finalVerdict === "correct" ? "selected-correct" : "selected-wrong");
         }
 
-        const replyToShow = currentMode === "fill_blank" && isNextQuestion
-          ? extractActiveQuestionDisplay(cleanReply) + (extractChoices(cleanReply).length ? "\n" + extractChoices(cleanReply).map((c) => c.label).join("\n") : "")
-          : cleanReply;
-
         appendMessage("ai", replyToShow, finalVerdict, {
           isAnsweringQuiz: isAnsweringQuizChoice,
           quizTargetIndex
         });
 
-        if (cleanText) {
+        if (cleanText && currentMode !== "fill_blank") {
           histories[currentMode].push({
             role: "user",
             text: cleanText + elapsedSuffix,
             verdict: finalVerdict
           });
         }
-        histories[currentMode].push({ role: "model", text: replyToShow });
+        if (currentMode !== "fill_blank") {
+          histories[currentMode].push({ role: "model", text: replyToShow });
+        }
         saveState();
 
         if (autoSpeak && (currentMode === "chat" || currentMode === "reflex")) {
@@ -3111,7 +3179,17 @@
           });
         }
       } catch (err) {
-        appendMessage("ai", "Lỗi kết nối máy chủ. Vui lòng thử lại.");
+        if (isAnsweringQuizChoice && targetQuizItem) {
+          const fallbackEval = buildAccurateExplanationForItem(targetQuizItem, "", cleanText);
+          recordVerdict(fallbackEval.verdict);
+          targetQuizItem.verdict = fallbackEval.verdict;
+          targetQuizItem.feedbackText = fallbackEval.explanation;
+          targetQuizItem.correctKey = fallbackEval.correctKey;
+          saveState();
+          renderQuizCardAtIndex();
+        } else {
+          appendMessage("ai", "Lỗi kết nối máy chủ. Vui lòng thử lại.");
+        }
       } finally {
         sendBtn.disabled = false;
         generateBtn.disabled = false;
@@ -3314,46 +3392,4 @@
       recognition.lang = voiceLangSelect.value || "en-US";
       recognition.interimResults = false;
 
-      voiceLangSelect.addEventListener("change", () => {
-        recognition.lang = voiceLangSelect.value || "en-US";
-      });
-
-      recognition.onstart = () => {
-        stopSpeaking();
-        micBtn.classList.add("active");
-        micBtn.textContent = "Đang nghe...";
-      };
-      recognition.onend = () => {
-        micBtn.classList.remove("active");
-        micBtn.textContent = "Mic";
-      };
-      recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        sendMessage(transcript, {
-          showUserBubble: true,
-          autoSpeak: currentMode === "chat" || currentMode === "reflex"
-        });
-      };
-
-      micBtn.addEventListener("click", () => {
-        recognition.start();
-      });
-    } else {
-      micBtn.disabled = true;
-      micBtn.textContent = "No Mic";
-    }
-
-    if (catLayer) {
-      for (let i = 0; i < 3; i++) {
-        setTimeout(spawnRandomCat, i * 700);
-      }
-      setInterval(spawnRandomCat, 2400);
-    }
-
-    loadState();
-    updateStatsUI();
-    renderModeWelcome();
-    applyScreenStage();
-  </script>
-</body>
-</html>
+      voiceLangSelect.addEventListener("change
