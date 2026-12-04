@@ -1809,7 +1809,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "kkay_english_pwa_state_v6";
+    const STORAGE_KEY = "kkay_english_pwa_state_v7";
 
     const welcomeScreen = document.getElementById("welcomeScreen");
     const modulePickerScreen = document.getElementById("modulePickerScreen");
@@ -1875,7 +1875,7 @@
       translatedItems: []
     };
 
-    /* Danh sách các câu hỏi Điền chỗ trống để điều hướng qua lại bằng mũi tên ← và → */
+    /* Danh sách câu hỏi Điền chỗ trống để điều hướng qua lại bằng mũi tên ← và → */
     let quizSession = {
       items: [],
       index: -1
@@ -1915,7 +1915,7 @@
         title: "Điền chỗ trống",
         hint: "Chọn đáp án để xem đúng/sai & giải thích ngay bên dưới · Dùng ← / → để qua lại câu",
         placeholder: "Gõ đáp án...",
-        welcome: "Chọn chủ đề và bấm 'Tạo bài mới' hoặc bấm '→' để bắt đầu làm câu điền vào chỗ trống."
+        welcome: "Bấm '→' để bắt đầu làm câu điền vào chỗ trống."
       }
     };
 
@@ -2469,7 +2469,7 @@
         .filter((line) => line && !/^[A-D]\.\s*.+$/.test(line));
 
       const afterNextMarkerIdx = rawLines.findIndex((l) => /^câu tiếp theo\s*:?$/i.test(l));
-      let scopedLines = afterNextMarkerIdx >= 0 ? rawLines.slice(afterNextMarkerIdx + 1) : rawLines;
+      const scopedLines = afterNextMarkerIdx >= 0 ? rawLines.slice(afterNextMarkerIdx + 1) : rawLines;
 
       const filtered = scopedLines.filter((line) => {
         if (/^đáp án đúng là\b/i.test(line)) return false;
@@ -2508,7 +2508,12 @@
         renderQuizCardAtIndex();
         return;
       }
-      sendMessage("Câu tiếp theo", { showUserBubble: false, autoSpeak: false, isNextQuestion: true });
+      sendMessage("Câu tiếp theo", {
+        showUserBubble: false,
+        autoSpeak: false,
+        isNextQuestion: true,
+        quizTargetIndex: null
+      });
     }
 
     function renderQuizCardAtIndex() {
@@ -2525,7 +2530,8 @@
         const startBtn = document.createElement("button");
         startBtn.type = "button";
         startBtn.className = "arrow-next-btn";
-        startBtn.textContent = "Bắt đầu →";
+        startBtn.textContent = "→";
+        startBtn.title = "Bắt đầu câu hỏi";
         startBtn.addEventListener("click", goNextQuizQuestion);
         row.appendChild(startBtn);
         emptyCard.appendChild(row);
@@ -2577,6 +2583,8 @@
       const resolvedCorrectKey =
         correctKey || (verdict ? matchCorrectChoiceKey(choices, feedbackText, selectedLabel, verdict) : null);
 
+      const lockedQuestionIndex = quizSession.index;
+
       choices.forEach((opt) => {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -2603,8 +2611,9 @@
           sendMessage(opt.label, {
             showUserBubble: false,
             autoSpeak: false,
+            isNextQuestion: false,
             sourceChoiceBtn: btn,
-            quizTargetIndex: quizSession.index
+            quizTargetIndex: lockedQuestionIndex
           });
         });
         choiceWrap.appendChild(btn);
@@ -2681,8 +2690,34 @@
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
-    function appendMessage(role, text, verdict = null) {
+    function appendMessage(role, text, verdict = null, options = {}) {
+      const { isAnsweringQuiz = false, quizTargetIndex = null } = options;
+
       if (role === "ai" && currentMode === "fill_blank") {
+        if (isAnsweringQuiz) {
+          const targetIdx =
+            typeof quizTargetIndex === "number" && quizTargetIndex >= 0
+              ? quizTargetIndex
+              : (quizSession.index >= 0 ? quizSession.index : quizSession.items.length - 1);
+
+          if (targetIdx >= 0 && quizSession.items[targetIdx]) {
+            const targetItem = quizSession.items[targetIdx];
+            const resolvedVerdict = verdict || inferVerdictFromText(text);
+            targetItem.verdict = resolvedVerdict;
+            targetItem.feedbackText = text;
+            targetItem.correctKey = matchCorrectChoiceKey(
+              targetItem.choices,
+              text,
+              targetItem.selectedLabel,
+              resolvedVerdict
+            );
+            quizSession.index = targetIdx;
+            saveState();
+            renderQuizCardAtIndex();
+            return chatBox.firstElementChild;
+          }
+        }
+
         const choices = extractChoices(text);
         if (choices.length > 0) {
           const newItem = {
@@ -2695,24 +2730,6 @@
           };
           quizSession.items.push(newItem);
           quizSession.index = quizSession.items.length - 1;
-          saveState();
-          renderQuizCardAtIndex();
-          return chatBox.firstElementChild;
-        }
-
-        const targetIdx = quizSession.index >= 0 ? quizSession.index : quizSession.items.length - 1;
-        if (targetIdx >= 0 && quizSession.items[targetIdx]) {
-          const targetItem = quizSession.items[targetIdx];
-          const resolvedVerdict = verdict || inferVerdictFromText(text);
-          targetItem.verdict = resolvedVerdict;
-          targetItem.feedbackText = text;
-          targetItem.correctKey = matchCorrectChoiceKey(
-            targetItem.choices,
-            text,
-            targetItem.selectedLabel,
-            resolvedVerdict
-          );
-          quizSession.index = targetIdx;
           saveState();
           renderQuizCardAtIndex();
           return chatBox.firstElementChild;
@@ -2853,7 +2870,10 @@
 
       if (!cleanText && (currentMode === "chat" || currentMode === "reflex")) return;
 
-      if (currentMode === "fill_blank" && typeof quizTargetIndex === "number" && quizSession.items[quizTargetIndex]) {
+      const isAnsweringQuizChoice =
+        currentMode === "fill_blank" && !isNextQuestion && typeof quizTargetIndex === "number" && quizTargetIndex >= 0;
+
+      if (isAnsweringQuizChoice && quizSession.items[quizTargetIndex]) {
         quizSession.index = quizTargetIndex;
         quizSession.items[quizTargetIndex].selectedLabel = cleanText;
         saveState();
@@ -2905,10 +2925,9 @@
         }
 
         const { verdict, cleanReply } = parseResultTag(data.reply);
-        const finalVerdict =
-          currentMode === "fill_blank" && !isNextQuestion && extractChoices(cleanReply).length === 0
-            ? (verdict || inferVerdictFromText(cleanReply))
-            : verdict;
+        const finalVerdict = isAnsweringQuizChoice
+          ? (verdict || inferVerdictFromText(cleanReply))
+          : verdict;
 
         if (finalVerdict) {
           recordVerdict(finalVerdict);
@@ -2924,7 +2943,10 @@
           ? extractActiveQuestionDisplay(cleanReply) + (extractChoices(cleanReply).length ? "\n" + extractChoices(cleanReply).map((c) => c.label).join("\n") : "")
           : cleanReply;
 
-        appendMessage("ai", replyToShow, finalVerdict);
+        appendMessage("ai", replyToShow, finalVerdict, {
+          isAnsweringQuiz: isAnsweringQuizChoice,
+          quizTargetIndex
+        });
 
         if (cleanText) {
           histories[currentMode].push({
