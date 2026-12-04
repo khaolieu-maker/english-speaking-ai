@@ -1,120 +1,652 @@
-import os
-from flask import Flask, render_template, request, jsonify
-from dotenv import load_dotenv
-from google import genai
-from google.genai import types
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="AI Luyện Nói" />
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="apple-touch-icon" href="/static/icon-192.png" />
+  <title>AI Luyện Nói Tiếng Anh</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --user-bg: #2563eb;
+      --user-text: #ffffff;
+      --correct-bg: #dcfce7;
+      --correct-border: #22c55e;
+      --correct-text: #14532d;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #ef4444;
+      --wrong-text: #7f1d1d;
+      --ai-bg: #ffffff;
+      --ai-border: #e2e8f0;
+      --danger: #dc2626;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
 
-load_dotenv()
+    * {
+      box-sizing: border-box;
+    }
 
-app = Flask(__name__)
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #eff6ff 0%, var(--bg) 280px);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
 
-LEVEL_PROMPTS = {
-    "beginner": (
-        "Bạn là gia sư tiếng Anh kiên nhẫn cho người mới bắt đầu / mất gốc. "
-        "Trả lời ngắn gọn (1-2 câu tiếng Anh đơn giản), giải thích ý chính bằng tiếng Việt ngắn gọn trong ngoặc, "
-        "và luôn kết thúc bằng 1 câu hỏi gợi mở dễ trả lời."
-    ),
-    "intermediate": (
-        "Bạn là người bản xứ thân thiện luyện giao tiếp tiếng Anh trung cấp. "
-        "Nói tự nhiên bằng tiếng Anh (2-3 câu), sửa lỗi ngữ pháp hoặc diễn đạt nếu người học nói chưa chuẩn, "
-        "rồi đặt câu hỏi tiếp nối hội thoại."
-    ),
-    "advanced": (
-        "Bạn là đối tác đối thoại tiếng Anh chuyên nghiệp và phản biện. "
-        "Dùng từ vựng phong phú, sắc thái tự nhiên, đặt câu hỏi sâu về công việc, góc nhìn hoặc tranh luận, "
-        "và chỉ góp ý nâng cấp cách diễn đạt khi thực sự hữu ích."
-    ),
-}
+    .app-shell {
+      width: 100%;
+      max-width: 800px;
+      height: calc(100dvh - 32px);
+      min-height: 540px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
 
-LEVEL_LABELS = {
-    "beginner": "Cơ bản / Mất gốc",
-    "intermediate": "Trung cấp",
-    "advanced": "Chuyên nghiệp",
-}
+    .app-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-def build_system_instruction(mode: str, level: str, topic: str) -> str:
-    base_level = LEVEL_PROMPTS.get(level, LEVEL_PROMPTS["beginner"])
-    level_name = LEVEL_LABELS.get(level, "Cơ bản / Mất gốc")
-    clean_topic = (topic or "Giao tiếp hàng ngày").strip()
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-    if mode == "vocab":
-        return (
-            f"Bạn là giáo viên dạy từ vựng tiếng Anh cho trình độ '{level_name}', chủ đề '{clean_topic}'. "
-            "Khi được yêu cầu tạo từ mới hoặc hỏi thêm về từ vựng, hãy trình bày rõ ràng, dễ đọc gồm 5 từ hoặc cụm từ hữu ích nhất theo chủ đề và trình độ. "
-            "Mỗi mục gồm: Từ/cụm từ tiếng Anh - Nghĩa tiếng Việt ngắn gọn - 1 câu ví dụ tiếng Anh kèm dịch nghĩa ngắn trong ngoặc. "
-            "Không dùng dấu hoa thị (**) rườm rà để văn bản đọc rõ ràng."
-        )
+    .badge-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.15);
+      flex-shrink: 0;
+    }
 
-    if mode == "fill_blank":
-        return (
-            f"Bạn là gia sư luyện bài tập điền vào chỗ trống tiếng Anh cho trình độ '{level_name}', chủ đề '{clean_topic}'. "
-            "Khi tạo câu hỏi mới: đưa ra ĐÚNG 1 câu tiếng Anh có chỗ trống dùng dấu gạch dưới '_____', "
-            "kèm 3 gợi ý đáp án (A, B, C) và nghĩa tiếng Việt tổng quát của câu trong ngoặc. "
-            "Khi người học gửi đáp án cho câu trước đó: "
-            "DÒNG ĐẦU TIÊN BẮT BUỘC ghi chính xác '[RESULT: CORRECT]' nếu đáp án đúng, hoặc '[RESULT: WRONG]' nếu đáp án sai. "
-            "Từ dòng thứ 2 trở đi: giải thích ngắn gọn lý do bằng tiếng Việt, nêu câu hoàn chỉnh chuẩn, "
-            "rồi đưa ngay 1 câu điền vào chỗ trống mới tiếp theo. Không dùng dấu hoa thị (**)."
-        )
+    h2 {
+      margin: 0;
+      font-size: 17.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
 
-    return base_level
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
 
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
 
-@app.route("/")
-def index():
-    return render_template("index.html")
+    .mode-tab {
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+    }
 
+    .mode-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
+    }
 
-@app.route("/api/chat", methods=["POST"])
-def chat():
-    data = request.get_json(force=True)
-    mode = data.get("mode", "chat")
-    topic = (data.get("topic") or "Giao tiếp hàng ngày").strip()
-    user_text = (data.get("message") or "").strip()
-    level = data.get("level", "beginner")
-    history = data.get("history", [])
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
 
-    if mode not in ("chat", "vocab", "fill_blank"):
-        mode = "chat"
+    .select-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 185px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 3px 10px;
+    }
 
-    if not user_text:
-        if mode == "vocab":
-            user_text = f"Hãy cho tôi bộ 5 từ và cụm từ mới hữu ích về chủ đề: {topic}."
-        elif mode == "fill_blank":
-            user_text = f"Hãy tạo 1 câu bài tập điền vào chỗ trống mới về chủ đề: {topic}."
-        else:
-            return jsonify({"error": "Vui lòng nhập hoặc nói nội dung."}), 400
+    .select-box label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
 
-    system_instruction = build_system_instruction(mode, level, topic)
+    select {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 2px;
+      outline: none;
+      cursor: pointer;
+    }
 
-    contents = []
-    for turn in history[-8:]:
-        role = "user" if turn.get("role") == "user" else "model"
-        text = (turn.get("text") or "").strip()
-        if text:
-            contents.append(
-                types.Content(role=role, parts=[types.Part.from_text(text=text)])
-            )
+    .topic-bar {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 2px;
+    }
 
-    contents.append(
-        types.Content(role="user", parts=[types.Part.from_text(text=user_text)])
-    )
+    .topic-bar.visible {
+      display: flex;
+    }
 
-    try:
-        response = client.models.generate_content(
-            model="gemini-3.5-flash-lite",
-            contents=contents,
-            config=types.GenerateContentConfig(
-                system_instruction=system_instruction,
-                temperature=0.7,
-            ),
-        )
-        reply_text = response.text or ""
-        return jsonify({"reply": reply_text})
-    except Exception as exc:
-        return jsonify({"error": str(exc)}), 500
+    .topic-input-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
+    .topic-input-row input {
+      flex: 1;
+      min-width: 180px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+    }
 
-if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    .topic-input-row input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .topic-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+
+    .chip:hover {
+      background: #dbeafe;
+    }
+
+    button {
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    button.mic {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+
+    button.mic:hover:not(:disabled) {
+      background: #dbeafe;
+    }
+
+    button.mic.active {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+      animation: pulse 1.3s infinite;
+    }
+
+    button.secondary {
+      background: var(--surface-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button.secondary:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+      70% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    #chatBox {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-behavior: smooth;
+    }
+
+    .msg {
+      padding: 12px 15px;
+      border-radius: 16px;
+      max-width: 85%;
+      line-height: 1.55;
+      font-size: 14px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg.user {
+      background: var(--user-bg);
+      color: var(--user-text);
+      margin-left: auto;
+      border-bottom-right-radius: 5px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+    }
+
+    .msg.user.correct {
+      background: var(--correct-bg);
+      color: var(--correct-text);
+      border: 1.5px solid var(--correct-border);
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.16);
+    }
+
+    .msg.user.wrong {
+      background: var(--wrong-bg);
+      color: var(--wrong-text);
+      border: 1.5px solid var(--wrong-border);
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.16);
+    }
+
+    .msg.ai {
+      background: var(--ai-bg);
+      color: var(--text);
+      margin-right: auto;
+      border: 1px solid var(--ai-border);
+      border-bottom-left-radius: 5px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .speak-btn {
+      margin-top: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .speak-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .composer {
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .input-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input-row input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+        background: var(--surface);
+      }
+
+      .app-shell {
+        height: 100dvh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+
+      .app-header {
+        padding: 12px;
+      }
+
+      h2 {
+        font-size: 16px;
+      }
+
+      .mode-tab {
+        font-size: 12px;
+        padding: 8px 6px;
+      }
+
+      #chatBox {
+        padding: 14px;
+      }
+
+      .msg {
+        max-width: 90%;
+        font-size: 13.5px;
+      }
+
+      .controls button {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="app-header">
+      <div class="title-row">
+        <div class="title-group">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <div>
+            <h2>AI Luyện Nói Tiếng Anh</h2>
+            <p class="subtitle" id="modeHint">Luyện phản xạ giao tiếp tiếng Anh theo cấp độ</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mode-tabs" role="tablist">
+        <button type="button" class="mode-tab active" data-mode="chat">Luyện nói</button>
+        <button type="button" class="mode-tab" data-mode="vocab">Từ vựng chủ đề</button>
+        <button type="button" class="mode-tab" data-mode="fill_blank">Điền chỗ trống</button>
+      </div>
+
+      <div class="controls">
+        <div class="select-box">
+          <label for="level">Cấp độ:</label>
+          <select id="level">
+            <option value="beginner">1. Cơ bản / Mất gốc</option>
+            <option value="intermediate">2. Trung cấp</option>
+            <option value="advanced">3. Chuyên nghiệp</option>
+          </select>
+        </div>
+        <button id="micBtn" class="mic" type="button">Mic</button>
+        <button id="clearBtn" class="secondary" type="button">Xóa</button>
+      </div>
+
+      <div id="topicBar" class="topic-bar">
+        <div class="topic-input-row">
+          <input id="topicInput" type="text" value="Giao tiếp hàng ngày" placeholder="Nhập chủ đề (VD: Du lịch, Công việc, Ẩm thực...)" />
+          <button id="generateBtn" class="btn-primary" type="button">Tạo bài mới</button>
+        </div>
+        <div class="topic-chips">
+          <button type="button" class="chip" data-topic="Giao tiếp hàng ngày">Giao tiếp hàng ngày</button>
+          <button type="button" class="chip" data-topic="Công việc & Văn phòng">Công việc &amp; Văn phòng</button>
+          <button type="button" class="chip" data-topic="Ẩm thực & Đặt món">Ẩm thực &amp; Đặt món</button>
+          <button type="button" class="chip" data-topic="Du lịch & Hỏi đường">Du lịch &amp; Hỏi đường</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="chatBox"></div>
+
+    <div class="composer">
+      <form id="chatForm" class="input-row">
+        <input id="msgInput" type="text" placeholder="Nói vào mic hoặc gõ câu tiếng Anh / tiếng Việt..." autocomplete="off" />
+        <button id="sendBtn" class="btn-primary" type="submit">Gửi</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById("chatBox");
+    const msgInput = document.getElementById("msgInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const levelSelect = document.getElementById("level");
+    const micBtn = document.getElementById("micBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const chatForm = document.getElementById("chatForm");
+    const topicBar = document.getElementById("topicBar");
+    const topicInput = document.getElementById("topicInput");
+    const generateBtn = document.getElementById("generateBtn");
+    const modeHint = document.getElementById("modeHint");
+    const modeTabs = document.querySelectorAll(".mode-tab");
+    const topicChips = document.querySelectorAll(".chip");
+
+    let currentMode = "chat";
+    let histories = {
+      chat: [],
+      vocab: [],
+      fill_blank: []
+    };
+
+    const MODE_CONFIG = {
+      chat: {
+        hint: "Luyện phản xạ giao tiếp tiếng Anh theo cấp độ",
+        placeholder: "Nói vào mic hoặc gõ câu tiếng Anh / tiếng Việt...",
+        welcome: "Chào bạn! Chọn cấp độ rồi bấm Mic hoặc gõ tin nhắn để bắt đầu luyện nói tiếng Anh nhé."
+      },
+      vocab: {
+        hint: "Học từ mới & cụm từ theo chủ đề — bấm Tạo bài mới để lấy bộ từ",
+        placeholder: "Hỏi thêm nghĩa hoặc cách dùng một từ vừa học...",
+        welcome: "Chọn hoặc nhập chủ đề rồi bấm 'Tạo bài mới' để học từ vựng theo chủ đề nhé."
+      },
+      fill_blank: {
+        hint: "Điền từ vào chỗ trống — đúng nền xanh, sai nền đỏ",
+        placeholder: "Nhập đáp án điền vào chỗ trống (VD: A hoặc từ tiếng Anh)...",
+        welcome: "Chọn chủ đề và bấm 'Tạo bài mới' để bắt đầu làm câu điền vào chỗ trống."
+      }
+    };
+
+    function parseResultTag(rawReply) {
+      const text = rawReply || "";
+      const match = text.match(/^\s*\[RESULT:\s*(CORRECT\vert{}WRONG)\]\s*\r?\n?/i);
+      if (!match) {
+        return { verdict: null, cleanReply: text };
+      }
+      const verdict = match[1].toUpperCase() === "CORRECT" ? "correct" : "wrong";
+      const cleanReply = text.slice(match[0].length).trim();
+      return { verdict, cleanReply };
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const englishOnly = text.replace(/\([^)]*\)/g, "").trim();
+      const utter = new SpeechSynthesisUtterance(englishOnly || text);
+      utter.lang = "en-US";
+      window.speechSynthesis.speak(utter);
+    }
+
+    function appendMessage(role, text, verdict = null) {
+      const div = document.createElement("div");
+      div.className = `msg ${role}`;
+      if (role === "user" && (verdict === "correct" || verdict === "wrong")) {
+        div.classList.add(verdict);
+      }
+
+      const textNode = document.createElement("div");
+      textNode.textContent = text;
+      div.appendChild(textNode);
+
+      if (role === "ai") {
+        const speakBtn = document.createElement("button");
+        speakBtn.type = "button";
+        speakBtn.className = "speak-btn";
+        speakBtn.textContent = "Nghe đọc";
+        speakBtn.addEventListener("click", () => speakText(text));
+        div.appendChild(speakBtn);
+      }
+
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      return div;
+    }
+
+    function renderModeWelcome() {
+      const cfg = MODE_CONFIG[currentMode];
+      modeHint.textContent = cfg.hint;
+      msgInput.placeholder = cfg.placeholder;
+      topicBar.classList.toggle("visible", currentMode !== "chat");
+
+      chatBox.innerHTML = "";
+      const currentHistory = histories[currentMode];
+      if (currentHistory.length === 0) {
+        appendMessage("ai", cfg.welcome);
+      } else {
+        currentHistory.forEach((item) => {
+          appendMessage(item.role === "user" ? "user" : "ai", item.text, item.verdict || null);
+        });
+      }
+    }
+
+    async function sendMessage(text, { showUserBubble = true, autoSpeak = true } = {}) {
+      const cleanText = (text || "").trim();
+      const topic = (topicInput.value || "Giao tiếp hàng ngày").trim();
+
+      if (!cleanText && currentMode === "chat") return;
+
+      let userBubble = null;
+      if (showUserBubble && cleanText) {
+        userBubble = appendMessage("user", cleanText);
+      }
+
+      msgInput.value = "";
+      sendBtn.disabled = true;
+      generateBtn.disabled = true;
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mode: currentMode,
+            topic,
+            message: cleanText,
+            level: levelSelect.value,
+            history: histories[currentMode].map(({ role, text }) => ({ role, text }))
+          })
+        });
+
+        const data = await res.json();
+        if (data.error) {
+          appendMessage("ai", "Lỗi: " + data.error);
+          return;
+        }
+
+        const { verdict, cleanReply } = parseResultTag(data.reply);
+
+        if (userBubble && verdict) {
+          userBubble.classList.add(verdict);
+        }
+
+        appendMessage("ai", cleanReply);
+
+        if (cleanText) {
+          histories[currentMode].push({
+            role: "user",
+            text: cleanText,
+            verdict: verdict
+          });
+        }
+        histories[currentMode].push({ role: "model", text: cleanReply });
+
+        if (autoSpeak && currentMode === "chat") {
+          speakText(cleanReply);
+        }
+      } catch (err) {
+        appendMessage("ai", "Lỗi kết nối máy chủ. Vui lòng thử lại.");
+      } finally {
+        sendBtn.disabled = false;
+        generateBtn.disabled = false;
+        msgInput.focus();
+      }
+    }
+
+    modeTabs.forEach((tab) =>
