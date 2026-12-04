@@ -1162,7 +1162,8 @@
       color: var(--mode-accent-hover);
     }
 
-    .choice-btn.selected-correct {
+    .choice-btn.selected-correct,
+    .choice-btn.reveal-correct {
       opacity: 1 !important;
       background: var(--correct-bg) !important;
       color: var(--correct-text) !important;
@@ -1200,6 +1201,63 @@
       background: var(--wrong-bg);
       color: var(--wrong-text);
       border: 1px solid var(--wrong-border);
+    }
+
+    .quiz-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .arrow-next-btn {
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      border-radius: 9px;
+      background: var(--mode-accent);
+      color: #ffffff;
+      box-shadow: 0 3px 10px var(--mode-glow);
+    }
+
+    .arrow-next-btn:hover:not(:disabled) {
+      background: var(--mode-accent-hover);
+    }
+
+    .quiz-history-card {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-history-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-card);
+      font-size: 12.5px;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .quiz-history-item.is-correct {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .quiz-history-item.is-wrong {
+      border-color: #fca5a5;
+      background: #fef2f2;
     }
 
     .inline-speak-list {
@@ -1751,7 +1809,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "kkay_english_pwa_state_v4";
+    const STORAGE_KEY = "kkay_english_pwa_state_v5";
 
     const welcomeScreen = document.getElementById("welcomeScreen");
     const modulePickerScreen = document.getElementById("modulePickerScreen");
@@ -1816,11 +1874,20 @@
       translationErrors: 0,
       translatedItems: []
     };
-    let activeQuizCard = null;
+
+    /* Trạng thái câu hỏi điền chỗ trống hiện tại + lịch sử các câu đã trả lời */
+    let quizState = {
+      currentQuestion: "",
+      choices: [],
+      selectedLabel: "",
+      verdict: null,
+      feedbackText: "",
+      reviewList: []
+    };
+
     let reflexStartTime = null;
     let reflexIntervalId = null;
 
-    /* Quản lý trạng thái đọc & toggle dừng khi bấm lần 2 */
     let activeSpeechKey = null;
     let activeSpeechButton = null;
     let activeSpeechDefaultLabel = "";
@@ -1850,9 +1917,9 @@
       fill_blank: {
         bodyClass: "mode-fill_blank",
         title: "Điền chỗ trống",
-        hint: "Bấm chọn trực tiếp đáp án — đúng nền xanh, sai nền đỏ (Tông Tím Oải Hương)",
+        hint: "Chọn đáp án (xanh = đúng, đỏ = sai) — bấm → bên phải để chuyển câu",
         placeholder: "Gõ đáp án...",
-        welcome: "Chọn chủ đề và bấm 'Tạo bài mới' để bắt đầu làm câu điền vào chỗ trống."
+        welcome: "Chọn chủ đề và bấm 'Tạo bài mới' hoặc bấm '→' để bắt đầu làm câu điền vào chỗ trống."
       }
     };
 
@@ -2224,7 +2291,8 @@
           topic: topicInput.value,
           histories,
           stats,
-          reflexSession
+          reflexSession,
+          quizState
         }));
       } catch (_) {}
     }
@@ -2271,6 +2339,16 @@
             translatedItems: Array.isArray(parsed.reflexSession.translatedItems) ? parsed.reflexSession.translatedItems : []
           };
         }
+        if (parsed.quizState && typeof parsed.quizState === "object") {
+          quizState = {
+            currentQuestion: parsed.quizState.currentQuestion || "",
+            choices: Array.isArray(parsed.quizState.choices) ? parsed.quizState.choices : [],
+            selectedLabel: parsed.quizState.selectedLabel || "",
+            verdict: parsed.quizState.verdict || null,
+            feedbackText: parsed.quizState.feedbackText || "",
+            reviewList: Array.isArray(parsed.quizState.reviewList) ? parsed.quizState.reviewList : []
+          };
+        }
       } catch (_) {}
     }
 
@@ -2304,7 +2382,40 @@
       return { verdict, cleanReply };
     }
 
-    /* Trích xuất tiếng Anh khi đọc tiếng Anh (không dùng cho tiếng Việt) */
+    /* Suy đoán verdict nếu AI quên tag [RESULT:] nhưng nói rõ đúng/sai */
+    function inferVerdictFromText(feedbackText, selectedLabel) {
+      const low = (feedbackText || "").toLowerCase();
+      if (/\b(sai|chưa đúng|không chính xác|incorrect|wrong)\b/.test(low)) {
+        return "wrong";
+      }
+      if (/\b(đúng|chính xác|tuyệt vời|correct|right)\b/.test(low)) {
+        return "correct";
+      }
+      return "correct";
+    }
+
+    /* Tìm đáp án đúng trong danh sách lựa chọn dựa vào nội dung giải thích của AI */
+    function matchCorrectChoiceKey(choices, feedbackText, selectedLabel, verdict) {
+      const selMatch = (selectedLabel || "").trim().match(/^([A-D])\b/i);
+      const selKey = selMatch ? selMatch[1].toUpperCase() : "";
+      if (verdict === "correct" && selKey) return selKey;
+
+      const text = feedbackText || "";
+      const letterMatch =
+        text.match(/đáp án đúng(?:\s+là)?\s*[:\-]?\s*\(?([A-D])\)?\b/i) ||
+        text.match(/correct answer(?:\s+is)?\s*[:\-]?\s*\(?([A-D])\)?\b/i);
+      if (letterMatch) return letterMatch[1].toUpperCase();
+
+      const quotedWords = [...text.matchAll(/['"“]([A-Za-z0-9\s'-]+)['"”]/g)].map((m) => m[1].trim().toLowerCase());
+      for (const opt of choices) {
+        const valLow = (opt.value || "").toLowerCase();
+        if (valLow && quotedWords.some((qw) => qw === valLow || valLow.includes(qw) || qw.includes(valLow))) {
+          return opt.key;
+        }
+      }
+      return null;
+    }
+
     function extractEnglishSpeech(rawLine) {
       let s = (rawLine || "").trim();
       s = s.replace(/\([^)]*\)/g, " ");
@@ -2361,7 +2472,6 @@
       return choices;
     }
 
-    /* Lấy riêng phần câu hỏi hiện tại (bỏ lời giải thích câu trước và bỏ dòng đáp án A-D) */
     function extractActiveQuestionDisplay(fullText) {
       const rawLines = (fullText || "")
         .split(/\r?\n/)
@@ -2381,7 +2491,6 @@
       return (filtered.join("\n") || scopedLines.join("\n") || fullText || "").trim();
     }
 
-    /* Chỉ lấy câu hỏi tiếng Anh đang làm để đọc (không đọc hết từ đầu hay giải thích) */
     function extractCurrentQuestionSpeech(displayQuestionText) {
       const lines = (displayQuestionText || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
       const blankLine = lines.find((l) => /_{2,}/.test(l));
@@ -2397,149 +2506,222 @@
       sendMessage("Câu tiếp theo", { showUserBubble: false, autoSpeak: false, isNextQuestion: true });
     }
 
-    function renderQuizCard(questionText, choices, options = {}) {
-      const { verdict = null, feedbackText = "", selectedLabel = "" } = options;
+    function renderQuizReviewHistory() {
+      if (!quizState.reviewList || quizState.reviewList.length === 0) return;
+
+      const histCard = document.createElement("div");
+      histCard.className = "quiz-history-card";
+
+      const title = document.createElement("div");
+      title.className = "sub-card-title";
+      title.style.marginBottom = "2px";
+      title.textContent = `Các câu đã trả lời (${quizState.reviewList.length})`;
+      histCard.appendChild(title);
+
+      quizState.reviewList.slice().reverse().forEach((item, revIdx) => {
+        const num = quizState.reviewList.length - revIdx;
+        const row = document.createElement("div");
+        const isOk = item.verdict === "correct";
+        row.className = `quiz-history-item ${isOk ? "is-correct" : "is-wrong"}`;
+
+        const statusTag = isOk ? "ĐÚNG" : "SAI";
+        const statusColor = isOk ? "#15803d" : "#b91c1c";
+
+        row.innerHTML = `
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+            <strong>Câu ${num}: ${escapeHtml(item.question)}</strong>
+            <span style="font-weight:800;color:${statusColor};white-space:nowrap;">${statusTag}</span>
+          </div>
+          <div>Bạn chọn: <strong>${escapeHtml(item.selectedLabel || "—")}</strong>${item.correctAnswerText ? ` · Đáp án đúng: <strong>${escapeHtml(item.correctAnswerText)}</strong>` : ""}</div>
+          ${item.feedbackText ? `<div style="color:#475569;">${escapeHtml(item.feedbackText)}</div>` : ""}
+        `;
+        histCard.appendChild(row);
+      });
+
+      chatBox.appendChild(histCard);
+    }
+
+    function renderQuizWorkspace() {
       stopSpeaking();
       chatBox.innerHTML = "";
 
-      const displayQuestion = extractActiveQuestionDisplay(questionText);
-      const questionSpeechText = extractCurrentQuestionSpeech(displayQuestion);
+      const { currentQuestion, choices, selectedLabel, verdict, feedbackText } = quizState;
 
-      const stage = document.createElement("div");
-      stage.className = "quiz-stage";
-      if (verdict === "correct") stage.classList.add("answered-correct");
-      if (verdict === "wrong") stage.classList.add("answered-wrong");
+      if (currentQuestion && choices.length > 0) {
+        const stage = document.createElement("div");
+        stage.className = "quiz-stage";
+        if (verdict === "correct") stage.classList.add("answered-correct");
+        if (verdict === "wrong") stage.classList.add("answered-wrong");
 
-      const badge = document.createElement("div");
-      badge.className = "quiz-badge";
-      badge.textContent = "kkay Quiz — Bấm trực tiếp vào đáp án";
-      stage.appendChild(badge);
+        const badge = document.createElement("div");
+        badge.className = "quiz-badge";
+        badge.textContent = verdict
+          ? (verdict === "correct" ? "Kết quả: ĐÚNG" : "Kết quả: SAI")
+          : "kkay Quiz — Bấm trực tiếp vào đáp án";
+        stage.appendChild(badge);
 
-      const qText = document.createElement("div");
-      qText.className = "quiz-question-text";
-      qText.textContent = displayQuestion;
-      stage.appendChild(qText);
+        const qText = document.createElement("div");
+        qText.className = "quiz-question-text";
+        qText.textContent = currentQuestion;
+        stage.appendChild(qText);
 
-      const banner = document.createElement("div");
-      banner.className = "verdict-banner";
-      if (verdict === "correct") {
-        banner.classList.add("visible", "correct");
-        banner.textContent = `ĐÚNG — Bạn đã chọn: ${selectedLabel}`;
-      } else if (verdict === "wrong") {
-        banner.classList.add("visible", "wrong");
-        banner.textContent = `SAI — Bạn đã chọn: ${selectedLabel}`;
-      }
-      stage.appendChild(banner);
+        const banner = document.createElement("div");
+        banner.className = "verdict-banner";
+        if (verdict === "correct") {
+          banner.classList.add("visible", "correct");
+          banner.textContent = `ĐÚNG — Lựa chọn của bạn: ${selectedLabel}`;
+        } else if (verdict === "wrong") {
+          banner.classList.add("visible", "wrong");
+          banner.textContent = `SAI — Lựa chọn của bạn: ${selectedLabel}`;
+        }
+        stage.appendChild(banner);
 
-      const feedbackBox = document.createElement("div");
-      feedbackBox.className = "sub-card";
-      feedbackBox.style.display = feedbackText ? "block" : "none";
-      if (feedbackText) {
-        feedbackBox.innerHTML = `<div class="sub-card-title">Giải thích đáp án vừa chọn</div><div class="msg-body"></div>`;
-        feedbackBox.querySelector(".msg-body").textContent = feedbackText;
-      }
-      stage.appendChild(feedbackBox);
-
-      const choiceCard = document.createElement("div");
-      choiceCard.className = "sub-card";
-
-      const choiceTitle = document.createElement("div");
-      choiceTitle.className = "sub-card-title";
-      choiceTitle.textContent = verdict ? "Kết quả lựa chọn của bạn" : "Chọn 1 đáp án";
-      choiceCard.appendChild(choiceTitle);
-
-      const choiceWrap = document.createElement("div");
-      choiceWrap.className = "choice-options";
-
-      choices.forEach((opt) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "choice-btn";
-        btn.textContent = opt.label;
-
-        const isChosen = selectedLabel && opt.label.toLowerCase() === selectedLabel.trim().toLowerCase();
-        if (verdict) {
-          btn.disabled = true;
-          if (isChosen) {
-            btn.classList.add(verdict === "correct" ? "selected-correct" : "selected-wrong");
-          }
+        if (feedbackText) {
+          const feedbackBox = document.createElement("div");
+          feedbackBox.className = "sub-card";
+          feedbackBox.innerHTML = `<div class="sub-card-title">Giải thích đáp án</div><div class="msg-body"></div>`;
+          feedbackBox.querySelector(".msg-body").textContent = feedbackText;
+          stage.appendChild(feedbackBox);
         }
 
-        btn.addEventListener("click", () => {
-          if (btn.disabled) return;
-          choiceWrap.querySelectorAll(".choice-btn").forEach((b) => {
-            b.disabled = true;
+        const choiceCard = document.createElement("div");
+        choiceCard.className = "sub-card";
+
+        const choiceTitle = document.createElement("div");
+        choiceTitle.className = "sub-card-title";
+        choiceTitle.textContent = verdict ? "Đánh giá các lựa chọn" : "Chọn 1 đáp án";
+        choiceCard.appendChild(choiceTitle);
+
+        const choiceWrap = document.createElement("div");
+        choiceWrap.className = "choice-options";
+
+        const correctKey = verdict ? matchCorrectChoiceKey(choices, feedbackText, selectedLabel, verdict) : null;
+
+        choices.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          btn.textContent = opt.label;
+
+          const isChosen = selectedLabel && opt.label.trim().toLowerCase() === selectedLabel.trim().toLowerCase();
+          if (verdict) {
+            btn.disabled = true;
+            if (isChosen) {
+              btn.classList.add(verdict === "correct" ? "selected-correct" : "selected-wrong");
+            } else if (correctKey && opt.key === correctKey) {
+              btn.classList.add("reveal-correct");
+            }
+          }
+
+          btn.addEventListener("click", () => {
+            if (btn.disabled || quizState.verdict) return;
+            choiceWrap.querySelectorAll(".choice-btn").forEach((b) => {
+              b.disabled = true;
+            });
+            quizState.selectedLabel = opt.label;
+            saveState();
+            sendMessage(opt.label, {
+              showUserBubble: false,
+              autoSpeak: false,
+              sourceChoiceBtn: btn
+            });
           });
-          sendMessage(opt.label, {
-            showUserBubble: false,
-            autoSpeak: false,
-            sourceChoiceBtn: btn,
-            activeQuestionContext: questionText
+          choiceWrap.appendChild(btn);
+        });
+
+        choiceCard.appendChild(choiceWrap);
+        stage.appendChild(choiceCard);
+
+        const actionsRow = document.createElement("div");
+        actionsRow.className = "quiz-actions-row";
+
+        const speakBtn = document.createElement("button");
+        speakBtn.type = "button";
+        speakBtn.className = "speak-btn";
+        speakBtn.textContent = "Nghe đọc câu hỏi";
+        const qSpeech = extractCurrentQuestionSpeech(currentQuestion);
+        speakBtn.addEventListener("click", () => {
+          toggleSpeak({
+            text: qSpeech,
+            lang: voiceLangSelect.value || "en-US",
+            speechKey: `quiz-q-${qSpeech}`,
+            buttonEl: speakBtn,
+            defaultLabel: "Nghe đọc câu hỏi"
           });
         });
-        choiceWrap.appendChild(btn);
-      });
 
-      choiceCard.appendChild(choiceWrap);
-      stage.appendChild(choiceCard);
+        const nextArrowBtn = document.createElement("button");
+        nextArrowBtn.type = "button";
+        nextArrowBtn.className = "arrow-next-btn";
+        nextArrowBtn.title = "Chuyển câu tiếp theo";
+        nextArrowBtn.setAttribute("aria-label", "Chuyển câu tiếp theo");
+        nextArrowBtn.textContent = "Câu tiếp →";
+        nextArrowBtn.addEventListener("click", requestNextQuestion);
 
-      const actionsWrap = document.createElement("div");
-      actionsWrap.className = "msg-actions";
+        actionsRow.appendChild(speakBtn);
+        actionsRow.appendChild(nextArrowBtn);
+        stage.appendChild(actionsRow);
 
-      const speakBtn = document.createElement("button");
-      speakBtn.type = "button";
-      speakBtn.className = "speak-btn";
-      speakBtn.textContent = "Nghe đọc câu hỏi";
-      speakBtn.addEventListener("click", () => {
-        toggleSpeak({
-          text: questionSpeechText,
-          lang: voiceLangSelect.value || "en-US",
-          speechKey: `quiz-q-${questionSpeechText}`,
-          buttonEl: speakBtn,
-          defaultLabel: "Nghe đọc câu hỏi"
-        });
-      });
-      actionsWrap.appendChild(speakBtn);
+        chatBox.appendChild(stage);
+      } else {
+        const emptyCard = document.createElement("div");
+        emptyCard.className = "quiz-stage";
+        emptyCard.innerHTML = `<div class="quiz-question-text">${escapeHtml(MODE_CONFIG.fill_blank.welcome)}</div>`;
+        const row = document.createElement("div");
+        row.className = "quiz-actions-row";
+        row.style.justifyContent = "flex-end";
+        const startArrowBtn = document.createElement("button");
+        startArrowBtn.type = "button";
+        startArrowBtn.className = "arrow-next-btn";
+        startArrowBtn.textContent = "Bắt đầu câu hỏi →";
+        startArrowBtn.addEventListener("click", requestNextQuestion);
+        row.appendChild(startArrowBtn);
+        emptyCard.appendChild(row);
+        chatBox.appendChild(emptyCard);
+      }
 
-      const nextBtn = document.createElement("button");
-      nextBtn.type = "button";
-      nextBtn.className = "next-q-btn";
-      nextBtn.textContent = "Câu tiếp theo";
-      nextBtn.addEventListener("click", requestNextQuestion);
-      actionsWrap.appendChild(nextBtn);
-
-      stage.appendChild(actionsWrap);
-      chatBox.appendChild(stage);
+      renderQuizReviewHistory();
       chatBox.scrollTop = chatBox.scrollHeight;
-
-      activeQuizCard = {
-        stage,
-        banner,
-        feedbackBox,
-        questionText,
-        choices,
-        verdict,
-        feedbackText,
-        selectedLabel
-      };
     }
 
     function appendMessage(role, text, verdict = null) {
       if (role === "ai" && currentMode === "fill_blank") {
         const choices = extractChoices(text);
         if (choices.length > 0) {
-          renderQuizCard(text, choices);
+          quizState.currentQuestion = extractActiveQuestionDisplay(text);
+          quizState.choices = choices;
+          quizState.selectedLabel = "";
+          quizState.verdict = null;
+          quizState.feedbackText = "";
+          saveState();
+          renderQuizWorkspace();
           return chatBox.firstElementChild;
         }
-        if (activeQuizCard) {
-          const { questionText, choices: savedChoices, selectedLabel } = activeQuizCard;
-          renderQuizCard(questionText, savedChoices, {
-            verdict,
-            feedbackText: text,
-            selectedLabel
+
+        const resolvedVerdict = verdict || inferVerdictFromText(text, quizState.selectedLabel);
+        quizState.verdict = resolvedVerdict;
+        quizState.feedbackText = text;
+
+        const correctKey = matchCorrectChoiceKey(
+          quizState.choices,
+          text,
+          quizState.selectedLabel,
+          resolvedVerdict
+        );
+        const matchedOpt = correctKey ? quizState.choices.find((c) => c.key === correctKey) : null;
+
+        if (quizState.currentQuestion) {
+          quizState.reviewList.push({
+            question: quizState.currentQuestion,
+            selectedLabel: quizState.selectedLabel,
+            verdict: resolvedVerdict,
+            correctAnswerText: matchedOpt ? matchedOpt.label : "",
+            feedbackText: text
           });
-          return activeQuizCard.feedbackBox;
         }
+        saveState();
+        renderQuizWorkspace();
+        return chatBox.firstElementChild;
       }
 
       const div = document.createElement("div");
@@ -2630,15 +2812,6 @@
           actionsWrap.appendChild(trBtn);
         }
 
-        if (currentMode === "fill_blank") {
-          const nextBtn = document.createElement("button");
-          nextBtn.type = "button";
-          nextBtn.className = "next-q-btn";
-          nextBtn.textContent = "Câu tiếp theo";
-          nextBtn.addEventListener("click", requestNextQuestion);
-          actionsWrap.appendChild(nextBtn);
-        }
-
         div.appendChild(actionsWrap);
       }
 
@@ -2650,22 +2823,16 @@
     function renderModeWelcome() {
       stopSpeaking();
       applyModeTheme();
-      activeQuizCard = null;
       const cfg = MODE_CONFIG[currentMode];
       chatBox.innerHTML = "";
-      const currentHistory = histories[currentMode];
 
-      if (currentMode === "fill_blank" && currentHistory.length > 0) {
-        const lastAiWithChoices = [...currentHistory]
-          .reverse()
-          .find((m) => m.role === "model" && extractChoices(m.text).length > 0);
-        if (lastAiWithChoices) {
-          renderQuizCard(lastAiWithChoices.text, extractChoices(lastAiWithChoices.text));
-          saveState();
-          return;
-        }
+      if (currentMode === "fill_blank") {
+        renderQuizWorkspace();
+        saveState();
+        return;
       }
 
+      const currentHistory = histories[currentMode];
       if (currentHistory.length === 0) {
         appendMessage("ai", cfg.welcome);
       } else {
@@ -2682,7 +2849,6 @@
         showUserBubble = true,
         autoSpeak = true,
         sourceChoiceBtn = null,
-        activeQuestionContext = "",
         isNextQuestion = false
       } = {}
     ) {
@@ -2690,10 +2856,6 @@
       const topic = (topicInput.value || "Giao tiếp hàng ngày").trim();
 
       if (!cleanText && (currentMode === "chat" || currentMode === "reflex")) return;
-
-      if (currentMode === "fill_blank" && activeQuizCard && !isNextQuestion) {
-        activeQuizCard.selectedLabel = cleanText;
-      }
 
       let elapsedSuffix = "";
       if (currentMode === "reflex" && reflexStartTime) {
@@ -2741,28 +2903,32 @@
         }
 
         const { verdict, cleanReply } = parseResultTag(data.reply);
+        const finalVerdict =
+          currentMode === "fill_blank" && !isNextQuestion && extractChoices(cleanReply).length === 0
+            ? (verdict || inferVerdictFromText(cleanReply, quizState.selectedLabel))
+            : verdict;
 
-        if (verdict) {
-          recordVerdict(verdict);
+        if (finalVerdict) {
+          recordVerdict(finalVerdict);
         }
-        if (userBubble && verdict) {
-          userBubble.classList.add(verdict);
+        if (userBubble && finalVerdict) {
+          userBubble.classList.add(finalVerdict);
         }
-        if (sourceChoiceBtn && verdict) {
-          sourceChoiceBtn.classList.add(verdict === "correct" ? "selected-correct" : "selected-wrong");
+        if (sourceChoiceBtn && finalVerdict) {
+          sourceChoiceBtn.classList.add(finalVerdict === "correct" ? "selected-correct" : "selected-wrong");
         }
 
         const replyToShow = currentMode === "fill_blank" && isNextQuestion
           ? extractActiveQuestionDisplay(cleanReply) + (extractChoices(cleanReply).length ? "\n" + extractChoices(cleanReply).map((c) => c.label).join("\n") : "")
           : cleanReply;
 
-        appendMessage("ai", replyToShow, verdict);
+        appendMessage("ai", replyToShow, finalVerdict);
 
         if (cleanText) {
           histories[currentMode].push({
             role: "user",
             text: cleanText + elapsedSuffix,
-            verdict: verdict
+            verdict: finalVerdict
           });
         }
         histories[currentMode].push({ role: "model", text: replyToShow });
@@ -2916,7 +3082,11 @@
         stopSpeaking();
         topicInput.value = chip.dataset.topic;
         histories[currentMode] = [];
-        activeQuizCard = null;
+        quizState.currentQuestion = "";
+        quizState.choices = [];
+        quizState.selectedLabel = "";
+        quizState.verdict = null;
+        quizState.feedbackText = "";
         chatBox.innerHTML = "";
         saveState();
         sendMessage("", { showUserBubble: false, autoSpeak: false, isNextQuestion: true });
@@ -2926,7 +3096,11 @@
     generateBtn.addEventListener("click", () => {
       stopSpeaking();
       histories[currentMode] = [];
-      activeQuizCard = null;
+      quizState.currentQuestion = "";
+      quizState.choices = [];
+      quizState.selectedLabel = "";
+      quizState.verdict = null;
+      quizState.feedbackText = "";
       chatBox.innerHTML = "";
       saveState();
       sendMessage("", { showUserBubble: false, autoSpeak: false, isNextQuestion: true });
@@ -2946,7 +3120,16 @@
       stopReflexTimer();
       reflexStartTime = null;
       histories[currentMode] = [];
-      activeQuizCard = null;
+      if (currentMode === "fill_blank") {
+        quizState = {
+          currentQuestion: "",
+          choices: [],
+          selectedLabel: "",
+          verdict: null,
+          feedbackText: "",
+          reviewList: []
+        };
+      }
       if (currentMode === "reflex") {
         reflexSession = {
           promptCount: 0,
