@@ -918,9 +918,98 @@
       display: flex;
     }
 
+    .reflex-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .reflex-timer {
       font-weight: 800;
       color: var(--mode-accent-hover);
+    }
+
+    .reflex-err-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .translation-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: #fff7ed;
+      border: 1px dashed #fdba74;
+      color: #7c2d12;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .translation-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #c2410c;
+    }
+
+    .reflex-summary-card {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      border: 2px solid #fdba74;
+      box-shadow: var(--shadow-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .reflex-score-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .reflex-score-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+    }
+
+    .translated-words-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .translated-word-item {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: #fffaf5;
+      border: 1px solid #fed7aa;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
     }
 
     #chatBox {
@@ -1160,6 +1249,25 @@
     .speak-btn:hover {
       background: #e2e8f0;
       color: var(--text);
+    }
+
+    .translate-btn {
+      padding: 5px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+    }
+
+    .translate-btn:hover {
+      background: #ffedd5;
+    }
+
+    .translate-btn.counted {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fca5a5;
     }
 
     .next-q-btn {
@@ -1600,10 +1708,14 @@
       </div>
 
       <div id="reflexBar" class="reflex-bar">
-        <span>Bấm <strong>Tình huống mới</strong> để nhận câu hỏi ngắn, rồi bấm <strong>Mic</strong> trả lời ngay!</span>
-        <div style="display:flex;align-items:center;gap:8px;">
+        <div class="reflex-meta">
+          <span>Bấm <strong>Dịch</strong> nếu chưa hiểu (+1 lỗi).</span>
           <span id="reflexTimer" class="reflex-timer">0.0s</span>
+          <span id="reflexErrorBadge" class="reflex-err-badge">Lỗi dịch: 0</span>
+        </div>
+        <div class="reflex-meta">
           <button id="newPromptBtn" type="button" class="btn-primary" style="padding:6px 11px;font-size:12px;">Tình huống mới</button>
+          <button id="finishReflexBtn" type="button" class="secondary" style="padding:6px 11px;font-size:12px;border-color:#fdba74;color:#c2410c;">Kết thúc phản xạ</button>
         </div>
       </div>
     </div>
@@ -1619,7 +1731,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "kkay_english_pwa_state_v2";
+    const STORAGE_KEY = "kkay_english_pwa_state_v3";
 
     const welcomeScreen = document.getElementById("welcomeScreen");
     const modulePickerScreen = document.getElementById("modulePickerScreen");
@@ -1643,7 +1755,9 @@
     const topicBar = document.getElementById("topicBar");
     const reflexBar = document.getElementById("reflexBar");
     const reflexTimerEl = document.getElementById("reflexTimer");
+    const reflexErrorBadge = document.getElementById("reflexErrorBadge");
     const newPromptBtn = document.getElementById("newPromptBtn");
+    const finishReflexBtn = document.getElementById("finishReflexBtn");
     const topicInput = document.getElementById("topicInput");
     const generateBtn = document.getElementById("generateBtn");
     const headerModeTitle = document.getElementById("headerModeTitle");
@@ -1660,7 +1774,8 @@
       "How do you usually get to work or school?",
       "What do you do when you feel stressed?",
       "If you had a free Sunday, what would you do?",
-      "How would you politely ask someone for directions?"
+      "How would you politely ask someone for directions?",
+      "Could you summarize what you did this morning?"
     ];
 
     let currentMode = "chat";
@@ -1675,6 +1790,11 @@
       correct: 0,
       wrong: 0,
       streak: 0
+    };
+    let reflexSession = {
+      promptCount: 0,
+      translationErrors: 0,
+      translatedItems: []
     };
     let activeQuizCard = null;
     let reflexStartTime = null;
@@ -1691,9 +1811,9 @@
       reflex: {
         bodyClass: "mode-reflex",
         title: "Luyện nói phản xạ",
-        hint: "Trả lời nhanh theo câu hỏi tình huống — bấm Mic để nói ngay (Tông Cam San Hô)",
+        hint: "Không hiểu thì bấm Dịch (+1 lỗi), xong bấm Kết thúc phản xạ để chấm điểm",
         placeholder: "Trả lời nhanh bằng tiếng Anh (hoặc bấm Mic để nói)...",
-        welcome: "Bấm 'Tình huống mới' để nhận câu hỏi ngắn và phản xạ trả lời ngay bằng Mic nhé!"
+        welcome: "Bấm 'Tình huống mới' để nhận câu hỏi. Nếu chưa hiểu, bấm 'Dịch' (+1 lỗi), rồi bấm 'Kết thúc phản xạ' để tính tổng lỗi & chấm điểm!"
       },
       vocab: {
         bodyClass: "mode-vocab",
@@ -1710,6 +1830,10 @@
         welcome: "Chọn chủ đề và bấm 'Tạo bài mới' để bắt đầu làm câu điền vào chỗ trống."
       }
     };
+
+    function updateReflexErrorBadge() {
+      reflexErrorBadge.textContent = `Lỗi dịch: ${reflexSession.translationErrors}`;
+    }
 
     function startReflexTimer() {
       stopReflexTimer();
@@ -1730,13 +1854,194 @@
     }
 
     function triggerReflexPrompt() {
+      reflexSession.promptCount += 1;
       const promptText = REFLEX_PROMPTS[Math.floor(Math.random() * REFLEX_PROMPTS.length)];
-      const formatted = `Phản xạ nhanh:\n${promptText}`;
+      const formatted = `Phản xạ nhanh #${reflexSession.promptCount}:\n${promptText}`;
       appendMessage("ai", formatted);
       histories.reflex.push({ role: "model", text: formatted });
       saveState();
       speakText(promptText);
       startReflexTimer();
+    }
+
+    function computeReflexEvaluation() {
+      const totalQuestions = Math.max(1, reflexSession.promptCount);
+      const errCount = reflexSession.translationErrors;
+      const rawScore = Math.max(0, Math.round(100 - (errCount / totalQuestions) * 35));
+
+      let rank = "Cần luyện thêm phản xạ";
+      let advice = "Bạn đã bấm dịch nhiều câu — hãy nghe chậm 0.8x trước và ghi nhớ các từ/câu dưới đây.";
+      if (errCount === 0) {
+        rank = "Xuất sắc (100/100)";
+        advice = "Không cần dịch câu nào! Phản xạ nghe hiểu của bạn rất mạch lạc.";
+      } else if (rawScore >= 75) {
+        rank = `Khá tốt (${rawScore}/100)`;
+        advice = "Chỉ cần tra/dịch nhẹ một vài ý. Ôn lại các từ/câu bên dưới sẽ giúp bạn nói tự tin hơn.";
+      } else if (rawScore >= 50) {
+        rank = `Trung bình (${rawScore}/100)`;
+        advice = "Bạn nắm được ý chính nhưng còn vướng một số từ/câu. Hãy đọc to bản dịch và nghe lại.";
+      }
+
+      return { totalQuestions, errCount, rawScore, rank, advice };
+    }
+
+    function finishReflexSession() {
+      stopReflexTimer();
+      reflexStartTime = null;
+
+      const evalData = computeReflexEvaluation();
+      const card = document.createElement("div");
+      card.className = "reflex-summary-card";
+
+      const headRow = document.createElement("div");
+      headRow.className = "reflex-score-row";
+
+      const titleEl = document.createElement("div");
+      titleEl.innerHTML = `<strong>Kết thúc phản xạ — Đánh giá &amp; Chấm điểm</strong><div class="subtitle">${evalData.advice}</div>`;
+
+      const scorePill = document.createElement("span");
+      scorePill.className = "reflex-score-pill";
+      scorePill.textContent = `${evalData.rank} · Tổng lỗi dịch: ${evalData.errCount}`;
+
+      headRow.appendChild(titleEl);
+      headRow.appendChild(scorePill);
+      card.appendChild(headRow);
+
+      const listTitle = document.createElement("div");
+      listTitle.className = "sub-card-title";
+      listTitle.style.marginBottom = "0";
+      listTitle.textContent = `Những từ / câu đã phải dịch (${reflexSession.translatedItems.length} mục)`;
+      card.appendChild(listTitle);
+
+      const listWrap = document.createElement("div");
+      listWrap.className = "translated-words-list";
+
+      if (reflexSession.translatedItems.length === 0) {
+        const emptyRow = document.createElement("div");
+        emptyRow.className = "translated-word-item";
+        emptyRow.textContent = "Tuyệt vời! Phiên này bạn không phải bấm dịch câu/từ nào.";
+        listWrap.appendChild(emptyRow);
+      } else {
+        reflexSession.translatedItems.forEach((item, idx) => {
+          const row = document.createElement("div");
+          row.className = "translated-word-item";
+
+          const content = document.createElement("div");
+          content.innerHTML = `<div><strong>${idx + 1}. Gốc:</strong> ${escapeHtml(item.original)}</div><div style="color:#c2410c;margin-top:2px;"><strong>Dịch:</strong> ${escapeHtml(item.translated)}</div>`;
+
+          const listenBtn = document.createElement("button");
+          listenBtn.type = "button";
+          listenBtn.className = "mini-speak-btn";
+          listenBtn.textContent = "Nghe gốc";
+          listenBtn.addEventListener("click", () => speakText(item.original));
+
+          row.appendChild(content);
+          row.appendChild(listenBtn);
+          listWrap.appendChild(row);
+        });
+      }
+
+      card.appendChild(listWrap);
+      chatBox.appendChild(card);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      saveState();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function translateForReflex(sourceText, containerEl, btnEl) {
+      const cleanSource = (sourceText || "").trim();
+      if (!cleanSource) return;
+
+      const normalizedKey = cleanSource.toLowerCase();
+      const alreadyCounted = reflexSession.translatedItems.some((x) => x.key === normalizedKey);
+
+      if (!alreadyCounted) {
+        reflexSession.translationErrors += 1;
+        updateReflexErrorBadge();
+        btnEl.classList.add("counted");
+        btnEl.textContent = "Đã dịch (+1 lỗi)";
+      }
+
+      let transBox = containerEl.querySelector(".translation-box");
+      if (!transBox) {
+        transBox = document.createElement("div");
+        transBox.className = "translation-box";
+        transBox.innerHTML = `
+          <div class="translation-head">
+            <span>Bản dịch tiếng Việt</span>
+            <button type="button" class="mini-speak-btn play-vi-btn">Nghe dịch</button>
+          </div>
+          <div class="translation-content">Đang dịch...</div>
+        `;
+        containerEl.appendChild(transBox);
+      }
+
+      const contentEl = transBox.querySelector(".translation-content");
+      const playViBtn = transBox.querySelector(".play-vi-btn");
+      contentEl.textContent = "Đang dịch...";
+      btnEl.disabled = true;
+
+      let translatedText = "";
+      try {
+        const trRes = await fetch("/api/translate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: cleanSource, target: "vi" })
+        });
+        if (trRes.ok) {
+          const trData = await trRes.json();
+          translatedText = (trData.translation || trData.reply || "").trim();
+        }
+      } catch (_) {}
+
+      if (!translatedText) {
+        try {
+          const chatRes = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              mode: "chat",
+              topic: "Dịch nghĩa",
+              message: `Dịch ngắn gọn sang tiếng Việt tự nhiên (chỉ trả về bản dịch, không giải thích dài): "${cleanSource}"`,
+              level: levelSelect.value,
+              history: []
+            })
+          });
+          const chatData = await chatRes.json();
+          translatedText = (chatData.reply || "").trim();
+        } catch (_) {
+          translatedText = "Không thể dịch lúc này, hãy thử lại.";
+        }
+      }
+
+      contentEl.textContent = translatedText;
+      btnEl.disabled = false;
+
+      if (!alreadyCounted) {
+        reflexSession.translatedItems.push({
+          key: normalizedKey,
+          original: cleanSource,
+          translated: translatedText
+        });
+        saveState();
+      }
+
+      playViBtn.onclick = () => {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(translatedText);
+        utter.lang = "vi-VN";
+        utter.rate = parseFloat(speechRateSelect.value) || 1;
+        window.speechSynthesis.speak(utter);
+      };
+      playViBtn.click();
     }
 
     function applyScreenStage() {
@@ -1767,6 +2072,7 @@
       modeTabs.forEach((t) => {
         t.classList.toggle("active", t.dataset.mode === currentMode);
       });
+      updateReflexErrorBadge();
     }
 
     function saveState() {
@@ -1779,7 +2085,8 @@
           speechRate: speechRateSelect.value,
           topic: topicInput.value,
           histories,
-          stats
+          stats,
+          reflexSession
         }));
       } catch (_) {}
     }
@@ -1819,6 +2126,13 @@
             streak: Number(parsed.stats.streak) || 0
           };
         }
+        if (parsed.reflexSession && typeof parsed.reflexSession === "object") {
+          reflexSession = {
+            promptCount: Number(parsed.reflexSession.promptCount) || 0,
+            translationErrors: Number(parsed.reflexSession.translationErrors) || 0,
+            translatedItems: Array.isArray(parsed.reflexSession.translatedItems) ? parsed.reflexSession.translatedItems : []
+          };
+        }
       } catch (_) {}
     }
 
@@ -1826,6 +2140,7 @@
       statCorrect.textContent = `Đúng: ${stats.correct}`;
       statWrong.textContent = `Sai: ${stats.wrong}`;
       statStreak.textContent = `Chuỗi: ${stats.streak}`;
+      updateReflexErrorBadge();
     }
 
     function recordVerdict(verdict) {
@@ -1854,7 +2169,7 @@
     function extractEnglishSpeech(rawLine) {
       let s = (rawLine || "").trim();
       s = s.replace(/\([^)]*\)/g, " ");
-      s = s.replace(/^\d+\.\s*/, "").replace(/^(Ví dụ|Câu hoàn chỉnh|Phản xạ nhanh):\s*/i, "");
+      s = s.replace(/^\d+\.\s*/, "").replace(/^(Ví dụ|Câu hoàn chỉnh|Phản xạ nhanh #\d+):\s*/i, "");
       const dashParts = s.split(/\s+-\s+/);
       if (dashParts.length > 1) {
         const hasVietnamese = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
@@ -2098,6 +2413,19 @@
         speakBtn.addEventListener("click", () => speakText(text));
         actionsWrap.appendChild(speakBtn);
 
+        if (currentMode === "reflex") {
+          const speechTarget = extractEnglishSpeech(text) || text;
+          const alreadySaved = reflexSession.translatedItems.some(
+            (x) => x.key === speechTarget.trim().toLowerCase()
+          );
+          const trBtn = document.createElement("button");
+          trBtn.type = "button";
+          trBtn.className = alreadySaved ? "translate-btn counted" : "translate-btn";
+          trBtn.textContent = alreadySaved ? "Đã dịch (+1 lỗi)" : "Dịch (+1 lỗi)";
+          trBtn.addEventListener("click", () => translateForReflex(speechTarget, div, trBtn));
+          actionsWrap.appendChild(trBtn);
+        }
+
         if (currentMode === "fill_blank") {
           const nextBtn = document.createElement("button");
           nextBtn.type = "button";
@@ -2330,6 +2658,7 @@
     });
 
     newPromptBtn.addEventListener("click", triggerReflexPrompt);
+    finishReflexBtn.addEventListener("click", finishReflexSession);
 
     welcomeVoiceSelect.addEventListener("change", () => syncVoiceSelects("welcome"));
     voiceLangSelect.addEventListener("change", () => syncVoiceSelects("header"));
@@ -2372,7 +2701,15 @@
 
     clearBtn.addEventListener("click", () => {
       stopReflexTimer();
+      reflexStartTime = null;
       histories[currentMode] = [];
+      if (currentMode === "reflex") {
+        reflexSession = {
+          promptCount: 0,
+          translationErrors: 0,
+          translatedItems: []
+        };
+      }
       renderModeWelcome();
     });
 
