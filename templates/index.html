@@ -1809,7 +1809,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "kkay_english_pwa_state_v7";
+    const STORAGE_KEY = "kkay_english_pwa_state_v8";
 
     const welcomeScreen = document.getElementById("welcomeScreen");
     const modulePickerScreen = document.getElementById("modulePickerScreen");
@@ -1913,7 +1913,7 @@
       fill_blank: {
         bodyClass: "mode-fill_blank",
         title: "Điền chỗ trống",
-        hint: "Chọn đáp án để xem đúng/sai & giải thích ngay bên dưới · Dùng ← / → để qua lại câu",
+        hint: "Chọn đáp án để xem đúng/sai & giải thích của câu · Bấm → để sang câu mới",
         placeholder: "Gõ đáp án...",
         welcome: "Bấm '→' để bắt đầu làm câu điền vào chỗ trống."
       }
@@ -2406,6 +2406,32 @@
       return null;
     }
 
+    /* Tách phần giải thích sạch cho riêng câu hiện tại, loại bỏ câu hỏi mới hoặc các lựa chọn A/B/C/D bị AI nối đuôi */
+    function sanitizeSingleQuestionExplanation(rawFeedback) {
+      const lines = (rawFeedback || "").split(/\r?\n/);
+      const cleanLines = [];
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          if (cleanLines.length > 0 && cleanLines[cleanLines.length - 1] !== "") {
+            cleanLines.push("");
+          }
+          continue;
+        }
+        if (/^[A-D]\.\s*.+$/.test(line)) break;
+        if (/_{2,}/.test(line)) break;
+        if (/^câu tiếp theo\s*:?$/i.test(line)) break;
+        cleanLines.push(line);
+      }
+
+      while (cleanLines.length > 0 && cleanLines[cleanLines.length - 1] === "") {
+        cleanLines.pop();
+      }
+
+      return cleanLines.join("\n").trim();
+    }
+
     function extractEnglishSpeech(rawLine) {
       let s = (rawLine || "").trim();
       s = s.replace(/\([^)]*\)/g, " ");
@@ -2445,40 +2471,62 @@
       return items;
     }
 
+    /* Chỉ lấy bộ đáp án A/B/C/D đầu tiên thuộc câu hỏi hiện tại, tránh gom nhầm đáp án câu kế tiếp */
     function extractChoices(fullText) {
       const lines = (fullText || "").split(/\r?\n/);
       const choices = [];
+      const seenKeys = new Set();
+
       for (const rawLine of lines) {
         const line = rawLine.trim();
         const match = line.match(/^([A-D])\.\s*(.+)$/);
         if (match) {
+          const key = match[1].toUpperCase();
+          if (seenKeys.has(key)) break;
+          seenKeys.add(key);
           choices.push({
-            key: match[1].toUpperCase(),
+            key,
             value: match[2].trim(),
-            label: `${match[1].toUpperCase()}. ${match[2].trim()}`
+            label: `${key}. ${match[2].trim()}`
           });
+        } else if (choices.length > 0 && /_{2,}/.test(line)) {
+          break;
         }
       }
       return choices;
     }
 
     function extractActiveQuestionDisplay(fullText) {
-      const rawLines = (fullText || "")
-        .split(/\r?\n/)
-        .map((l) => l.trim())
-        .filter((line) => line && !/^[A-D]\.\s*.+$/.test(line));
+      const lines = (fullText || "").split(/\r?\n/);
+      const collected = [];
+      let foundChoice = false;
 
-      const afterNextMarkerIdx = rawLines.findIndex((l) => /^câu tiếp theo\s*:?$/i.test(l));
-      const scopedLines = afterNextMarkerIdx >= 0 ? rawLines.slice(afterNextMarkerIdx + 1) : rawLines;
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (/^[A-D]\.\s*.+$/.test(line)) {
+          foundChoice = true;
+          continue;
+        }
+        if (foundChoice && /_{2,}/.test(line)) {
+          break;
+        }
+        if (/^câu tiếp theo\s*:?$/i.test(line)) break;
+        if (/^đáp án đúng là\b/i.test(line)) continue;
+        if (/^câu hoàn chỉnh\s*:/i.test(line)) continue;
+        if (/^giải thích\s*:/i.test(line)) continue;
+        collected.push(line);
+      }
 
-      const filtered = scopedLines.filter((line) => {
-        if (/^đáp án đúng là\b/i.test(line)) return false;
-        if (/^câu hoàn chỉnh\s*:/i.test(line)) return false;
-        if (/^giải thích\s*:/i.test(line)) return false;
-        return true;
-      });
+      const compact = [];
+      for (const l of collected) {
+        if (!l && (compact.length === 0 || compact[compact.length - 1] === "")) continue;
+        compact.push(l);
+      }
+      while (compact.length > 0 && compact[compact.length - 1] === "") {
+        compact.pop();
+      }
 
-      return (filtered.join("\n") || scopedLines.join("\n") || fullText || "").trim();
+      return compact.join("\n").trim();
     }
 
     function extractCurrentQuestionSpeech(displayQuestionText) {
@@ -2508,6 +2556,8 @@
         renderQuizCardAtIndex();
         return;
       }
+      /* Xóa sạch câu cũ trên màn hình trước khi tải câu mới */
+      chatBox.innerHTML = "";
       sendMessage("Câu tiếp theo", {
         showUserBubble: false,
         autoSpeak: false,
@@ -2622,7 +2672,7 @@
       choiceCard.appendChild(choiceWrap);
       stage.appendChild(choiceCard);
 
-      /* Hiển thị trạng thái đúng/sai và giải thích ngay ở dưới câu hỏi */
+      /* Hiển thị trạng thái đúng/sai và giải thích sạch của đúng câu hiện tại */
       if (verdict || feedbackText) {
         const banner = document.createElement("div");
         banner.className = `verdict-banner visible ${verdict === "wrong" ? "wrong" : "correct"}`;
@@ -2632,11 +2682,12 @@
             : `ĐÚNG — Bạn chọn: ${selectedLabel || "—"}`;
         stage.appendChild(banner);
 
-        if (feedbackText) {
+        const cleanExplanation = sanitizeSingleQuestionExplanation(feedbackText);
+        if (cleanExplanation) {
           const expBox = document.createElement("div");
           expBox.className = "explanation-box";
           expBox.innerHTML = `<div class="sub-card-title" style="margin-bottom:2px;">Giải thích</div><div class="msg-body"></div>`;
-          expBox.querySelector(".msg-body").textContent = feedbackText;
+          expBox.querySelector(".msg-body").textContent = cleanExplanation;
           stage.appendChild(expBox);
         }
       }
@@ -2702,12 +2753,13 @@
 
           if (targetIdx >= 0 && quizSession.items[targetIdx]) {
             const targetItem = quizSession.items[targetIdx];
-            const resolvedVerdict = verdict || inferVerdictFromText(text);
+            const cleanExplanation = sanitizeSingleQuestionExplanation(text);
+            const resolvedVerdict = verdict || inferVerdictFromText(cleanExplanation || text);
             targetItem.verdict = resolvedVerdict;
-            targetItem.feedbackText = text;
+            targetItem.feedbackText = cleanExplanation || text;
             targetItem.correctKey = matchCorrectChoiceKey(
               targetItem.choices,
-              text,
+              cleanExplanation || text,
               targetItem.selectedLabel,
               resolvedVerdict
             );
@@ -2926,7 +2978,7 @@
 
         const { verdict, cleanReply } = parseResultTag(data.reply);
         const finalVerdict = isAnsweringQuizChoice
-          ? (verdict || inferVerdictFromText(cleanReply))
+          ? (verdict || inferVerdictFromText(sanitizeSingleQuestionExplanation(cleanReply) || cleanReply))
           : verdict;
 
         if (finalVerdict) {
