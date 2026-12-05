@@ -155,7 +155,6 @@
       100% { transform: scale(1); }
     }
 
-    /* Chuyển động đuôi ve vẩy */
     @keyframes tailWag {
       0%, 100% {
         transform: rotate(-10deg) translateY(0);
@@ -165,7 +164,6 @@
       }
     }
 
-    /* Chuyển động miệng nhấp nháy như đang đọc */
     @keyframes mouthReadBlink {
       0%, 100% {
         transform: scaleY(0.25);
@@ -196,19 +194,32 @@
       animation: lazyBreath 3.2s ease-in-out infinite;
     }
 
+    .lazy-cat-widget.size-card {
+      width: 68px;
+      height: 52px;
+    }
+
     .lazy-cat-widget.size-header {
-      width: 56px;
-      height: 44px;
+      width: 62px;
+      height: 46px;
     }
 
     .lazy-cat-widget.size-question {
-      width: 78px;
-      height: 58px;
+      width: 84px;
+      height: 62px;
     }
 
     .lazy-cat-widget.size-hero {
-      width: 148px;
-      height: 112px;
+      width: 168px;
+      height: 124px;
+    }
+
+    .lazy-cat-base {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .lazy-cat-img {
@@ -219,25 +230,31 @@
       filter: drop-shadow(0 5px 10px rgba(15, 23, 42, 0.12));
     }
 
-    /* Đuôi ve vẩyoverlay */
+    .lazy-cat-fallback-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+      filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.1));
+    }
+
     .lazy-cat-tail {
       position: absolute;
-      right: 2px;
-      bottom: 8px;
-      width: 30%;
-      height: 36%;
+      right: 1px;
+      bottom: 7px;
+      width: 28%;
+      height: 34%;
       transform-origin: 15% 80%;
       animation: tailWag 1.35s ease-in-out infinite;
       pointer-events: none;
     }
 
-    /* Miệng nhấp nháy như đang đọc */
     .lazy-cat-mouth {
       position: absolute;
       left: 34%;
       bottom: 33%;
-      width: 11%;
-      height: 9%;
+      width: 10%;
+      height: 8%;
       transform-origin: center center;
       animation: mouthReadBlink 0.42s ease-in-out infinite;
       pointer-events: none;
@@ -614,24 +631,19 @@
     .module-card.card-quiz:hover { border-color: #7c3aed; background: #faf7ff; }
 
     .module-illustration {
-      width: 72px;
-      height: 72px;
+      width: 82px;
+      height: 64px;
       border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px;
+      padding: 4px 6px;
       flex-shrink: 0;
       transition: transform 0.22s var(--ease-spring);
     }
 
     .module-card:hover .module-illustration {
-      transform: scale(1.07) rotate(-2deg);
-    }
-
-    .module-illustration svg {
-      width: 56px;
-      height: 56px;
+      transform: scale(1.06) rotate(-1.5deg);
     }
 
     .card-chat .module-illustration { background: #eff6ff; border: 1.5px solid #bfdbfe; }
@@ -699,9 +711,20 @@
     .title-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       min-width: 0;
+    }
+
+    .header-cat-slot {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-cat-slot.hidden-in-quiz {
+      display: none;
     }
 
     .mode-status-wrap {
@@ -709,10 +732,6 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
-    }
-
-    .header-cat-slot.hidden-in-quiz {
-      display: none;
     }
 
     .badge-dot {
@@ -1205,34 +1224,57 @@
       box-shadow: var(--shadow-card);
     }
 
-    .reflex-6-card {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(180deg, #ffffff 0%, var(--mode-soft) 100%);
-      border: 1.5px solid var(--mode-border);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+    /* Thẻ luyện nói phản xạ: AI đưa câu/tình huống + chọn 1 trong 6 câu trả lời có chấm Đúng/Sai */
+    .reflex-drill-card {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      border: 1.5px solid #fed7aa;
+      box-shadow: var(--shadow-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: cardEnter 0.24s var(--ease-spring) both;
     }
 
-    .reflex-6-header {
+    .reflex-drill-card.answered-correct {
+      border-color: var(--correct-border);
+      background: #f6fef9;
+    }
+
+    .reflex-drill-card.answered-wrong {
+      border-color: var(--wrong-border);
+      background: #fff8f8;
+    }
+
+    .reflex-drill-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
     }
 
-    .reflex-6-title {
-      font-size: 11.5px;
+    .reflex-prompt-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: #fffaf5;
+      border: 1px solid #ffedd5;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .reflex-prompt-en {
+      font-size: 15.5px;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--mode-accent-hover);
+      color: var(--text);
+      line-height: 1.45;
     }
 
-    .reflex-6-sub {
-      font-size: 11.5px;
+    .reflex-prompt-vi {
+      font-size: 12.5px;
       color: var(--muted);
     }
 
@@ -1248,34 +1290,45 @@
       align-items: flex-start;
       text-align: left;
       white-space: normal;
-      padding: 10px 11px;
+      padding: 10px 12px;
       border-radius: 12px;
       background: #ffffff;
-      border: 1.5px solid #dbeafe;
+      border: 1.5px solid #e2e8f0;
       color: var(--text);
       font-size: 12.5px;
-      line-height: 1.38;
+      line-height: 1.4;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
       transition: transform 0.16s var(--ease-spring), border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .reflex-reply-option:hover {
-      border-color: var(--mode-accent);
-      background: var(--mode-soft);
-      box-shadow: 0 6px 14px var(--mode-glow);
+    .reflex-reply-option:hover:not(:disabled) {
+      border-color: #ea580c;
+      background: #fff7ed;
+      box-shadow: 0 6px 14px rgba(234, 88, 12, 0.14);
       transform: translateY(-2px);
     }
 
-    .reflex-reply-option:active {
+    .reflex-reply-option:active:not(:disabled) {
       transform: scale(0.96);
     }
 
-    .reflex-reply-option.picked {
-      border-color: #16a34a;
-      background: #f0fdf4;
-      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.15);
+    .reflex-reply-option.picked-correct,
+    .reflex-reply-option.reveal-correct {
+      opacity: 1 !important;
+      border-color: var(--correct-border) !important;
+      background: var(--correct-bg) !important;
+      color: var(--correct-text) !important;
+      font-weight: 700;
+    }
+
+    .reflex-reply-option.picked-wrong {
+      opacity: 1 !important;
+      border-color: var(--wrong-border) !important;
+      background: var(--wrong-bg) !important;
+      color: var(--wrong-text) !important;
+      font-weight: 700;
     }
 
     .reflex-opt-top {
@@ -1288,23 +1341,40 @@
 
     .reflex-opt-en {
       font-weight: 700;
-      color: var(--text);
       flex: 1;
     }
 
     .reflex-opt-vi {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .reflex-opt-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .reflex-opt-tag.ok {
+      background: #bbf7d0;
+      color: #14532d;
+    }
+
+    .reflex-opt-tag.bad {
+      background: #fecaca;
+      color: #7f1d1d;
     }
 
     .reflex-opt-listen {
       padding: 3px 8px;
       font-size: 11px;
       border-radius: 7px;
-      background: var(--mode-soft);
-      color: var(--mode-accent-hover);
-      border: 1px solid var(--mode-border);
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
       flex-shrink: 0;
     }
 
@@ -1357,7 +1427,6 @@
       color: var(--muted);
     }
 
-    /* Mèo lười nằm đọc sách ở đầu mỗi câu Điền chỗ trống */
     .quiz-question-head {
       display: flex;
       align-items: center;
@@ -1377,6 +1446,16 @@
       font-weight: 600;
     }
 
+    .completed-sentence-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #14532d;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
     .sub-card {
       margin-top: 10px;
       padding: 10px 12px;
@@ -1385,7 +1464,8 @@
       border: 1px solid var(--border);
     }
 
-    .quiz-stage .sub-card {
+    .quiz-stage .sub-card,
+    .reflex-drill-card .sub-card {
       margin-top: 0;
     }
 
@@ -1491,6 +1571,13 @@
       gap: 8px;
       padding-top: 10px;
       border-top: 1px solid var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    .left-action-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -1677,8 +1764,8 @@
       }
 
       .lazy-cat-widget.size-hero {
-        width: 120px;
-        height: 92px;
+        width: 136px;
+        height: 102px;
       }
 
       .screen-topbar {
@@ -1709,14 +1796,14 @@
       }
 
       .module-illustration {
-        width: 52px;
+        width: 68px;
         height: 52px;
         border-radius: 13px;
       }
 
-      .module-illustration svg {
-        width: 40px;
-        height: 40px;
+      .lazy-cat-widget.size-card {
+        width: 58px;
+        height: 44px;
       }
 
       .module-title {
@@ -1742,8 +1829,8 @@
       }
 
       .lazy-cat-widget.size-question {
-        width: 66px;
-        height: 50px;
+        width: 70px;
+        height: 52px;
       }
     }
 
@@ -1814,14 +1901,14 @@
     <div class="welcome-hero">
       <div class="welcome-art">
         <div class="pill-row">
-          <span class="cute-pill pill-1">Mèo lười 3D đọc sách</span>
-          <span class="cute-pill pill-2">6 mẫu phản xạ</span>
+          <span class="cute-pill pill-1">Mèo lười nằm đọc sách</span>
+          <span class="cute-pill pill-2">Phản xạ chọn đáp án</span>
         </div>
 
         <div id="welcomeCatHero" aria-hidden="true"></div>
 
         <div class="pill-row">
-          <span class="cute-pill pill-3">Chuyển câu siêu nhanh</span>
+          <span class="cute-pill pill-3">Điền chỗ trống không trùng</span>
           <span class="cute-pill pill-4">Nghe 0.8x &amp; 1.0x</span>
         </div>
       </div>
@@ -1850,72 +1937,35 @@
     <div class="picker-main">
       <div class="picker-heading">
         <h1>Hôm nay bạn muốn luyện gì cùng kkay?</h1>
-        <p>Mèo lười nằm ở tiêu đề các mục khác, và đứng ở đầu mỗi câu khi bạn vào Điền chỗ trống.</p>
+        <p>Mèo lười nằm đọc sách đồng hành ở mọi mục học.</p>
       </div>
 
       <div class="module-grid">
         <button type="button" class="module-card card-chat" data-select-mode="chat">
-          <div class="module-illustration" aria-hidden="true">
-            <svg viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="44" cy="46" r="27" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4"/>
-              <path d="M22 28 L17 11 L33 20 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M66 28 L71 11 L55 20 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
-              <circle cx="35" cy="44" r="3.6" fill="#1e3a8a"/>
-              <circle cx="53" cy="44" r="3.6" fill="#1e3a8a"/>
-              <path d="M37 54 Q44 60 51 54" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/>
-            </svg>
-          </div>
+          <div class="module-illustration" data-card-cat aria-hidden="true"></div>
           <h3 class="module-title">Luyện nói AI</h3>
-          <p class="module-desc">Trò chuyện tự do bằng Mic hoặc gõ phím, có 6 câu gợi ý phản xạ.</p>
+          <p class="module-desc">Trò chuyện trực tiếp với AI bằng Mic hoặc gõ phím tự nhiên.</p>
           <span class="module-cta">Vào luyện nói</span>
         </button>
 
         <button type="button" class="module-card card-reflex" data-select-mode="reflex">
-          <div class="module-illustration" aria-hidden="true">
-            <svg viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="44" cy="46" r="27" fill="#ffedd5" stroke="#ea580c" stroke-width="2.4"/>
-              <path d="M22 28 L17 11 L33 20 Z" fill="#fff7ed" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M66 28 L71 11 L55 20 Z" fill="#fff7ed" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>
-              <circle cx="35" cy="44" r="3.6" fill="#9a3412"/>
-              <circle cx="53" cy="44" r="3.6" fill="#9a3412"/>
-              <polygon points="66,10 56,24 64,24 60,36 74,20 65,20" fill="#f97316"/>
-            </svg>
-          </div>
+          <div class="module-illustration" data-card-cat aria-hidden="true"></div>
           <h3 class="module-title">Luyện nói phản xạ</h3>
-          <p class="module-desc">Nghe &amp; nhìn câu hỏi, chọn nhanh 1 trong 6 câu trả lời phản xạ.</p>
+          <p class="module-desc">AI đưa câu/tình huống, chọn câu trả lời để biết Đúng/Sai &amp; cách phản xạ.</p>
           <span class="module-cta">Luyện phản xạ</span>
         </button>
 
         <button type="button" class="module-card card-vocab" data-select-mode="vocab">
-          <div class="module-illustration" aria-hidden="true">
-            <svg viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="44" cy="48" r="26" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.4"/>
-              <path d="M23 30 L18 13 L33 22 Z" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M65 30 L70 13 L55 22 Z" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" stroke-linejoin="round"/>
-              <circle cx="36" cy="46" r="3.5" fill="#134e4a"/>
-              <circle cx="52" cy="46" r="3.5" fill="#134e4a"/>
-              <path d="M39 55 Q44 60 49 55" fill="none" stroke="#0d9488" stroke-width="2.4" stroke-linecap="round"/>
-            </svg>
-          </div>
+          <div class="module-illustration" data-card-cat aria-hidden="true"></div>
           <h3 class="module-title">Từ vựng chủ đề</h3>
-          <p class="module-desc">Học từ vựng &amp; ví dụ theo chủ đề, nghe phát âm từng mục rõ ràng.</p>
+          <p class="module-desc">Học từ vựng &amp; ví dụ theo chủ đề, có sẵn dữ liệu dự phòng khi lỗi mạng.</p>
           <span class="module-cta">Học từ vựng</span>
         </button>
 
         <button type="button" class="module-card card-quiz" data-select-mode="fill_blank">
-          <div class="module-illustration" aria-hidden="true">
-            <svg viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="44" cy="48" r="26" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.4"/>
-              <path d="M23 30 L18 13 L33 22 Z" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M65 30 L70 13 L55 22 Z" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"/>
-              <circle cx="36" cy="46" r="3.5" fill="#4c1d95"/>
-              <circle cx="52" cy="46" r="3.5" fill="#4c1d95"/>
-              <circle cx="70" cy="18" r="9" fill="#22c55e"/>
-              <path d="M66.5 18 L69.2 20.7 L74 15.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
+          <div class="module-illustration" data-card-cat aria-hidden="true"></div>
           <h3 class="module-title">Điền chỗ trống</h3>
-          <p class="module-desc">Mèo lười đứng đầu mỗi câu, chuyển câu tức thì &amp; giải thích rõ ràng.</p>
+          <p class="module-desc">Không trùng câu lặp lại, ghép câu hoàn chỉnh &amp; nghe đọc sau khi chọn.</p>
           <span class="module-cta">Làm bài tập</span>
         </button>
       </div>
@@ -1934,14 +1984,13 @@
             <span class="kkay-wordmark">kkay</span>
           </div>
 
-          <!-- Mèo lười nằm đọc sách ở tiêu đề cho các mục khác (ẩn ở Điền chỗ trống) -->
           <div id="headerCatSlot" class="header-cat-slot" aria-hidden="true"></div>
 
           <div class="mode-status-wrap">
             <span class="badge-dot" aria-hidden="true"></span>
             <div>
               <h2 id="headerModeTitle" class="header-mode-title">Luyện nói AI</h2>
-              <p class="subtitle" id="modeHint">Nghe &amp; nhìn câu hỏi, chọn 1 trong 6 câu phản xạ hoặc nói/gõ trực tiếp</p>
+              <p class="subtitle" id="modeHint">Trò chuyện trực tiếp với AI bằng Mic hoặc gõ phím</p>
             </div>
           </div>
         </div>
@@ -2011,12 +2060,12 @@
 
       <div id="reflexBar" class="reflex-bar">
         <div class="reflex-meta">
-          <span>Nghe &amp; nhìn câu hỏi, chọn <strong>1 trong 6 câu trả lời</strong> bên dưới.</span>
+          <span>AI đưa câu/tình huống — chọn câu trả lời để biết <strong>Đúng / Sai</strong>.</span>
           <span id="reflexTimer" class="reflex-timer">0.0s</span>
           <span id="reflexErrorBadge" class="reflex-err-badge">Lỗi dịch: 0</span>
         </div>
         <div class="reflex-meta">
-          <button id="newPromptBtn" type="button" class="btn-primary" style="padding:6px 11px;font-size:12px;">Tình huống mới</button>
+          <button id="newPromptBtn" type="button" class="btn-primary" style="padding:6px 11px;font-size:12px;">Câu hỏi mới</button>
           <button id="finishReflexBtn" type="button" class="secondary" style="padding:6px 11px;font-size:12px;border-color:#fdba74;color:#c2410c;">Kết thúc phản xạ</button>
         </div>
       </div>
@@ -2026,14 +2075,14 @@
 
     <div id="composerBar" class="composer">
       <form id="chatForm" class="input-row">
-        <input id="msgInput" type="text" placeholder="Chọn 1 trong 6 câu phản xạ, bấm Mic hoặc gõ câu..." autocomplete="off" />
+        <input id="msgInput" type="text" placeholder="Nói bằng Mic hoặc gõ câu tiếng Anh để trò chuyện với AI..." autocomplete="off" />
         <button id="sendBtn" class="btn-primary" type="submit">Gửi</button>
       </form>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "kkay_english_pwa_state_v13";
+    const STORAGE_KEY = "kkay_english_pwa_state_v16";
     const PREFETCH_TARGET = 4;
     const LAZY_CAT_3D_SRC = "/static/lazy-cat-3d.png";
 
@@ -2076,20 +2125,51 @@
     const statWrong = document.getElementById("statWrong");
     const statStreak = document.getElementById("statStreak");
 
-    /* Tạo widget mèo lười nằm đọc sách có đuôi ve vẩy & miệng nhấp nháy như đang đọc */
+    /* Mèo lười nằm đọc sách với đuôi ve vẩy & miệng nhấp nháy như đang đọc */
     function createLazyReadingCat(sizeClass = "size-header") {
       const wrap = document.createElement("span");
       wrap.className = `lazy-cat-widget ${sizeClass}`;
 
+      const base = document.createElement("span");
+      base.className = "lazy-cat-base";
+
+      const fallbackSvg = `
+        <svg viewBox="0 0 120 90" class="lazy-cat-fallback-svg" xmlns="http://www.w3.org/2000/svg">
+          <path d="M26 38 L20 18 L40 28 Z" fill="#fde68a" stroke="#92400e" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M62 38 L68 18 L48 28 Z" fill="#fde68a" stroke="#92400e" stroke-width="2.6" stroke-linejoin="round"/>
+          <ellipse cx="64" cy="54" rx="28" ry="18" fill="#fef3c7" stroke="#92400e" stroke-width="2.6"/>
+          <circle cx="44" cy="45" r="21" fill="#fffbeb" stroke="#92400e" stroke-width="2.6"/>
+          <path d="M34 44 Q38 41 42 44" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M47 44 Q51 41 55 44" fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
+          <polygon points="44.5,48 42,51 47,51" fill="#fb7185"/>
+          <ellipse cx="29" cy="60" rx="7" ry="5" fill="#fde68a" stroke="#92400e" stroke-width="2.4"/>
+          <ellipse cx="52" cy="61" rx="7" ry="5" fill="#fde68a" stroke="#92400e" stroke-width="2.4"/>
+          <path d="M12 64 L34 69 L34 81 L12 75 Z" fill="#ffffff" stroke="#78350f" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M56 64 L34 69 L34 81 L56 75 Z" fill="#f8fafc" stroke="#78350f" stroke-width="2.2" stroke-linejoin="round"/>
+          <line x1="17" y1="69" x2="29" y2="72" stroke="#94a3b8" stroke-width="1.7"/>
+          <line x1="17" y1="73" x2="27" y2="75.5" stroke="#94a3b8" stroke-width="1.7"/>
+          <line x1="39" y1="72" x2="51" y2="69" stroke="#94a3b8" stroke-width="1.7"/>
+        </svg>
+      `;
+
+      base.innerHTML = fallbackSvg;
+
       const img = document.createElement("img");
       img.className = "lazy-cat-img";
       img.src = LAZY_CAT_3D_SRC;
-      img.alt = "Mèo lười 3D nằm đọc sách";
+      img.alt = "Mèo lười nằm đọc sách";
+      img.style.display = "none";
+      img.onload = () => {
+        if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+          base.innerHTML = "";
+          img.style.display = "block";
+          base.appendChild(img);
+        }
+      };
       img.onerror = () => {
-        img.style.display = "none";
+        img.remove();
       };
 
-      /* Đuôi ve vẩy */
       const tailSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       tailSvg.setAttribute("viewBox", "0 0 36 36");
       tailSvg.setAttribute("class", "lazy-cat-tail");
@@ -2097,7 +2177,6 @@
         <path d="M6 28 Q20 26 28 14 Q32 8 27 6 Q23 5 22 11 Q19 20 6 23 Z" fill="#fdba74" stroke="#9a3412" stroke-width="2" stroke-linejoin="round"/>
       `;
 
-      /* Miệng nhấp nháy như đang đọc */
       const mouthSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       mouthSvg.setAttribute("viewBox", "0 0 20 14");
       mouthSvg.setAttribute("class", "lazy-cat-mouth");
@@ -2106,6 +2185,7 @@
         <path d="M6.5 6.5 Q10 10.5 13.5 6.5" fill="#be123c"/>
       `;
 
+      wrap.appendChild(base);
       wrap.appendChild(img);
       wrap.appendChild(tailSvg);
       wrap.appendChild(mouthSvg);
@@ -2121,7 +2201,11 @@
         headerCatSlot.innerHTML = "";
         headerCatSlot.appendChild(createLazyReadingCat("size-header"));
       }
-      document.querySelectorAll('[data-cat-slot]').forEach((slot) => {
+      document.querySelectorAll("[data-card-cat]").forEach((box) => {
+        box.innerHTML = "";
+        box.appendChild(createLazyReadingCat("size-card"));
+      });
+      document.querySelectorAll("[data-cat-slot]").forEach((slot) => {
         const badge = slot.querySelector(".kkay-tag");
         const catEl = createLazyReadingCat("size-header");
         if (!slot.querySelector(".lazy-cat-widget")) {
@@ -2134,82 +2218,92 @@
       });
     }
 
+    /* Ngân hàng câu hỏi / tình huống phản xạ: có đáp án chuẩn (isCorrect: true) và câu sai ngữ cảnh/lạc ý/sai thì (isCorrect: false) */
     const REFLEX_SCENARIOS = [
       {
-        question: "What did you have for breakfast this morning?",
-        viHint: "Sáng nay bạn đã ăn gì cho bữa sáng?",
-        replies: [
-          { en: "I had bread and eggs this morning.", vi: "Sáng nay mình ăn bánh mì và trứng." },
-          { en: "I just had a cup of coffee.", vi: "Mình chỉ uống một ly cà phê thôi." },
-          { en: "I had rice and grilled meat.", vi: "Mình ăn cơm với thịt nướng." },
-          { en: "I skipped breakfast because I was in a rush.", vi: "Mình nhịn sáng vì hơi vội." },
-          { en: "I had noodle soup with beef.", vi: "Mình ăn phở/bún bò." },
-          { en: "I'm not sure, maybe some fruit.", vi: "Mình chưa rõ nữa, chắc ăn chút trái cây." }
+        question: "Sorry, I didn't catch your name. Could you say it again?",
+        viHint: "Xin lỗi, mình chưa nghe rõ tên bạn. Bạn nhắc lại được không?",
+        bestReply: "Sure, my name is Minh. Nice to meet you!",
+        options: [
+          { en: "Sure, my name is Minh. Nice to meet you!", vi: "Tất nhiên, tên mình là Minh. Rất vui được gặp bạn!", isCorrect: true, reason: "Trả lời tự nhiên và đúng ý khi người khác nhờ nhắc lại tên." },
+          { en: "I bought this shirt yesterday.", vi: "Hôm qua mình mua chiếc áo này.", isCorrect: false, reason: "Lạc ý — câu này nói về chuyện mua áo thay vì giới thiệu tên." },
+          { en: "Yes, I went to Hanoi last week.", vi: "Ừ, tuần trước mình đi Hà Nội.", isCorrect: false, reason: "Sai ngữ cảnh — không trả lời câu hỏi nhờ nhắc lại tên." },
+          { en: "My name was eat rice.", vi: "Tên mình là ăn cơm.", isCorrect: false, reason: "Sai ngữ pháp và nghĩa — không dùng động từ ăn để nói tên." },
+          { en: "Of course, I'm Minh.", vi: "Được chứ, mình là Minh.", isCorrect: true, reason: "Ngắn gọn, lịch sự và đúng ngữ cảnh giới thiệu tên." },
+          { en: "It costs five dollars.", vi: "Nó có giá năm đô la.", isCorrect: false, reason: "Lạc ý — dùng để trả lời câu hỏi về giá tiền." }
         ]
       },
       {
-        question: "How do you usually go to work or school?",
-        viHint: "Thường ngày bạn đi làm hoặc đi học bằng gì?",
-        replies: [
-          { en: "I usually ride my motorbike.", vi: "Mình thường đi xe máy." },
-          { en: "I go by bus or subway.", vi: "Mình đi bằng xe buýt hoặc tàu điện." },
-          { en: "I often book a ride on my phone.", vi: "Mình hay đặt xe trên điện thoại." },
-          { en: "I drive my car every morning.", vi: "Mỗi sáng mình tự lái ô tô." },
-          { en: "I walk because it's quite close.", vi: "Mình đi bộ vì khá gần." },
-          { en: "I work from home most days.", vi: "Hầu hết các ngày mình làm việc tại nhà." }
+        question: "How do you usually get to work in the morning?",
+        viHint: "Buổi sáng bạn thường đi làm bằng phương tiện gì?",
+        bestReply: "I usually ride my motorbike to work.",
+        options: [
+          { en: "I usually ride my motorbike to work.", vi: "Mình thường đi xe máy đi làm.", isCorrect: true, reason: "Đúng thì hiện tại đơn cho thói quen và đúng phương tiện di chuyển." },
+          { en: "I am riding a book every day.", vi: "Mỗi ngày mình đang cưỡi một cuốn sách.", isCorrect: false, reason: "Sai ngữ nghĩa/cụm từ — không thể 'ride a book'." },
+          { en: "Because I like coffee.", vi: "Vì mình thích cà phê.", isCorrect: false, reason: "Lạc ý — không trả lời cách thức/phương tiện di chuyển." },
+          { en: "I often take the bus.", vi: "Mình hay đi xe buýt.", isCorrect: true, reason: "Câu trả lời phản xạ tự nhiên, đúng cách nói phương tiện đi lại." },
+          { en: "Tomorrow is Monday.", vi: "Ngày mai là thứ Hai.", isCorrect: false, reason: "Sai ngữ cảnh — không liên quan đến phương tiện đi làm." },
+          { en: "She is sleeping now.", vi: "Cô ấy đang ngủ bây giờ.", isCorrect: false, reason: "Lạc ý — không trả lời câu hỏi dành cho bạn." }
         ]
       },
       {
-        question: "What do you do to relax after a busy day?",
-        viHint: "Bạn làm gì để thư giãn sau một ngày bận rộn?",
-        replies: [
-          { en: "I listen to music and take a hot shower.", vi: "Mình nghe nhạc và tắm nước ấm." },
-          { en: "I watch a movie or a show.", vi: "Mình xem phim hoặc chương trình giải trí." },
-          { en: "I go for a short walk outside.", vi: "Mình đi dạo nhẹ nhàng bên ngoài." },
-          { en: "I play games with my friends.", vi: "Mình chơi game cùng bạn bè." },
-          { en: "I read a book before sleeping.", vi: "Mình đọc sách trước khi đi ngủ." },
-          { en: "I go to bed early to recharge.", vi: "Mình đi ngủ sớm để hồi sức." }
+        question: "Would you like some water or iced tea?",
+        viHint: "Bạn muốn uống nước lọc hay trà đá?",
+        bestReply: "Iced tea, please. Thank you!",
+        options: [
+          { en: "Iced tea, please. Thank you!", vi: "Cho mình trà đá nhé. Cảm ơn bạn!", isCorrect: true, reason: "Lịch sự, tự nhiên và chọn đúng một trong hai món được mời." },
+          { en: "I have two older brothers.", vi: "Mình có hai anh trai.", isCorrect: false, reason: "Lạc ý — không trả lời lời mời đồ uống." },
+          { en: "I drink a glass of water, please.", vi: "Cho mình một ly nước lọc nhé.", isCorrect: true, reason: "Đúng ngữ cảnh và lịch sự khi chọn đồ uống." },
+          { en: "The meeting starts at 2 PM.", vi: "Cuộc họp bắt đầu lúc 2 giờ chiều.", isCorrect: false, reason: "Sai ngữ cảnh — nói về giờ họp thay vì đồ uống." },
+          { en: "I wear shoes every day.", vi: "Mỗi ngày mình đi giày.", isCorrect: false, reason: "Lạc ý — không liên quan tới đồ uống." },
+          { en: "Yesterday it rained heavily.", vi: "Hôm qua trời mưa to.", isCorrect: false, reason: "Sai thì và lạc ý." }
         ]
       },
       {
-        question: "How would you politely ask someone for directions?",
-        viHint: "Bạn sẽ hỏi đường ai đó một cách lịch sự thế nào?",
-        replies: [
-          { en: "Excuse me, how do I get to the station?", vi: "Xin lỗi, đi tới nhà ga thế nào ạ?" },
-          { en: "Sorry to bother you, is there a bank nearby?", vi: "Xin lỗi làm phiền, gần đây có ngân hàng không?" },
-          { en: "Could you tell me where this street is?", vi: "Bạn có thể chỉ giúp con đường này ở đâu không?" },
-          { en: "Excuse me, am I heading the right way?", vi: "Xin lỗi, mình đi đúng hướng này chưa nhỉ?" },
-          { en: "Can you show me on the map, please?", vi: "Bạn chỉ giúp mình trên bản đồ được không?" },
-          { en: "Is it far from here on foot?", vi: "Đi bộ từ đây tới đó có xa không?" }
-        ]
-      },
-      {
-        question: "What would you like to order at a restaurant?",
-        viHint: "Bạn muốn gọi món gì khi ở quán ăn hoặc nhà hàng?",
-        replies: [
-          { en: "I'd like to order this dish, please.", vi: "Cho mình gọi món này nhé." },
-          { en: "Can I get a glass of iced tea?", vi: "Cho mình một ly trà đá được không?" },
-          { en: "What do you recommend today?", vi: "Hôm nay quán gợi ý món gì ngon ạ?" },
-          { en: "Not too spicy, please.", vi: "Làm giúp mình ít cay thôi nhé." },
-          { en: "I'll have the same as my friend.", vi: "Mình gọi giống của bạn mình." },
-          { en: "Could we have the bill, please?", vi: "Cho mình xin hóa đơn thanh toán nhé." }
-        ]
-      },
-      {
-        question: "What are your plans for this weekend?",
-        viHint: "Cuối tuần này bạn có kế hoạch gì?",
-        replies: [
-          { en: "I plan to meet some close friends.", vi: "Mình dự định gặp vài người bạn thân." },
-          { en: "I just want to stay home and rest.", vi: "Mình chỉ muốn ở nhà nghỉ ngơi thôi." },
-          { en: "I might take a short trip nearby.", vi: "Có thể mình sẽ đi chơi gần gần." },
-          { en: "I need to catch up on some work.", vi: "Mình cần làm bù một chút việc." },
-          { en: "I'm going to try a new cafe.", vi: "Mình định ghé một quán cà phê mới." },
-          { en: "I haven't decided yet.", vi: "Mình vẫn chưa quyết định nữa." }
+        question: "Excuse me, is there a post office near here?",
+        viHint: "Xin lỗi, gần đây có bưu điện nào không?",
+        bestReply: "Yes, go straight and turn left at the corner.",
+        options: [
+          { en: "Yes, go straight and turn left at the corner.", vi: "Có, bạn đi thẳng rồi rẽ trái ở góc đường.", isCorrect: true, reason: "Trả lời thẳng câu hỏi có/không và chỉ đường rõ ràng." },
+          { en: "I cooked noodles for dinner.", vi: "Mình nấu mì cho bữa tối.", isCorrect: false, reason: "Lạc ý — không liên quan đến hỏi đường." },
+          { en: "Yes, there is one just two blocks away.", vi: "Có, có một chỗ cách đây khoảng hai dãy nhà.", isCorrect: true, reason: "Phản xạ đúng ngữ cảnh hỏi địa điểm gần đây." },
+          { en: "My phone battery is full.", vi: "Pin điện thoại mình đầy rồi.", isCorrect: false, reason: "Sai ngữ cảnh — không liên quan đến địa điểm." },
+          { en: "I study English at night.", vi: "Mình học tiếng Anh vào buổi tối.", isCorrect: false, reason: "Lạc ý — không chỉ đường." },
+          { en: "He is a doctor.", vi: "Anh ấy là bác sĩ.", isCorrect: false, reason: "Lạc ý — không trả lời câu hỏi địa điểm." }
         ]
       }
     ];
 
-    const FALLBACK_QUIZ_BANK = {
+    /* Bộ từ vựng dự phòng theo chủ đề để khi API gặp sự cố vẫn học được ngay */
+    const VOCAB_BANK = {
+      "Giao tiếp hàng ngày": [
+        "1. Catch up - Gặp gỡ, trò chuyện cập nhật tình hình\nVí dụ: Let's catch up over coffee this weekend.",
+        "2. Make sense - Hợp lý, dễ hiểu\nVí dụ: That makes sense to me.",
+        "3. By the way - Nhân tiện\nVí dụ: By the way, are you free tomorrow?",
+        "4. Sound good - Nghe hay đấy, ổn đấy\nVí dụ: Meeting at 6 PM sounds good."
+      ],
+      "Công việc & Văn phòng": [
+        "1. Deadline - Hạn chót nộp việc\nVí dụ: We need to finish this report before the deadline.",
+        "2. Follow up - Theo dõi, nhắc lại tiến độ\nVí dụ: I will follow up with the team this afternoon.",
+        "3. Schedule - Lịch trình, sắp xếp lịch\nVí dụ: Can we schedule a quick call?",
+        "4. In charge of - Phụ trách, chịu trách nhiệm\nVí dụ: Who is in charge of this project?"
+      ],
+      "Ẩm thực & Đặt món": [
+        "1. Portion - Khẩu phần ăn\nVí dụ: The portion here is quite big.",
+        "2. Mild / Spicy - Nhẹ/không cay / Cay\nVí dụ: Make it mild, please.",
+        "3. Bill / Check - Hóa đơn thanh toán\nVí dụ: Could we have the bill, please?",
+        "4. Specialty - Đặc sản\nVí dụ: What is the local specialty here?"
+      ],
+      "Du lịch & Hỏi đường": [
+        "1. Go straight - Đi thẳng\nVí dụ: Go straight ahead for two minutes.",
+        "2. Turn left / right - Rẽ trái / rẽ phải\nVí dụ: Turn right at the traffic light.",
+        "3. Nearby - Gần đây\nVí dụ: Is there a convenience store nearby?",
+        "4. On foot - Đi bộ\nVí dụ: It takes about ten minutes on foot."
+      ]
+    };
+
+    /* Ngân hàng câu hỏi Điền chỗ trống chuẩn xác */
+    const QUIZ_BANK = {
       "Giao tiếp hàng ngày": [
         {
           questionText: "Nice to meet you, ____ is my friend John.\n(Rất vui được gặp bạn, đây là bạn tôi John.)",
@@ -2219,7 +2313,7 @@
             { key: "C", value: "he", label: "C. he" }
           ],
           correctKey: "C",
-          explanation: "Chỗ trống đứng trước động từ 'is' và chỉ người bạn nam John, nên đại từ nhân xưng chủ ngữ đúng là 'C. he'.\nCâu hoàn chỉnh: Nice to meet you, he is my friend John."
+          explanation: "Chỗ trống đứng trước 'is' và chỉ người bạn nam John nên chọn 'C. he'."
         },
         {
           questionText: "____ are you doing this evening?\n(Tối nay bạn đang làm gì thế?)",
@@ -2229,7 +2323,7 @@
             { key: "C", value: "When", label: "C. When" }
           ],
           correctKey: "A",
-          explanation: "Hỏi hành động/việc đang làm dùng từ để hỏi 'What'.\nCâu hoàn chỉnh: What are you doing this evening?"
+          explanation: "Hỏi hành động/việc đang làm dùng từ để hỏi 'A. What'."
         },
         {
           questionText: "I usually ____ coffee in the morning.\n(Mình thường uống cà phê vào buổi sáng.)",
@@ -2239,7 +2333,7 @@
             { key: "C", value: "drinking", label: "C. drinking" }
           ],
           correctKey: "A",
-          explanation: "Chủ ngữ là 'I' ở thì hiện tại đơn nên động từ giữ nguyên dạng gốc 'drink'.\nCâu hoàn chỉnh: I usually drink coffee in the morning."
+          explanation: "Chủ ngữ 'I' ở thì hiện tại đơn nên động từ giữ nguyên dạng 'A. drink'."
         },
         {
           questionText: "Can you ____ me a hand with this bag?\n(Bạn giúp mình xách chiếc túi này một tay được không?)",
@@ -2249,7 +2343,17 @@
             { key: "C", value: "take", label: "C. take" }
           ],
           correctKey: "A",
-          explanation: "Cụm cố định 'give someone a hand' nghĩa là giúp ai đó một tay.\nCâu hoàn chỉnh: Can you give me a hand with this bag?"
+          explanation: "Cụm cố định 'give someone a hand' nghĩa là giúp ai đó một tay."
+        },
+        {
+          questionText: "See you ____ Monday morning!\n(Hẹn gặp bạn vào sáng thứ Hai nhé!)",
+          choices: [
+            { key: "A", value: "on", label: "A. on" },
+            { key: "B", value: "in", label: "B. in" },
+            { key: "C", value: "at", label: "C. at" }
+          ],
+          correctKey: "A",
+          explanation: "Trước ngày trong tuần hoặc buổi có ngày cụ thể dùng giới từ 'A. on'."
         }
       ],
       "Công việc & Văn phòng": [
@@ -2261,7 +2365,7 @@
             { key: "C", value: "watch", label: "C. watch" }
           ],
           correctKey: "A",
-          explanation: "Sau 'Could you' là động từ nguyên mẫu; gửi tài liệu/báo cáo dùng 'send'.\nCâu hoàn chỉnh: Could you send me the report by 5 PM?"
+          explanation: "Gửi tài liệu/báo cáo dùng 'A. send'."
         },
         {
           questionText: "Our team meeting ____ at 9:00 AM sharp.\n(Cuộc họp nhóm của chúng ta bắt đầu đúng 9 giờ sáng.)",
@@ -2271,7 +2375,27 @@
             { key: "C", value: "starting", label: "C. starting" }
           ],
           correctKey: "A",
-          explanation: "Chủ ngữ số ít 'Our team meeting' ở hiện tại đơn nên động từ thêm 's' -> 'starts'.\nCâu hoàn chỉnh: Our team meeting starts at 9:00 AM sharp."
+          explanation: "Chủ ngữ số ít 'Our team meeting' ở hiện tại đơn nên dùng 'A. starts'."
+        },
+        {
+          questionText: "I will ____ up with you after lunch.\n(Mình sẽ trao đổi lại với bạn sau bữa trưa.)",
+          choices: [
+            { key: "A", value: "follow", label: "A. follow" },
+            { key: "B", value: "sleep", label: "B. sleep" },
+            { key: "C", value: "drive", label: "C. drive" }
+          ],
+          correctKey: "A",
+          explanation: "Cụm 'follow up with someone' nghĩa là theo dõi/trao đổi tiếp với ai."
+        },
+        {
+          questionText: "Please ____ this file before sending it out.\n(Vui lòng kiểm tra tệp này trước khi gửi đi.)",
+          choices: [
+            { key: "A", value: "check", label: "A. check" },
+            { key: "B", value: "cook", label: "B. cook" },
+            { key: "C", value: "swim", label: "C. swim" }
+          ],
+          correctKey: "A",
+          explanation: "Kiểm tra tài liệu/tệp tin dùng động từ 'A. check'."
         }
       ],
       "Ẩm thực & Đặt món": [
@@ -2283,7 +2407,7 @@
             { key: "C", value: "likes", label: "C. likes" }
           ],
           correctKey: "A",
-          explanation: "Cấu trúc gọi món lịch sự là 'I'd like + danh từ' (viết tắt của I would like).\nCâu hoàn chỉnh: I'd like a bowl of beef noodle soup, please."
+          explanation: "Cấu trúc gọi món lịch sự là 'I'd like + danh từ' -> chọn 'A. like'."
         },
         {
           questionText: "This soup is ____ delicious!\n(Món súp này ngon tuyệt!)",
@@ -2293,7 +2417,17 @@
             { key: "C", value: "few", label: "C. few" }
           ],
           correctKey: "A",
-          explanation: "Trạng từ 'really' đứng trước tính từ 'delicious' để nhấn mạnh mức độ.\nCâu hoàn chỉnh: This soup is really delicious!"
+          explanation: "Trạng từ 'A. really' đứng trước tính từ 'delicious' để nhấn mạnh."
+        },
+        {
+          questionText: "Can I ____ the bill, please?\n(Cho mình xin hóa đơn thanh toán được không?)",
+          choices: [
+            { key: "A", value: "have", label: "A. have" },
+            { key: "B", value: "fly", label: "B. fly" },
+            { key: "C", value: "build", label: "C. build" }
+          ],
+          correctKey: "A",
+          explanation: "Xin hóa đơn trong quán ăn dùng 'have the bill'."
         }
       ],
       "Du lịch & Hỏi đường": [
@@ -2305,7 +2439,7 @@
             { key: "C", value: "tallest", label: "C. tallest" }
           ],
           correctKey: "A",
-          explanation: "Khi hỏi địa điểm gần nhất khi đi du lịch dùng 'nearest'.\nCâu hoàn chỉnh: Excuse me, where is the nearest train station?"
+          explanation: "Hỏi địa điểm gần nhất khi đi đường dùng 'A. nearest'."
         },
         {
           questionText: "Turn ____ at the traffic light.\n(Rẽ trái ở đèn giao thông nhé.)",
@@ -2315,7 +2449,17 @@
             { key: "C", value: "sweet", label: "C. sweet" }
           ],
           correctKey: "A",
-          explanation: "Chỉ hướng rẽ dùng cụm 'turn left' hoặc 'turn right'.\nCâu hoàn chỉnh: Turn left at the traffic light."
+          explanation: "Chỉ hướng rẽ trái dùng cụm 'turn left'."
+        },
+        {
+          questionText: "Is the hotel ____ from here?\n(Khách sạn có xa chỗ này không?)",
+          choices: [
+            { key: "A", value: "far", label: "A. far" },
+            { key: "B", value: "sweet", label: "B. sweet" },
+            { key: "C", value: "noisy", label: "C. noisy" }
+          ],
+          correctKey: "A",
+          explanation: "Hỏi khoảng cách xa gần dùng tính từ 'A. far'."
         }
       ]
     };
@@ -2336,13 +2480,18 @@
     let reflexSession = {
       promptCount: 0,
       translationErrors: 0,
-      translatedItems: []
+      translatedItems: [],
+      currentScenarioIndex: -1,
+      usedScenarioIndexes: [],
+      selectedOptionIndex: null,
+      verdict: null
     };
 
     let quizSession = {
       items: [],
       index: -1,
       queue: [],
+      usedKeys: [],
       waitingNext: false
     };
     let isPrefetchingQuiz = false;
@@ -2358,16 +2507,16 @@
       chat: {
         bodyClass: "mode-chat",
         title: "Luyện nói AI",
-        hint: "Nghe & nhìn câu hỏi, bấm 1 trong 6 câu phản xạ hoặc nói/gõ trực tiếp",
-        placeholder: "Chọn 1 trong 6 câu phản xạ, bấm Mic hoặc gõ câu...",
-        welcome: "Chào bạn! Mình là mèo lười kkay. Bạn có thể nói bằng Mic, gõ câu hoặc chọn nhanh 1 trong 6 mẫu câu phản xạ bên dưới nhé."
+        hint: "Trò chuyện trực tiếp với AI bằng Mic hoặc gõ phím tự nhiên",
+        placeholder: "Nói bằng Mic hoặc gõ câu tiếng Anh để trò chuyện với AI...",
+        welcome: "Chào bạn! Mình là mèo lười kkay. Bạn có thể bấm Mic hoặc gõ câu tiếng Anh để trò chuyện trực tiếp cùng mình nhé."
       },
       reflex: {
         bodyClass: "mode-reflex",
         title: "Luyện nói phản xạ",
-        hint: "Nghe & nhìn câu hỏi, chọn nhanh 1 trong 6 câu trả lời phản xạ",
-        placeholder: "Bấm 1 trong 6 câu gợi ý phía trên hoặc nói/gõ câu trả lời...",
-        welcome: "Bấm 'Tình huống mới' để nghe & nhìn câu hỏi, sau đó chọn nhanh 1 trong 6 câu trả lời phản xạ!"
+        hint: "AI đưa câu/tình huống — chọn câu trả lời để biết Đúng/Sai & cách phản xạ",
+        placeholder: "Hoặc tự gõ/nói câu trả lời phản xạ của bạn...",
+        welcome: "Bấm 'Câu hỏi mới' để AI đưa ra một câu/tình huống, sau đó chọn câu trả lời để xem Đúng/Sai và học cách phản xạ nhé!"
       },
       vocab: {
         bodyClass: "mode-vocab",
@@ -2379,11 +2528,21 @@
       fill_blank: {
         bodyClass: "mode-fill_blank",
         title: "Điền chỗ trống",
-        hint: "Mèo lười đứng đầu mỗi câu · Chuyển câu tức thì & giải thích rõ ràng",
+        hint: "Không trùng câu · Ghép câu hoàn chỉnh & nghe đọc sau khi chọn",
         placeholder: "Gõ đáp án...",
         welcome: "Đang chuẩn bị câu hỏi đầu tiên..."
       }
     };
+
+    function normalizeQuestionKey(text) {
+      return String(text || "")
+        .toLowerCase()
+        .replace(/\([^)]*\)/g, " ")
+        .replace(/_{2,}/g, "___")
+        .replace(/[^a-z0-9_]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
 
     function normalizeSpokenTranscript(rawTranscript) {
       let s = (rawTranscript || "").trim();
@@ -2498,103 +2657,6 @@
       });
     }
 
-    function getSixReflexRepliesForContext(contextText = "") {
-      const lower = (contextText || "").toLowerCase();
-      if (lower.includes("breakfast") || lower.includes("eat")) {
-        return REFLEX_SCENARIOS[0].replies;
-      }
-      if (lower.includes("work") || lower.includes("school") || lower.includes("get to")) {
-        return REFLEX_SCENARIOS[1].replies;
-      }
-      if (lower.includes("relax") || lower.includes("stressed") || lower.includes("busy")) {
-        return REFLEX_SCENARIOS[2].replies;
-      }
-      if (lower.includes("direction") || lower.includes("where") || lower.includes("ask someone")) {
-        return REFLEX_SCENARIOS[3].replies;
-      }
-      if (lower.includes("order") || lower.includes("food") || lower.includes("restaurant")) {
-        return REFLEX_SCENARIOS[4].replies;
-      }
-      if (lower.includes("weekend") || lower.includes("plan") || lower.includes("sunday")) {
-        return REFLEX_SCENARIOS[5].replies;
-      }
-      const idx = Math.max(0, (reflexSession.promptCount - 1) % REFLEX_SCENARIOS.length);
-      return REFLEX_SCENARIOS[idx].replies;
-    }
-
-    function createSixReflexRepliesBlock(contextText = "") {
-      const replies = getSixReflexRepliesForContext(contextText);
-      const wrap = document.createElement("div");
-      wrap.className = "reflex-6-card";
-
-      const head = document.createElement("div");
-      head.className = "reflex-6-header";
-      head.innerHTML = `
-        <span class="reflex-6-title">6 câu trả lời phản xạ nhanh</span>
-        <span class="reflex-6-sub">Bấm vào câu để trả lời ngay · Bấm Nghe để luyện âm</span>
-      `;
-      wrap.appendChild(head);
-
-      const grid = document.createElement("div");
-      grid.className = "reflex-6-grid";
-
-      replies.slice(0, 6).forEach((item, idx) => {
-        const optBtn = document.createElement("button");
-        optBtn.type = "button";
-        optBtn.className = "reflex-reply-option";
-
-        const topRow = document.createElement("div");
-        topRow.className = "reflex-opt-top";
-
-        const enSpan = document.createElement("span");
-        enSpan.className = "reflex-opt-en";
-        enSpan.textContent = `${idx + 1}. ${item.en}`;
-
-        const listenBtn = document.createElement("button");
-        listenBtn.type = "button";
-        listenBtn.className = "reflex-opt-listen";
-        listenBtn.textContent = "Nghe";
-        listenBtn.addEventListener("click", (ev) => {
-          ev.stopPropagation();
-          toggleSpeak({
-            text: item.en,
-            lang: voiceLangSelect.value || "en-US",
-            speechKey: `six-opt-${idx}-${item.en}`,
-            buttonEl: listenBtn,
-            defaultLabel: "Nghe"
-          });
-        });
-
-        topRow.appendChild(enSpan);
-        topRow.appendChild(listenBtn);
-
-        const viSpan = document.createElement("span");
-        viSpan.className = "reflex-opt-vi";
-        viSpan.textContent = item.vi;
-
-        optBtn.appendChild(topRow);
-        optBtn.appendChild(viSpan);
-
-        optBtn.addEventListener("click", () => {
-          optBtn.classList.add("picked", "anim-tap");
-          toggleSpeak({
-            text: item.en,
-            lang: voiceLangSelect.value || "en-US",
-            speechKey: `picked-reply-${Date.now()}`
-          });
-          sendMessage(item.en, {
-            showUserBubble: true,
-            autoSpeak: false
-          });
-        });
-
-        grid.appendChild(optBtn);
-      });
-
-      wrap.appendChild(grid);
-      return wrap;
-    }
-
     function updateReflexErrorBadge() {
       reflexErrorBadge.textContent = `Lỗi dịch: ${reflexSession.translationErrors}`;
     }
@@ -2617,19 +2679,229 @@
       }
     }
 
+    function pickNextScenarioIndex() {
+      if (reflexSession.usedScenarioIndexes.length >= REFLEX_SCENARIOS.length) {
+        reflexSession.usedScenarioIndexes = [];
+      }
+      const candidates = REFLEX_SCENARIOS
+        .map((_, idx) => idx)
+        .filter((idx) => !reflexSession.usedScenarioIndexes.includes(idx));
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)] ?? 0;
+      reflexSession.usedScenarioIndexes.push(chosen);
+      return chosen;
+    }
+
     function triggerReflexPrompt() {
+      stopSpeaking();
+      const idx = pickNextScenarioIndex();
+      reflexSession.currentScenarioIndex = idx;
+      reflexSession.selectedOptionIndex = null;
+      reflexSession.verdict = null;
       reflexSession.promptCount += 1;
-      const scenario = REFLEX_SCENARIOS[(reflexSession.promptCount - 1) % REFLEX_SCENARIOS.length];
-      const formatted = `Phản xạ nhanh #${reflexSession.promptCount}:\n${scenario.question}\n(${scenario.viHint})`;
-      appendMessage("ai", formatted);
-      histories.reflex.push({ role: "model", text: formatted });
+
+      const scenario = REFLEX_SCENARIOS[idx];
       saveState();
+      renderReflexDrill();
       toggleSpeak({
         text: scenario.question,
         lang: voiceLangSelect.value || "en-US",
-        speechKey: `reflex-prompt-${reflexSession.promptCount}`
+        speechKey: `reflex-q-${reflexSession.promptCount}-${idx}`
       });
       startReflexTimer();
+    }
+
+    function renderReflexDrill() {
+      chatBox.innerHTML = "";
+
+      if (reflexSession.currentScenarioIndex < 0) {
+        triggerReflexPrompt();
+        return;
+      }
+
+      const scenario = REFLEX_SCENARIOS[reflexSession.currentScenarioIndex] || REFLEX_SCENARIOS[0];
+      const answeredIdx = reflexSession.selectedOptionIndex;
+      const hasAnswered = typeof answeredIdx === "number" && answeredIdx >= 0;
+      const pickedOpt = hasAnswered ? scenario.options[answeredIdx] : null;
+      const isRight = hasAnswered ? Boolean(pickedOpt && pickedOpt.isCorrect) : false;
+
+      const card = document.createElement("div");
+      card.className = "reflex-drill-card";
+      if (hasAnswered) {
+        card.classList.add(isRight ? "answered-correct" : "answered-wrong");
+      }
+
+      const topBar = document.createElement("div");
+      topBar.className = "reflex-drill-top";
+
+      const badge = document.createElement("span");
+      badge.className = "quiz-badge";
+      badge.textContent = `Tình huống phản xạ #${reflexSession.promptCount}`;
+
+      const listenQBtn = document.createElement("button");
+      listenQBtn.type = "button";
+      listenQBtn.className = "speak-btn";
+      listenQBtn.textContent = "Nghe câu của AI";
+      listenQBtn.addEventListener("click", () => {
+        toggleSpeak({
+          text: scenario.question,
+          lang: voiceLangSelect.value || "en-US",
+          speechKey: `reflex-listen-q-${reflexSession.promptCount}`,
+          buttonEl: listenQBtn,
+          defaultLabel: "Nghe câu của AI"
+        });
+      });
+
+      topBar.appendChild(badge);
+      topBar.appendChild(listenQBtn);
+      card.appendChild(topBar);
+
+      const promptBox = document.createElement("div");
+      promptBox.className = "reflex-prompt-box";
+      promptBox.innerHTML = `
+        <div class="reflex-prompt-en">${escapeHtml(scenario.question)}</div>
+        <div class="reflex-prompt-vi">${escapeHtml(scenario.viHint)}</div>
+      `;
+      card.appendChild(promptBox);
+
+      const grid = document.createElement("div");
+      grid.className = "reflex-6-grid";
+
+      scenario.options.slice(0, 6).forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "reflex-reply-option";
+
+        const topRow = document.createElement("div");
+        topRow.className = "reflex-opt-top";
+
+        const enSpan = document.createElement("span");
+        enSpan.className = "reflex-opt-en";
+        enSpan.textContent = `${idx + 1}. ${opt.en}`;
+
+        topRow.appendChild(enSpan);
+
+        if (hasAnswered) {
+          btn.disabled = true;
+          if (idx === answeredIdx) {
+            btn.classList.add(opt.isCorrect ? "picked-correct" : "picked-wrong");
+            const tag = document.createElement("span");
+            tag.className = `reflex-opt-tag ${opt.isCorrect ? "ok" : "bad"}`;
+            tag.textContent = opt.isCorrect ? "ĐÚNG" : "SAI";
+            topRow.appendChild(tag);
+          } else if (opt.isCorrect) {
+            btn.classList.add("reveal-correct");
+            const tag = document.createElement("span");
+            tag.className = "reflex-opt-tag ok";
+            tag.textContent = "ĐÁP ÁN ĐÚNG";
+            topRow.appendChild(tag);
+          }
+        }
+
+        const listenBtn = document.createElement("button");
+        listenBtn.type = "button";
+        listenBtn.className = "reflex-opt-listen";
+        listenBtn.textContent = "Nghe";
+        listenBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          toggleSpeak({
+            text: opt.en,
+            lang: voiceLangSelect.value || "en-US",
+            speechKey: `reflex-opt-${reflexSession.promptCount}-${idx}`,
+            buttonEl: listenBtn,
+            defaultLabel: "Nghe"
+          });
+        });
+        topRow.appendChild(listenBtn);
+
+        const viSpan = document.createElement("span");
+        viSpan.className = "reflex-opt-vi";
+        viSpan.textContent = opt.vi;
+
+        btn.appendChild(topRow);
+        btn.appendChild(viSpan);
+
+        btn.addEventListener("click", () => {
+          if (hasAnswered) return;
+          stopReflexTimer();
+          reflexStartTime = null;
+          reflexSession.selectedOptionIndex = idx;
+          reflexSession.verdict = opt.isCorrect ? "correct" : "wrong";
+          recordVerdict(opt.isCorrect ? "correct" : "wrong");
+          saveState();
+          renderReflexDrill();
+          toggleSpeak({
+            text: opt.isCorrect ? opt.en : scenario.bestReply,
+            lang: voiceLangSelect.value || "en-US",
+            speechKey: `reflex-after-pick-${reflexSession.promptCount}-${idx}`
+          });
+        });
+
+        grid.appendChild(btn);
+      });
+
+      card.appendChild(grid);
+
+      if (hasAnswered && pickedOpt) {
+        const banner = document.createElement("div");
+        banner.className = `verdict-banner visible ${isRight ? "correct" : "wrong"}`;
+        banner.textContent = isRight
+          ? `ĐÚNG — Phản xạ chuẩn: "${pickedOpt.en}"`
+          : `SAI — Bạn chọn: "${pickedOpt.en}". Câu phản xạ chuẩn: "${scenario.bestReply}"`;
+        card.appendChild(banner);
+
+        const expBox = document.createElement("div");
+        expBox.className = "explanation-box";
+        expBox.innerHTML = `
+          <div class="sub-card-title" style="margin-bottom:2px;">Ghi nhớ để phản xạ lần sau</div>
+          <div class="msg-body">${escapeHtml(pickedOpt.reason)}\nCâu gợi ý nên nói: ${escapeHtml(scenario.bestReply)}</div>
+        `;
+        card.appendChild(expBox);
+      }
+
+      const actionsRow = document.createElement("div");
+      actionsRow.className = "quiz-actions-row";
+
+      const leftGroup = document.createElement("div");
+      leftGroup.className = "left-action-group";
+
+      const speakBestBtn = document.createElement("button");
+      speakBestBtn.type = "button";
+      speakBestBtn.className = "speak-btn";
+      speakBestBtn.textContent = "Nghe câu phản xạ chuẩn";
+      speakBestBtn.addEventListener("click", () => {
+        toggleSpeak({
+          text: scenario.bestReply,
+          lang: voiceLangSelect.value || "en-US",
+          speechKey: `reflex-best-${reflexSession.promptCount}`,
+          buttonEl: speakBestBtn,
+          defaultLabel: "Nghe câu phản xạ chuẩn"
+        });
+      });
+
+      const alreadySaved = reflexSession.translatedItems.some(
+        (x) => x.key === scenario.question.trim().toLowerCase()
+      );
+      const trBtn = document.createElement("button");
+      trBtn.type = "button";
+      trBtn.className = alreadySaved ? "translate-btn counted" : "translate-btn";
+      trBtn.textContent = alreadySaved ? "Đã dịch (+1 lỗi)" : "Dịch câu hỏi (+1 lỗi)";
+      trBtn.addEventListener("click", () => translateForReflex(scenario.question, card, trBtn));
+
+      leftGroup.appendChild(speakBestBtn);
+      leftGroup.appendChild(trBtn);
+
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "arrow-next-btn";
+      nextBtn.textContent = "Câu tiếp theo →";
+      nextBtn.addEventListener("click", triggerReflexPrompt);
+
+      actionsRow.appendChild(leftGroup);
+      actionsRow.appendChild(nextBtn);
+      card.appendChild(actionsRow);
+
+      chatBox.appendChild(card);
+      chatBox.scrollTop = chatBox.scrollHeight;
     }
 
     function computeReflexEvaluation() {
@@ -2638,16 +2910,16 @@
       const rawScore = Math.max(0, Math.round(100 - (errCount / totalQuestions) * 35));
 
       let rank = "Cần luyện thêm phản xạ";
-      let advice = "Bạn đã bấm dịch nhiều câu — hãy nghe chậm 0.8x trước và luyện chọn nhanh 6 mẫu câu phản xạ.";
+      let advice = "Hãy nghe kỹ câu hỏi của AI và chọn phương án tự nhiên nhất trước khi bấm dịch.";
       if (errCount === 0) {
         rank = "Xuất sắc (100/100)";
-        advice = "Không cần dịch câu nào! Phản xạ nghe hiểu của bạn rất mạch lạc.";
+        advice = "Không cần dịch câu nào! Phản xạ nghe hiểu của bạn rất tốt.";
       } else if (rawScore >= 75) {
         rank = `Khá tốt (${rawScore}/100)`;
-        advice = "Chỉ cần tra/dịch nhẹ một vài ý. Ôn lại các từ/câu bên dưới sẽ giúp bạn nói tự tin hơn.";
+        advice = "Chỉ cần dịch nhẹ một vài câu. Ôn lại các câu bên dưới sẽ giúp phản xạ nhanh hơn.";
       } else if (rawScore >= 50) {
         rank = `Trung bình (${rawScore}/100)`;
-        advice = "Bạn nắm được ý chính nhưng còn vướng một số từ/câu. Hãy đọc to bản dịch và nghe lại.";
+        advice = "Bạn đang nắm dần cách phản xạ. Hãy bấm nghe câu phản xạ chuẩn để nhớ mẫu câu.";
       }
 
       return { totalQuestions, errCount, rawScore, rank, advice };
@@ -2679,7 +2951,7 @@
       const listTitle = document.createElement("div");
       listTitle.className = "sub-card-title";
       listTitle.style.marginBottom = "0";
-      listTitle.textContent = `Những từ / câu đã phải dịch (${reflexSession.translatedItems.length} mục)`;
+      listTitle.textContent = `Những câu đã bấm dịch (${reflexSession.translatedItems.length} mục)`;
       card.appendChild(listTitle);
 
       const listWrap = document.createElement("div");
@@ -2688,7 +2960,7 @@
       if (reflexSession.translatedItems.length === 0) {
         const emptyRow = document.createElement("div");
         emptyRow.className = "translated-word-item";
-        emptyRow.textContent = "Tuyệt vời! Phiên này bạn không phải bấm dịch câu/từ nào.";
+        emptyRow.textContent = "Tuyệt vời! Phiên này bạn không phải bấm dịch câu nào.";
         listWrap.appendChild(emptyRow);
       } else {
         reflexSession.translatedItems.forEach((item, idx) => {
@@ -2786,7 +3058,7 @@
             body: JSON.stringify({
               mode: "chat",
               topic: "Dịch nghĩa",
-              message: `Dịch ngắn gọn sang tiếng Việt tự nhiên (chỉ trả về bản dịch, không giải thích dài): "${cleanSource}"`,
+              message: `Dịch ngắn gọn sang tiếng Việt tự nhiên (chỉ trả về bản dịch): "${cleanSource}"`,
               level: levelSelect.value,
               history: []
             })
@@ -2844,7 +3116,6 @@
       saveState();
     }
 
-    /* Ở Điền chỗ trống: mèo lười đứng ở đầu mỗi câu nên ẩn mèo ở tiêu đề; các mục khác nằm ở tiêu đề */
     function applyModeTheme() {
       const cfg = MODE_CONFIG[currentMode] || MODE_CONFIG.chat;
       document.body.classList.remove("mode-chat", "mode-reflex", "mode-vocab", "mode-fill_blank");
@@ -2881,7 +3152,8 @@
           quizSession: {
             items: quizSession.items,
             index: quizSession.index,
-            queue: quizSession.queue
+            queue: quizSession.queue,
+            usedKeys: quizSession.usedKeys
           }
         }));
       } catch (_) {}
@@ -2926,7 +3198,11 @@
           reflexSession = {
             promptCount: Number(parsed.reflexSession.promptCount) || 0,
             translationErrors: Number(parsed.reflexSession.translationErrors) || 0,
-            translatedItems: Array.isArray(parsed.reflexSession.translatedItems) ? parsed.reflexSession.translatedItems : []
+            translatedItems: Array.isArray(parsed.reflexSession.translatedItems) ? parsed.reflexSession.translatedItems : [],
+            currentScenarioIndex: typeof parsed.reflexSession.currentScenarioIndex === "number" ? parsed.reflexSession.currentScenarioIndex : -1,
+            usedScenarioIndexes: Array.isArray(parsed.reflexSession.usedScenarioIndexes) ? parsed.reflexSession.usedScenarioIndexes : [],
+            selectedOptionIndex: typeof parsed.reflexSession.selectedOptionIndex === "number" ? parsed.reflexSession.selectedOptionIndex : null,
+            verdict: parsed.reflexSession.verdict || null
           };
         }
         if (parsed.quizSession && typeof parsed.quizSession === "object") {
@@ -2934,6 +3210,7 @@
             items: Array.isArray(parsed.quizSession.items) ? parsed.quizSession.items : [],
             index: typeof parsed.quizSession.index === "number" ? parsed.quizSession.index : -1,
             queue: Array.isArray(parsed.quizSession.queue) ? parsed.quizSession.queue : [],
+            usedKeys: Array.isArray(parsed.quizSession.usedKeys) ? parsed.quizSession.usedKeys : [],
             waitingNext: false
           };
         }
@@ -2970,128 +3247,49 @@
       return { verdict, cleanReply };
     }
 
-    function isExplanationOffTopic(explanationText, item) {
-      const expLow = (explanationText || "").toLowerCase();
-      if (!expLow) return true;
-
-      const qLines = (item.questionText || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-      const blankLine = qLines.find((l) => /_{2,}/.test(l)) || "";
-      const sentenceCore = blankLine.replace(/_{2,}/g, "").replace(/[.,?!]/g, "").trim().toLowerCase();
-
-      if (sentenceCore && sentenceCore.length >= 6) {
-        const words = sentenceCore.split(/\s+/).filter((w) => w.length >= 4 && !/^[a-z]{1,2}$/.test(w));
-        const matchedAnyWord = words.some((w) => expLow.includes(w));
-        if (words.length > 0 && !matchedAnyWord) {
-          return true;
-        }
-      }
-
-      if (/\bhow are you today\b/i.test(expLow) && !/how are/i.test(item.questionText || "")) {
-        return true;
-      }
-
-      return false;
+    function buildCompletedSentence(questionText, correctOpt) {
+      const qLines = (questionText || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const blankLine = qLines.find((l) => /_{2,}/.test(l));
+      if (!blankLine || !correctOpt || !correctOpt.value) return "";
+      return blankLine.replace(/_{2,}/g, correctOpt.value.trim()).replace(/\s+/g, " ").trim();
     }
 
-    function inferCorrectChoiceKeyForItem(item, feedbackText, selectedLabel, verdict) {
-      if (item.correctKey) return item.correctKey;
-
+    function evaluateQuizChoice(item, selectedLabel) {
       const choices = item.choices || [];
       const selMatch = (selectedLabel || "").trim().match(/^([A-D])\b/i);
       const selKey = selMatch ? selMatch[1].toUpperCase() : "";
-      if (verdict === "correct" && selKey) return selKey;
+      const selOpt = choices.find((c) => c.key === selKey) || { key: selKey, label: selectedLabel, value: selectedLabel };
 
       const qText = (item.questionText || "").toLowerCase();
-      if (qText.includes("nice to meet you") && qText.includes("is my friend")) {
+      let correctKey = item.correctKey || null;
+      if (!correctKey && qText.includes("nice to meet you") && qText.includes("is my friend")) {
         const heOpt = choices.find((c) => /\bhe\b/i.test(c.value));
-        if (heOpt) return heOpt.key;
+        if (heOpt) correctKey = heOpt.key;
+      }
+      if (!correctKey && choices.length > 0) {
+        correctKey = choices[0].key;
       }
 
-      const text = feedbackText || "";
-      const letterMatch =
-        text.match(/đáp án đúng(?:\s+là)?\s*[:\-]?\s*\(?([A-D])\)?\b/i) ||
-        text.match(/correct answer(?:\s+is)?\s*[:\-]?\s*\(?([A-D])\)?\b/i);
-      if (letterMatch) {
-        const candidateKey = letterMatch[1].toUpperCase();
-        if (choices.some((c) => c.key === candidateKey)) return candidateKey;
-      }
+      const verdict = selKey && correctKey && selKey === correctKey ? "correct" : "wrong";
+      const correctOpt = choices.find((c) => c.key === correctKey) || selOpt;
+      const completedSentence = buildCompletedSentence(item.questionText, correctOpt);
 
-      const quotedWords = [...text.matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1].trim().toLowerCase());
-      for (const opt of choices) {
-        const valLow = (opt.value || "").toLowerCase();
-        if (valLow && quotedWords.some((qw) => qw === valLow || (qw.length >= 2 && valLow.includes(qw)))) {
-          return opt.key;
-        }
-      }
+      const baseReason = item.explanation
+        ? item.explanation
+        : (verdict === "correct"
+          ? `Chính xác! "${selOpt.label}" phù hợp với ngữ cảnh của câu.`
+          : `"${selOpt.label}" chưa phù hợp với chỗ trống. Đáp án đúng là "${correctOpt.label}".`);
 
-      if (verdict === "wrong" && selKey && choices.length > 1) {
-        const other = choices.find((c) => c.key !== selKey);
-        if (other) return other.key;
-      }
+      const fullExplanation = completedSentence
+        ? `${baseReason}\nCâu hoàn chỉnh: ${completedSentence}`
+        : baseReason;
 
-      return null;
-    }
-
-    function sanitizeSingleQuestionExplanation(rawFeedback) {
-      const lines = (rawFeedback || "").split(/\r?\n/);
-      const cleanLines = [];
-
-      for (const rawLine of lines) {
-        const line = rawLine.trim();
-        if (!line) {
-          if (cleanLines.length > 0 && cleanLines[cleanLines.length - 1] !== "") {
-            cleanLines.push("");
-          }
-          continue;
-        }
-        if (/^[A-D]\.\s*.+$/.test(line)) break;
-        if (/_{2,}/.test(line)) break;
-        if (/^(câu tiếp theo|câu hỏi mới)\s*:?$/i.test(line)) break;
-        cleanLines.push(line.replace(/^(câu hỏi mới|câu tiếp theo)\s*:?\s*/i, "").trim());
-      }
-
-      while (cleanLines.length > 0 && cleanLines[cleanLines.length - 1] === "") {
-        cleanLines.pop();
-      }
-
-      return cleanLines.join("\n").trim();
-    }
-
-    function buildAccurateExplanationForItem(item, rawAiText, selectedLabel) {
-      const cleanedAi = sanitizeSingleQuestionExplanation(rawAiText);
-      const qLines = (item.questionText || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-      const blankLine = qLines.find((l) => /_{2,}/.test(l)) || "";
-
-      const selMatch = (selectedLabel || "").trim().match(/^([A-D])\b/i);
-      const selKey = selMatch ? selMatch[1].toUpperCase() : "";
-      const selOpt = (item.choices || []).find((c) => c.key === selKey) || { key: selKey, value: selectedLabel };
-
-      let verdict = "wrong";
-      if (item.correctKey && selKey) {
-        verdict = selKey === item.correctKey ? "correct" : "wrong";
-      } else if (blankLine.toLowerCase().includes("nice to meet you") && /\bhe\b/i.test(selOpt.value || "")) {
-        verdict = "correct";
-      } else if (!isExplanationOffTopic(cleanedAi, item) && !/\b(sai|chưa đúng|không chính xác|incorrect|wrong)\b/i.test(cleanedAi)) {
-        verdict = "correct";
-      }
-
-      const correctKey = inferCorrectChoiceKeyForItem(item, cleanedAi, selectedLabel, verdict);
-      const correctOpt = (item.choices || []).find((c) => c.key === correctKey) || selOpt;
-
-      let explanation = item.explanation || cleanedAi;
-      if (!explanation || isExplanationOffTopic(explanation, item)) {
-        const completedSentence = blankLine
-          ? blankLine.replace(/_{2,}/g, correctOpt.value || "").trim()
-          : "";
-
-        if (verdict === "correct") {
-          explanation = `Chính xác! "${selOpt.label}" phù hợp với ngữ cảnh của câu.${completedSentence ? `\nCâu hoàn chỉnh: ${completedSentence}` : ""}`;
-        } else {
-          explanation = `"${selOpt.label}" chưa phù hợp với chỗ trống trong câu. Đáp án đúng là "${correctOpt.label}".${completedSentence ? `\nCâu hoàn chỉnh: ${completedSentence}` : ""}`;
-        }
-      }
-
-      return { verdict, explanation, correctKey };
+      return {
+        verdict,
+        correctKey,
+        completedSentence,
+        explanation: fullExplanation
+      };
     }
 
     function extractEnglishSpeech(rawLine) {
@@ -3201,25 +3399,49 @@
         verdict: null,
         feedbackText: "",
         correctKey: null,
-        explanation: ""
+        completedSentence: ""
       };
     }
 
-    function pullLocalFallbackQuizItem(topicStr) {
-      const pool =
-        FALLBACK_QUIZ_BANK[topicStr] ||
-        Object.values(FALLBACK_QUIZ_BANK).flat();
+    function isQuizItemDuplicate(questionText) {
+      const key = normalizeQuestionKey(questionText);
+      if (!key) return false;
+      if (quizSession.usedKeys.includes(key)) return true;
+      if (quizSession.items.some((x) => normalizeQuestionKey(x.questionText) === key)) return true;
+      if (quizSession.queue.some((x) => normalizeQuestionKey(x.questionText) === key)) return true;
+      return false;
+    }
 
-      const usedTexts = new Set([
-        ...quizSession.items.map((x) => x.questionText),
-        ...quizSession.queue.map((x) => x.questionText)
-      ]);
+    function markQuizKeyUsed(questionText) {
+      const key = normalizeQuestionKey(questionText);
+      if (!key) return;
+      if (!quizSession.usedKeys.includes(key)) {
+        quizSession.usedKeys.push(key);
+      }
+    }
 
-      const available = pool.filter((item) => !usedTexts.has(item.questionText));
-      const candidate =
-        (available.length > 0 ? available : pool)[
-          Math.floor(Math.random() * (available.length > 0 ? available.length : pool.length))
-        ];
+    function pullNonDuplicateQuizItem(topicStr) {
+      const topicPool = QUIZ_BANK[topicStr] || [];
+      const allPool = Object.values(QUIZ_BANK).flat();
+
+      const unseenInTopic = topicPool.filter((it) => !isQuizItemDuplicate(it.questionText));
+      const unseenGlobal = allPool.filter((it) => !isQuizItemDuplicate(it.questionText));
+
+      let pool = unseenInTopic.length > 0 ? unseenInTopic : unseenGlobal;
+      if (pool.length === 0) {
+        // Nếu đã làm hết toàn bộ ngân hàng thì xóa danh sách đã dùng để xoay vòng lại, tránh lặp ngay câu hiện tại
+        const currentKey = normalizeQuestionKey(
+          (quizSession.items[quizSession.index] && quizSession.items[quizSession.index].questionText) || ""
+        );
+        quizSession.usedKeys = currentKey ? [currentKey] : [];
+        pool = (topicPool.length > 0 ? topicPool : allPool).filter(
+          (it) => normalizeQuestionKey(it.questionText) !== currentKey
+        );
+      }
+
+      const sourceList = pool.length > 0 ? pool : allPool;
+      const candidate = sourceList[Math.floor(Math.random() * sourceList.length)];
+      markQuizKeyUsed(candidate.questionText);
 
       return {
         questionText: candidate.questionText,
@@ -3228,7 +3450,7 @@
         verdict: null,
         feedbackText: "",
         correctKey: candidate.correctKey,
-        explanation: candidate.explanation
+        completedSentence: ""
       };
     }
 
@@ -3252,7 +3474,7 @@
             body: JSON.stringify({
               mode: "fill_blank",
               topic,
-              message: "Câu tiếp theo",
+              message: "Câu tiếp theo (không trùng các câu đã hỏi)",
               level,
               history: []
             })
@@ -3264,11 +3486,8 @@
           const parsedItem = parseQuizItemFromReply(data.reply);
           if (!parsedItem) break;
 
-          const isDuplicate =
-            quizSession.items.some((it) => it.questionText === parsedItem.questionText) ||
-            quizSession.queue.some((it) => it.questionText === parsedItem.questionText);
-
-          if (!isDuplicate) {
+          if (!isQuizItemDuplicate(parsedItem.questionText)) {
+            markQuizKeyUsed(parsedItem.questionText);
             quizSession.queue.push(parsedItem);
             saveState();
 
@@ -3321,12 +3540,16 @@
         return;
       }
 
+      const topic = (topicInput.value || "Giao tiếp hàng ngày").trim();
+      while (quizSession.queue.length > 0 && isQuizItemDuplicate(quizSession.queue[0].questionText)) {
+        quizSession.queue.shift();
+      }
       if (quizSession.queue.length === 0) {
-        const topic = (topicInput.value || "Giao tiếp hàng ngày").trim();
-        quizSession.queue.push(pullLocalFallbackQuizItem(topic));
+        quizSession.queue.push(pullNonDuplicateQuizItem(topic));
       }
 
       const nextItem = quizSession.queue.shift();
+      markQuizKeyUsed(nextItem.questionText);
       quizSession.items.push(nextItem);
       quizSession.index = quizSession.items.length - 1;
       saveState();
@@ -3344,7 +3567,7 @@
       }
 
       const item = quizSession.items[quizSession.index];
-      const { questionText, choices, selectedLabel, verdict, feedbackText, correctKey } = item;
+      const { questionText, choices, selectedLabel, verdict, feedbackText, correctKey, completedSentence } = item;
 
       const stage = document.createElement("div");
       stage.className = "quiz-stage";
@@ -3362,13 +3585,12 @@
 
       const counterTag = document.createElement("div");
       counterTag.className = "quiz-counter-tag";
-      counterTag.textContent = `Câu ${quizSession.index + 1} / ${quizSession.items.length + quizSession.queue.length}`;
+      counterTag.textContent = `Câu ${quizSession.index + 1}`;
 
       topBar.appendChild(badge);
       topBar.appendChild(counterTag);
       stage.appendChild(topBar);
 
-      /* Mèo lười nằm đọc sách đứng ở đầu mỗi câu Điền chỗ trống */
       const qHead = document.createElement("div");
       qHead.className = "quiz-question-head";
       qHead.appendChild(createLazyReadingCat("size-question"));
@@ -3391,9 +3613,6 @@
       const choiceWrap = document.createElement("div");
       choiceWrap.className = "choice-options";
 
-      const resolvedCorrectKey =
-        correctKey || (verdict ? inferCorrectChoiceKeyForItem(item, feedbackText, selectedLabel, verdict) : null);
-
       const lockedQuestionIndex = quizSession.index;
 
       choices.forEach((opt) => {
@@ -3407,7 +3626,7 @@
           btn.disabled = true;
           if (isChosen) {
             btn.classList.add(verdict === "correct" ? "selected-correct" : "selected-wrong");
-          } else if (resolvedCorrectKey && opt.key === resolvedCorrectKey) {
+          } else if (correctKey && opt.key === correctKey) {
             btn.classList.add("reveal-correct");
           }
         }
@@ -3418,8 +3637,6 @@
           choiceWrap.querySelectorAll(".choice-btn").forEach((b) => {
             b.disabled = true;
           });
-          item.selectedLabel = opt.label;
-          saveState();
           sendMessage(opt.label, {
             showUserBubble: false,
             autoSpeak: false,
@@ -3443,18 +3660,27 @@
             : `ĐÚNG — Bạn chọn: ${selectedLabel || "—"}`;
         stage.appendChild(banner);
 
-        const cleanExplanation = sanitizeSingleQuestionExplanation(feedbackText);
-        if (cleanExplanation) {
+        if (completedSentence) {
+          const fullSentenceEl = document.createElement("div");
+          fullSentenceEl.className = "completed-sentence-box";
+          fullSentenceEl.innerHTML = `<strong>Câu hoàn chỉnh:</strong> ${escapeHtml(completedSentence)}`;
+          stage.appendChild(fullSentenceEl);
+        }
+
+        if (feedbackText) {
           const expBox = document.createElement("div");
           expBox.className = "explanation-box";
           expBox.innerHTML = `<div class="sub-card-title" style="margin-bottom:2px;">Giải thích</div><div class="msg-body"></div>`;
-          expBox.querySelector(".msg-body").textContent = cleanExplanation;
+          expBox.querySelector(".msg-body").textContent = feedbackText;
           stage.appendChild(expBox);
         }
       }
 
       const actionsRow = document.createElement("div");
       actionsRow.className = "quiz-actions-row";
+
+      const leftGroup = document.createElement("div");
+      leftGroup.className = "left-action-group";
 
       const speakBtn = document.createElement("button");
       speakBtn.type = "button";
@@ -3470,6 +3696,26 @@
           defaultLabel: "Nghe đọc câu hỏi"
         });
       });
+      leftGroup.appendChild(speakBtn);
+
+      if (verdict && completedSentence) {
+        const speakFullBtn = document.createElement("button");
+        speakFullBtn.type = "button";
+        speakFullBtn.className = "btn-primary";
+        speakFullBtn.style.padding = "6px 12px";
+        speakFullBtn.style.fontSize = "12px";
+        speakFullBtn.textContent = "Nghe câu hoàn chỉnh";
+        speakFullBtn.addEventListener("click", () => {
+          toggleSpeak({
+            text: completedSentence,
+            lang: voiceLangSelect.value || "en-US",
+            speechKey: `quiz-full-${quizSession.index}-${completedSentence}`,
+            buttonEl: speakFullBtn,
+            defaultLabel: "Nghe câu hoàn chỉnh"
+          });
+        });
+        leftGroup.appendChild(speakFullBtn);
+      }
 
       const arrowGroup = document.createElement("div");
       arrowGroup.className = "nav-arrow-group";
@@ -3494,7 +3740,7 @@
       arrowGroup.appendChild(prevBtn);
       arrowGroup.appendChild(nextBtn);
 
-      actionsRow.appendChild(speakBtn);
+      actionsRow.appendChild(leftGroup);
       actionsRow.appendChild(arrowGroup);
       stage.appendChild(actionsRow);
 
@@ -3502,42 +3748,7 @@
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
-    function appendMessage(role, text, verdict = null, options = {}) {
-      const { isAnsweringQuiz = false, quizTargetIndex = null } = options;
-
-      if (role === "ai" && currentMode === "fill_blank") {
-        if (isAnsweringQuiz) {
-          const targetIdx =
-            typeof quizTargetIndex === "number" && quizTargetIndex >= 0
-              ? quizTargetIndex
-              : (quizSession.index >= 0 ? quizSession.index : quizSession.items.length - 1);
-
-          if (targetIdx >= 0 && quizSession.items[targetIdx]) {
-            const targetItem = quizSession.items[targetIdx];
-            const evaluated = buildAccurateExplanationForItem(targetItem, text, targetItem.selectedLabel);
-            targetItem.verdict = verdict || evaluated.verdict;
-            targetItem.feedbackText = evaluated.explanation;
-            targetItem.correctKey = evaluated.correctKey;
-            quizSession.index = targetIdx;
-            saveState();
-            renderQuizCardAtIndex();
-            prefetchQuizBatch();
-            return chatBox.firstElementChild;
-          }
-        }
-
-        const parsed = parseQuizItemFromReply(text);
-        if (parsed) {
-          quizSession.items.push(parsed);
-          quizSession.index = quizSession.items.length - 1;
-          quizSession.waitingNext = false;
-          saveState();
-          renderQuizCardAtIndex();
-          prefetchQuizBatch();
-          return chatBox.firstElementChild;
-        }
-      }
-
+    function appendMessage(role, text, verdict = null) {
       const div = document.createElement("div");
       div.className = `msg ${role}`;
       if (role === "user" && (verdict === "correct" || verdict === "wrong")) {
@@ -3612,25 +3823,7 @@
           });
         });
         actionsWrap.appendChild(speakBtn);
-
-        if (currentMode === "reflex") {
-          const speechTarget = extractEnglishSpeech(text) || text;
-          const alreadySaved = reflexSession.translatedItems.some(
-            (x) => x.key === speechTarget.trim().toLowerCase()
-          );
-          const trBtn = document.createElement("button");
-          trBtn.type = "button";
-          trBtn.className = alreadySaved ? "translate-btn counted" : "translate-btn";
-          trBtn.textContent = alreadySaved ? "Đã dịch (+1 lỗi)" : "Dịch (+1 lỗi)";
-          trBtn.addEventListener("click", () => translateForReflex(speechTarget, div, trBtn));
-          actionsWrap.appendChild(trBtn);
-        }
-
         div.appendChild(actionsWrap);
-
-        if ((currentMode === "chat" || currentMode === "reflex") && /[a-zA-Z]{2,}/.test(text)) {
-          div.appendChild(createSixReflexRepliesBlock(text));
-        }
       }
 
       chatBox.appendChild(div);
@@ -3638,11 +3831,24 @@
       return div;
     }
 
+    function renderFallbackVocabForTopic(topicStr) {
+      const list = VOCAB_BANK[topicStr] || VOCAB_BANK["Giao tiếp hàng ngày"];
+      const text = `Từ vựng chủ đề: ${topicStr}\n\n${list.join("\n\n")}`;
+      appendMessage("ai", text);
+      histories.vocab = [{ role: "model", text }];
+      saveState();
+    }
+
     function renderModeWelcome() {
       stopSpeaking();
       applyModeTheme();
       const cfg = MODE_CONFIG[currentMode];
       chatBox.innerHTML = "";
+
+      if (currentMode === "reflex") {
+        renderReflexDrill();
+        return;
+      }
 
       if (currentMode === "fill_blank") {
         if (quizSession.items.length === 0 && quizSession.queue.length > 0) {
@@ -3662,10 +3868,7 @@
 
       const currentHistory = histories[currentMode];
       if (currentHistory.length === 0) {
-        const welcomeBubble = appendMessage("ai", cfg.welcome);
-        if (currentMode === "chat" || currentMode === "reflex") {
-          welcomeBubble.appendChild(createSixReflexRepliesBlock(cfg.welcome));
-        }
+        appendMessage("ai", cfg.welcome);
       } else {
         currentHistory.forEach((item) => {
           appendMessage(item.role === "user" ? "user" : "ai", item.text, item.verdict || null);
@@ -3679,7 +3882,6 @@
       {
         showUserBubble = true,
         autoSpeak = true,
-        sourceChoiceBtn = null,
         isNextQuestion = false,
         quizTargetIndex = null
       } = {}
@@ -3687,7 +3889,7 @@
       const cleanText = (text || "").trim();
       const topic = (topicInput.value || "Giao tiếp hàng ngày").trim();
 
-      if (!cleanText && (currentMode === "chat" || currentMode === "reflex")) return;
+      if (!cleanText && currentMode === "chat") return;
 
       const isAnsweringQuizChoice =
         currentMode === "fill_blank" && !isNextQuestion && typeof quizTargetIndex === "number" && quizTargetIndex >= 0;
@@ -3696,53 +3898,45 @@
       if (isAnsweringQuizChoice && targetQuizItem) {
         quizSession.index = quizTargetIndex;
         targetQuizItem.selectedLabel = cleanText;
-        saveState();
 
-        const quickEval = buildAccurateExplanationForItem(targetQuizItem, "", cleanText);
-        recordVerdict(quickEval.verdict);
-        targetQuizItem.verdict = quickEval.verdict;
-        targetQuizItem.feedbackText = quickEval.explanation;
-        targetQuizItem.correctKey = quickEval.correctKey;
+        const evalRes = evaluateQuizChoice(targetQuizItem, cleanText);
+        recordVerdict(evalRes.verdict);
+        targetQuizItem.verdict = evalRes.verdict;
+        targetQuizItem.correctKey = evalRes.correctKey;
+        targetQuizItem.completedSentence = evalRes.completedSentence;
+        targetQuizItem.feedbackText = evalRes.explanation;
         saveState();
         renderQuizCardAtIndex();
         prefetchQuizBatch();
+
+        if (evalRes.completedSentence) {
+          toggleSpeak({
+            text: evalRes.completedSentence,
+            lang: voiceLangSelect.value || "en-US",
+            speechKey: `auto-completed-${quizTargetIndex}-${evalRes.completedSentence}`
+          });
+        }
         return;
       }
 
-      let elapsedSuffix = "";
-      if (currentMode === "reflex" && reflexStartTime) {
-        const sec = ((Date.now() - reflexStartTime) / 1000).toFixed(1);
-        elapsedSuffix = ` (Phản xạ: ${sec}s)`;
-        stopReflexTimer();
-        reflexStartTime = null;
-      }
-
-      let userBubble = null;
       if (showUserBubble && cleanText) {
-        userBubble = appendMessage("user", cleanText + elapsedSuffix);
+        appendMessage("user", cleanText);
       }
 
       msgInput.value = "";
       sendBtn.disabled = true;
       generateBtn.disabled = true;
 
-      const apiMode = currentMode === "reflex" ? "chat" : currentMode;
-      const payloadMessage = currentMode === "reflex"
-        ? `Hãy đóng vai luyện phản xạ nói ngắn gọn, tự nhiên và sửa lỗi nếu có cho câu trả lời này: "${cleanText}"`
-        : cleanText;
-
-      const historyForApi = currentMode === "fill_blank"
-        ? []
-        : histories[currentMode].map(({ role, text }) => ({ role, text }));
+      const historyForApi = histories[currentMode].map(({ role, text }) => ({ role, text }));
 
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            mode: apiMode,
+            mode: currentMode,
             topic,
-            message: payloadMessage,
+            message: cleanText,
             level: levelSelect.value,
             history: historyForApi
           })
@@ -3750,53 +3944,44 @@
 
         const data = await res.json();
         if (data.error) {
-          appendMessage("ai", "Lỗi: " + data.error);
+          if (currentMode === "vocab") {
+            renderFallbackVocabForTopic(topic);
+          } else {
+            appendMessage("ai", "Lỗi: " + data.error);
+          }
           return;
         }
 
         const { verdict, cleanReply } = parseResultTag(data.reply);
-        let finalVerdict = verdict;
-        let replyToShow = cleanReply;
-
-        if (currentMode === "fill_blank" && isNextQuestion) {
-          replyToShow =
-            extractActiveQuestionDisplay(cleanReply) +
-            (extractChoices(cleanReply).length ? "\n" + extractChoices(cleanReply).map((c) => c.label).join("\n") : "");
+        if (verdict) {
+          recordVerdict(verdict);
         }
 
-        if (finalVerdict) {
-          recordVerdict(finalVerdict);
-        }
-        if (userBubble && finalVerdict) {
-          userBubble.classList.add(finalVerdict);
-        }
-        if (sourceChoiceBtn && finalVerdict) {
-          sourceChoiceBtn.classList.add(finalVerdict === "correct" ? "selected-correct" : "selected-wrong");
-        }
+        appendMessage("ai", cleanReply, verdict);
 
-        appendMessage("ai", replyToShow, finalVerdict);
-
-        if (cleanText && currentMode !== "fill_blank") {
+        if (cleanText) {
           histories[currentMode].push({
             role: "user",
-            text: cleanText + elapsedSuffix,
-            verdict: finalVerdict
+            text: cleanText,
+            verdict
           });
         }
-        if (currentMode !== "fill_blank") {
-          histories[currentMode].push({ role: "model", text: replyToShow });
-        }
+        histories[currentMode].push({ role: "model", text: cleanReply });
         saveState();
 
-        if (autoSpeak && (currentMode === "chat" || currentMode === "reflex")) {
+        if (autoSpeak && currentMode === "chat") {
           toggleSpeak({
-            text: extractEnglishSpeech(replyToShow) || replyToShow,
+            text: extractEnglishSpeech(cleanReply) || cleanReply,
             lang: voiceLangSelect.value || "en-US",
             speechKey: `auto-${Date.now()}`
           });
         }
-      } catch (err) {
-        appendMessage("ai", "Lỗi kết nối máy chủ. Bạn vẫn có thể chọn 1 trong 6 câu phản xạ phía dưới để tiếp tục nhé.");
+      } catch (_) {
+        if (currentMode === "vocab") {
+          renderFallbackVocabForTopic(topic);
+        } else {
+          appendMessage("ai", "Chưa kết nối được máy chủ lúc này. Bạn hãy thử gửi lại hoặc chuyển mục học nhé.");
+        }
       } finally {
         sendBtn.disabled = false;
         generateBtn.disabled = false;
@@ -3942,7 +4127,7 @@
         stopSpeaking();
         topicInput.value = chip.dataset.topic;
         histories[currentMode] = [];
-        quizSession = { items: [], index: -1, queue: [], waitingNext: false };
+        quizSession = { items: [], index: -1, queue: [], usedKeys: quizSession.usedKeys || [], waitingNext: false };
         saveState();
         renderModeWelcome();
       });
@@ -3950,16 +4135,21 @@
 
     generateBtn.addEventListener("click", () => {
       stopSpeaking();
+      const topic = (topicInput.value || "Giao tiếp hàng ngày").trim();
       histories[currentMode] = [];
       if (currentMode === "fill_blank") {
-        quizSession = { items: [], index: -1, queue: [], waitingNext: false };
+        quizSession = { items: [], index: -1, queue: [], usedKeys: quizSession.usedKeys || [], waitingNext: false };
         saveState();
         goNextQuizQuestion();
         return;
       }
+      if (currentMode === "vocab") {
+        renderFallbackVocabForTopic(topic);
+        return;
+      }
       chatBox.innerHTML = "";
       saveState();
-      sendMessage("", { showUserBubble: false, autoSpeak: false, isNextQuestion: true });
+      sendMessage(`Tạo bài học mới về chủ đề: ${topic}`, { showUserBubble: false, autoSpeak: false });
     });
 
     chatForm.addEventListener("submit", (e) => {
@@ -3967,7 +4157,7 @@
       stopSpeaking();
       sendMessage(msgInput.value, {
         showUserBubble: true,
-        autoSpeak: currentMode === "chat" || currentMode === "reflex"
+        autoSpeak: currentMode === "chat"
       });
     });
 
@@ -3977,13 +4167,17 @@
       reflexStartTime = null;
       histories[currentMode] = [];
       if (currentMode === "fill_blank") {
-        quizSession = { items: [], index: -1, queue: [], waitingNext: false };
+        quizSession = { items: [], index: -1, queue: [], usedKeys: [], waitingNext: false };
       }
       if (currentMode === "reflex") {
         reflexSession = {
           promptCount: 0,
           translationErrors: 0,
-          translatedItems: []
+          translatedItems: [],
+          currentScenarioIndex: -1,
+          usedScenarioIndexes: [],
+          selectedOptionIndex: null,
+          verdict: null
         };
       }
       renderModeWelcome();
@@ -4021,7 +4215,7 @@
         msgInput.value = bestTranscript;
         sendMessage(bestTranscript, {
           showUserBubble: true,
-          autoSpeak: currentMode === "chat" || currentMode === "reflex"
+          autoSpeak: currentMode === "chat"
         });
       };
 
