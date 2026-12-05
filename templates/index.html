@@ -13,14 +13,14 @@
   <title>kkay — AI Luyện Nói Tiếng Anh</title>
   <style>
     :root {
-      --bg-page: #edf3ff;
+      --bg-page: #eef4ff;
       --mode-accent: #2563eb;
       --mode-accent-hover: #1d4ed8;
       --mode-soft: #eff6ff;
       --mode-border: #bfdbfe;
-      --mode-glow: rgba(37, 99, 235, 0.16);
-      --mode-surface: #f4f7fd;
-      --mode-dot: rgba(148, 163, 184, 0.24);
+      --mode-glow: rgba(37, 99, 235, 0.18);
+      --mode-surface: #f5f8ff;
+      --mode-dot: rgba(37, 99, 235, 0.14);
 
       --surface: #ffffff;
       --surface-card: #f8faff;
@@ -41,23 +41,24 @@
       --ai-bg: #ffffff;
       --ai-border: #e2e8f0;
       --danger: #dc2626;
-      --radius-xl: 24px;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 9px;
-      --shadow-shell: 0 22px 50px rgba(15, 23, 42, 0.09), 0 4px 14px rgba(37, 99, 235, 0.06);
-      --shadow-card: 0 4px 14px rgba(15, 23, 42, 0.04);
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 11px;
+      --shadow-shell: 0 24px 54px rgba(15, 23, 42, 0.1), 0 6px 18px rgba(37, 99, 235, 0.08);
+      --shadow-card: 0 6px 18px rgba(15, 23, 42, 0.05);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     body.mode-chat {
-      --bg-page: #edf3ff;
+      --bg-page: #eef4ff;
       --mode-accent: #2563eb;
       --mode-accent-hover: #1d4ed8;
       --mode-soft: #eff6ff;
       --mode-border: #bfdbfe;
-      --mode-glow: rgba(37, 99, 235, 0.17);
-      --mode-surface: #f3f7fd;
-      --mode-dot: rgba(59, 130, 246, 0.18);
+      --mode-glow: rgba(37, 99, 235, 0.18);
+      --mode-surface: #f4f8ff;
+      --mode-dot: rgba(37, 99, 235, 0.15);
       --user-bg: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #3b82f6 100%);
       background-image:
         radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.18) 0%, transparent 42%),
@@ -71,12 +72,12 @@
       --mode-accent-hover: #c2410c;
       --mode-soft: #fff7ed;
       --mode-border: #fed7aa;
-      --mode-glow: rgba(234, 88, 12, 0.16);
+      --mode-glow: rgba(234, 88, 12, 0.18);
       --mode-surface: #fffaf5;
-      --mode-dot: rgba(234, 88, 12, 0.17);
+      --mode-dot: rgba(234, 88, 12, 0.15);
       --user-bg: linear-gradient(135deg, #c2410c 0%, #ea580c 55%, #f97316 100%);
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(234, 88, 12, 0.17) 0%, transparent 42%),
+        radial-gradient(circle at 12% 10%, rgba(234, 88, 12, 0.18) 0%, transparent 42%),
         radial-gradient(circle at 88% 16%, rgba(245, 158, 11, 0.14) 0%, transparent 40%),
         linear-gradient(165deg, #fffdf9 0%, #fff7ed 55%, #ffedd5 100%);
     }
@@ -87,9 +88,9 @@
       --mode-accent-hover: #0f766e;
       --mode-soft: #f0fdfa;
       --mode-border: #99f6e4;
-      --mode-glow: rgba(13, 148, 136, 0.16);
+      --mode-glow: rgba(13, 148, 136, 0.18);
       --mode-surface: #f2fbf8;
-      --mode-dot: rgba(13, 148, 136, 0.18);
+      --mode-dot: rgba(13, 148, 136, 0.15);
       --user-bg: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #14b8a6 100%);
       background-image:
         radial-gradient(circle at 12% 10%, rgba(13, 148, 136, 0.18) 0%, transparent 42%),
@@ -103,18 +104,19 @@
       --mode-accent-hover: #6d28d9;
       --mode-soft: #f5f3ff;
       --mode-border: #ddd6fe;
-      --mode-glow: rgba(124, 58, 237, 0.16);
+      --mode-glow: rgba(124, 58, 237, 0.18);
       --mode-surface: #f7f5fe;
-      --mode-dot: rgba(124, 58, 237, 0.17);
+      --mode-dot: rgba(124, 58, 237, 0.15);
       --user-bg: linear-gradient(135deg, #6d28d9 0%, #7c3aed 55%, #8b5cf6 100%);
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.17) 0%, transparent 42%),
-        radial-gradient(circle at 88% 16%, rgba(236, 72, 153, 0.11) 0%, transparent 40%),
+        radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 88% 16%, rgba(236, 72, 153, 0.12) 0%, transparent 40%),
         linear-gradient(165deg, #faf8ff 0%, #f5f3ff 55%, #ede9fe 100%);
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
@@ -133,7 +135,32 @@
       padding: 16px;
       background-color: var(--bg-page);
       background-attachment: fixed;
-      transition: background-color 0.25s ease, background-image 0.25s ease;
+      transition: background-color 0.28s var(--ease-spring), background-image 0.28s var(--ease-spring);
+    }
+
+    @keyframes cardEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes tapPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(0.95); }
+      100% { transform: scale(1); }
+    }
+
+    .anim-enter {
+      animation: cardEnter 0.26s var(--ease-spring) both;
+    }
+
+    .anim-tap {
+      animation: tapPop 0.24s var(--ease-spring);
     }
 
     .cat-layer {
@@ -152,9 +179,9 @@
       min-width: 0;
       height: calc(100dvh - 32px);
       min-height: 560px;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.95);
       border-radius: var(--radius-xl);
       box-shadow: var(--shadow-shell);
@@ -177,14 +204,14 @@
         transform: translate3d(0, 10px, 0) rotate(var(--rot, 0deg)) scale(0.92);
       }
       18% {
-        opacity: var(--max-op, 0.22);
+        opacity: var(--max-op, 0.2);
       }
       50% {
-        opacity: var(--max-op, 0.22);
+        opacity: var(--max-op, 0.2);
         transform: translate3d(var(--drift-x, 8px), var(--drift-y, -10px), 0) rotate(calc(var(--rot, 0deg) + 3deg)) scale(1);
       }
       85% {
-        opacity: var(--max-op, 0.22);
+        opacity: var(--max-op, 0.2);
       }
       100% {
         opacity: 0;
@@ -202,9 +229,9 @@
     }
 
     .kkay-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
       background: linear-gradient(135deg, #16a34a 0%, #2563eb 50%, #ea580c 100%);
       padding: 2px;
       box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
@@ -217,7 +244,7 @@
     .kkay-mark-inner {
       width: 100%;
       height: 100%;
-      border-radius: 9px;
+      border-radius: 10px;
       background: #ffffff;
       display: flex;
       align-items: center;
@@ -225,7 +252,7 @@
     }
 
     .kkay-wordmark {
-      font-size: 18px;
+      font-size: 18.5px;
       font-weight: 900;
       letter-spacing: -0.03em;
       background: linear-gradient(135deg, #15803d 0%, #2563eb 55%, #ea580c 100%);
@@ -240,7 +267,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 999px;
       background: #eff6ff;
       color: #2563eb;
@@ -259,6 +286,10 @@
       display: flex;
       flex-direction: column;
       background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%);
+    }
+
+    .overlay-screen:not(.hidden) {
+      animation: cardEnter 0.24s var(--ease-spring) both;
     }
 
     .overlay-screen.hidden {
@@ -323,11 +354,11 @@
       gap: 10px;
       border-radius: 24px;
       background:
-        radial-gradient(circle at 30% 30%, rgba(34, 197, 94, 0.15) 0%, transparent 55%),
-        radial-gradient(circle at 75% 70%, rgba(37, 99, 235, 0.15) 0%, transparent 55%),
+        radial-gradient(circle at 30% 30%, rgba(34, 197, 94, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 75% 70%, rgba(37, 99, 235, 0.16) 0%, transparent 55%),
         #f8fbff;
       border: 1.5px solid var(--border);
-      padding: 14px;
+      padding: 16px;
       box-shadow: var(--shadow-card);
     }
 
@@ -349,7 +380,7 @@
     }
 
     .cute-pill {
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       background: #ffffff;
       border: 1.5px solid var(--border);
@@ -366,7 +397,7 @@
 
     @keyframes mascotFloat {
       0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-6px) scale(1.02); }
+      50% { transform: translateY(-6px) scale(1.03); }
     }
 
     .welcome-copy {
@@ -404,17 +435,18 @@
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      background: #22c55e;
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
       color: #ffffff;
-      box-shadow: 0 4px 0 #15803d;
+      box-shadow: 0 4px 0 #15803d, 0 10px 20px rgba(34, 197, 94, 0.24);
     }
 
     .btn-duo-start:hover {
-      background: #16a34a;
+      filter: brightness(1.03);
+      transform: translateY(-1px);
     }
 
     .btn-duo-start:active {
-      transform: translateY(2px);
+      transform: translateY(2px) scale(0.98);
       box-shadow: 0 2px 0 #15803d;
     }
 
@@ -435,14 +467,20 @@
     .btn-duo-secondary:hover {
       background: #f8fafc;
       border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+
+    .btn-duo-secondary:active {
+      transform: translateY(2px) scale(0.98);
+      box-shadow: 0 2px 0 #e2e8f0;
     }
 
     .picker-screen {
       z-index: 25;
       background:
-        radial-gradient(circle at 12% 12%, rgba(37, 99, 235, 0.13) 0%, transparent 40%),
-        radial-gradient(circle at 88% 18%, rgba(234, 88, 12, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 75% 88%, rgba(124, 58, 237, 0.11) 0%, transparent 42%),
+        radial-gradient(circle at 12% 12%, rgba(37, 99, 235, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(234, 88, 12, 0.13) 0%, transparent 40%),
+        radial-gradient(circle at 75% 88%, rgba(124, 58, 237, 0.12) 0%, transparent 42%),
         linear-gradient(180deg, #f9fbff 0%, #f1f6ff 100%);
     }
 
@@ -506,12 +544,16 @@
       gap: 8px;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .module-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 14px 26px rgba(15, 23, 42, 0.09);
+    }
+
+    .module-card:active {
+      transform: scale(0.96);
     }
 
     .module-card.card-chat:hover { border-color: #2563eb; background: #f8fbff; }
@@ -528,6 +570,11 @@
       justify-content: center;
       padding: 6px;
       flex-shrink: 0;
+      transition: transform 0.22s var(--ease-spring);
+    }
+
+    .module-card:hover .module-illustration {
+      transform: scale(1.07) rotate(-2deg);
     }
 
     .module-illustration svg {
@@ -657,6 +704,7 @@
       border: 1px solid var(--border);
       background: var(--surface-card);
       color: var(--text);
+      transition: transform 0.2s var(--ease-spring);
     }
 
     .stat-pill.ok { background: #dcfce7; border-color: #86efac; color: #166534; }
@@ -664,17 +712,19 @@
     .stat-pill.streak { background: var(--mode-soft); border-color: var(--mode-border); color: var(--mode-accent-hover); }
 
     .nav-chip-btn {
-      padding: 5px 11px;
+      padding: 6px 12px;
       font-size: 11.5px;
       border-radius: 999px;
       background: var(--surface);
       color: var(--text-secondary);
       border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
     .nav-chip-btn:hover {
       background: var(--surface-muted);
       color: var(--text);
+      transform: translateY(-1px);
     }
 
     .section-block {
@@ -701,23 +751,29 @@
       background: transparent;
       color: var(--muted);
       padding: 8px 8px;
-      border-radius: 7px;
+      border-radius: 8px;
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
+      transition: transform 0.16s var(--ease-spring), background-color 0.2s ease, color 0.2s ease;
     }
 
     .mode-tab:hover:not(.active) {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .mode-tab:active {
+      transform: scale(0.96);
     }
 
     .mode-tab.active {
       background: var(--mode-accent);
       color: #ffffff;
-      box-shadow: 0 3px 10px var(--mode-glow);
+      box-shadow: 0 4px 12px var(--mode-glow);
+      transform: translateY(-1px);
     }
 
     .controls {
@@ -737,6 +793,12 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 2px 9px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .select-box:focus-within {
+      border-color: var(--mode-accent);
+      box-shadow: 0 0 0 3px var(--mode-glow);
     }
 
     .select-box.compact {
@@ -775,6 +837,7 @@
 
     .topic-bar.visible {
       display: flex;
+      animation: cardEnter 0.22s var(--ease-spring) both;
     }
 
     .topic-label {
@@ -801,6 +864,7 @@
       font-size: 13px;
       color: var(--text);
       outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .topic-input-row input:focus {
@@ -822,10 +886,16 @@
       background: var(--mode-soft);
       color: var(--mode-accent-hover);
       border: 1px solid var(--mode-border);
+      transition: transform 0.15s var(--ease-spring), filter 0.15s ease;
     }
 
     .chip:hover {
       filter: brightness(0.97);
+      transform: translateY(-1px);
+    }
+
+    .chip:active {
+      transform: scale(0.95);
     }
 
     button {
@@ -835,27 +905,33 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.16s var(--ease-spring), background-color 0.18s ease, opacity 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       white-space: nowrap;
+      user-select: none;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
     }
 
     button:active:not(:disabled) {
-      transform: scale(0.97);
+      transform: scale(0.95);
     }
 
     button:disabled {
       opacity: 0.45;
       cursor: not-allowed;
+      transform: none;
     }
 
     .btn-primary {
       background: var(--mode-accent);
       color: #ffffff;
-      box-shadow: 0 3px 10px var(--mode-glow);
+      box-shadow: 0 4px 12px var(--mode-glow);
     }
 
     .btn-primary:hover:not(:disabled) {
@@ -865,7 +941,7 @@
     button.mic {
       background: var(--mode-soft);
       color: var(--mode-accent-hover);
-      border: 1px solid var(--mode-border);
+      border: 1.5px solid var(--mode-border);
     }
 
     button.mic:hover:not(:disabled) {
@@ -892,7 +968,7 @@
 
     @keyframes pulse {
       0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
-      70% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+      70% { box-shadow: 0 0 0 11px rgba(220, 38, 38, 0); }
       100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
     }
 
@@ -912,6 +988,7 @@
 
     .reflex-bar.visible {
       display: flex;
+      animation: cardEnter 0.22s var(--ease-spring) both;
     }
 
     .reflex-meta {
@@ -945,6 +1022,7 @@
       color: #7c2d12;
       font-size: 13px;
       line-height: 1.5;
+      animation: cardEnter 0.22s var(--ease-spring) both;
     }
 
     .translation-head {
@@ -970,6 +1048,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      animation: cardEnter 0.25s var(--ease-spring) both;
     }
 
     .reflex-score-row {
@@ -1011,11 +1090,11 @@
     #chatBox {
       flex: 1;
       overflow-y: auto;
-      padding: 18px;
+      padding: 16px 18px 20px;
       background-color: var(--mode-surface);
       background-image:
         radial-gradient(circle at 50% 0%, var(--mode-glow) 0%, transparent 55%),
-        radial-gradient(var(--mode-dot) 1px, transparent 1px);
+        radial-gradient(var(--mode-dot) 1.1px, transparent 1.1px);
       background-size: 100% 100%, 18px 18px;
       display: flex;
       flex-direction: column;
@@ -1028,10 +1107,11 @@
     .msg {
       padding: 14px 16px;
       border-radius: var(--radius-lg);
-      max-width: 86%;
+      max-width: 88%;
       line-height: 1.58;
       font-size: 14px;
       word-break: break-word;
+      animation: cardEnter 0.24s var(--ease-spring) both;
     }
 
     .msg-body {
@@ -1042,8 +1122,8 @@
       background: var(--user-bg);
       color: var(--user-text);
       margin-left: auto;
-      border-bottom-right-radius: 5px;
-      box-shadow: 0 6px 16px var(--mode-glow);
+      border-bottom-right-radius: 6px;
+      box-shadow: 0 8px 18px var(--mode-glow);
     }
 
     .msg.user.correct {
@@ -1065,8 +1145,112 @@
       color: var(--text);
       margin-right: auto;
       border: 1px solid var(--ai-border);
-      border-bottom-left-radius: 5px;
+      border-bottom-left-radius: 6px;
       box-shadow: var(--shadow-card);
+    }
+
+    /* KHỐI 6 CÂU TRẢ LỜI PHẢN XẠ KHI NGHE VÀ NHÌN CÂU HỎI */
+    .reflex-6-card {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, #ffffff 0%, var(--mode-soft) 100%);
+      border: 1.5px solid var(--mode-border);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .reflex-6-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .reflex-6-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--mode-accent-hover);
+    }
+
+    .reflex-6-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .reflex-6-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .reflex-reply-option {
+      width: 100%;
+      justify-content: flex-start;
+      align-items: flex-start;
+      text-align: left;
+      white-space: normal;
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1.5px solid #dbeafe;
+      color: var(--text);
+      font-size: 12.5px;
+      line-height: 1.38;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      transition: transform 0.16s var(--ease-spring), border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .reflex-reply-option:hover {
+      border-color: var(--mode-accent);
+      background: var(--mode-soft);
+      box-shadow: 0 6px 14px var(--mode-glow);
+      transform: translateY(-2px);
+    }
+
+    .reflex-reply-option:active {
+      transform: scale(0.96);
+    }
+
+    .reflex-reply-option.picked {
+      border-color: #16a34a;
+      background: #f0fdf4;
+      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.15);
+    }
+
+    .reflex-opt-top {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .reflex-opt-en {
+      font-weight: 700;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .reflex-opt-vi {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .reflex-opt-listen {
+      padding: 3px 8px;
+      font-size: 11px;
+      border-radius: 7px;
+      background: var(--mode-soft);
+      color: var(--mode-accent-hover);
+      border: 1px solid var(--mode-border);
+      flex-shrink: 0;
     }
 
     .quiz-stage {
@@ -1081,6 +1265,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      animation: cardEnter 0.24s var(--ease-spring) both;
     }
 
     .quiz-stage.answered-correct {
@@ -1118,10 +1303,11 @@
     }
 
     .quiz-question-text {
-      font-size: 14.5px;
+      font-size: 15px;
       line-height: 1.6;
       color: var(--text);
       white-space: pre-wrap;
+      font-weight: 600;
     }
 
     .sub-card {
@@ -1163,12 +1349,19 @@
       border: 1.5px solid #cbd5e1;
       font-size: 13.5px;
       line-height: 1.45;
+      transition: transform 0.15s var(--ease-spring), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .choice-btn:hover:not(:disabled) {
       background: var(--mode-soft);
       border-color: var(--mode-accent);
       color: var(--mode-accent-hover);
+      transform: translateX(3px);
+      box-shadow: 0 4px 12px var(--mode-glow);
+    }
+
+    .choice-btn:active:not(:disabled) {
+      transform: scale(0.97);
     }
 
     .choice-btn.selected-correct,
@@ -1194,6 +1387,7 @@
       font-size: 13px;
       font-weight: 700;
       display: none;
+      animation: cardEnter 0.2s var(--ease-spring) both;
     }
 
     .verdict-banner.visible {
@@ -1220,6 +1414,7 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      animation: cardEnter 0.22s var(--ease-spring) both;
     }
 
     .quiz-actions-row {
@@ -1240,10 +1435,10 @@
     }
 
     .arrow-nav-btn {
-      padding: 7px 13px;
-      font-size: 13.5px;
+      padding: 8px 14px;
+      font-size: 14px;
       font-weight: 800;
-      border-radius: 9px;
+      border-radius: 10px;
       background: var(--surface);
       color: var(--mode-accent-hover);
       border: 1.5px solid var(--mode-border);
@@ -1255,13 +1450,13 @@
     }
 
     .arrow-next-btn {
-      padding: 7px 14px;
-      font-size: 13.5px;
+      padding: 8px 16px;
+      font-size: 14px;
       font-weight: 800;
-      border-radius: 9px;
+      border-radius: 10px;
       background: var(--mode-accent);
       color: #ffffff;
-      box-shadow: 0 3px 10px var(--mode-glow);
+      box-shadow: 0 4px 12px var(--mode-glow);
     }
 
     .arrow-next-btn:hover:not(:disabled) {
@@ -1295,7 +1490,7 @@
     .mini-speak-btn {
       padding: 4px 10px;
       font-size: 11.5px;
-      border-radius: 7px;
+      border-radius: 8px;
       background: var(--mode-soft);
       color: var(--mode-accent-hover);
       border: 1px solid var(--mode-border);
@@ -1316,9 +1511,9 @@
     }
 
     .speak-btn {
-      padding: 5px 11px;
+      padding: 6px 12px;
       font-size: 12px;
-      border-radius: 8px;
+      border-radius: 9px;
       background: var(--surface-muted);
       color: var(--text-secondary);
       border: 1px solid #cbd5e1;
@@ -1330,7 +1525,8 @@
     }
 
     .speak-btn.speaking,
-    .mini-speak-btn.speaking {
+    .mini-speak-btn.speaking,
+    .reflex-opt-listen.speaking {
       background: #fee2e2;
       color: #991b1b;
       border-color: #fca5a5;
@@ -1338,9 +1534,9 @@
     }
 
     .translate-btn {
-      padding: 5px 11px;
+      padding: 6px 12px;
       font-size: 12px;
-      border-radius: 8px;
+      border-radius: 9px;
       background: #fff7ed;
       color: #c2410c;
       border: 1px solid #fed7aa;
@@ -1372,9 +1568,10 @@
       gap: 8px;
       align-items: center;
       background: var(--surface-card);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
       padding: 5px 6px 5px 12px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
     }
 
     .input-row:focus-within {
@@ -1468,6 +1665,10 @@
         font-size: 11px;
         border-radius: 8px;
       }
+
+      .reflex-6-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 600px) {
@@ -1498,11 +1699,11 @@
       }
 
       #chatBox {
-        padding: 14px 12px;
+        padding: 14px 12px 18px;
       }
 
       .msg {
-        max-width: 92%;
+        max-width: 93%;
         font-size: 13.5px;
       }
 
@@ -1550,7 +1751,7 @@
       <div class="welcome-art">
         <div class="pill-row">
           <span class="cute-pill pill-1">Mèo kkay</span>
-          <span class="cute-pill pill-2">Luyện phản xạ</span>
+          <span class="cute-pill pill-2">6 mẫu phản xạ</span>
         </div>
 
         <div class="mascot-float" aria-hidden="true">
@@ -1572,7 +1773,7 @@
         </div>
 
         <div class="pill-row">
-          <span class="cute-pill pill-3">Trắc nghiệm xanh/đỏ</span>
+          <span class="cute-pill pill-3">Chuyển câu siêu nhanh</span>
           <span class="cute-pill pill-4">Nghe 0.8x &amp; 1.0x</span>
         </div>
       </div>
@@ -1629,7 +1830,7 @@
             </svg>
           </div>
           <h3 class="module-title">Luyện nói AI</h3>
-          <p class="module-desc">Trò chuyện tự do bằng Mic hoặc gõ phím, được sửa câu tự nhiên.</p>
+          <p class="module-desc">Trò chuyện tự do bằng Mic hoặc gõ phím, có 6 câu gợi ý phản xạ.</p>
           <span class="module-cta">Vào luyện nói</span>
         </button>
 
@@ -1645,7 +1846,7 @@
             </svg>
           </div>
           <h3 class="module-title">Luyện nói phản xạ</h3>
-          <p class="module-desc">Câu hỏi nhanh theo tình huống, bấm Mic trả lời bật ngay phản xạ.</p>
+          <p class="module-desc">Nghe &amp; nhìn câu hỏi, chọn nhanh 1 trong 6 câu trả lời phản xạ.</p>
           <span class="module-cta">Luyện phản xạ</span>
         </button>
 
@@ -1678,7 +1879,7 @@
             </svg>
           </div>
           <h3 class="module-title">Điền chỗ trống</h3>
-          <p class="module-desc">Bấm chọn đáp án trực tiếp — đúng nền xanh, sai nền đỏ.</p>
+          <p class="module-desc">Chuyển câu tức thì, chấm xanh/đỏ &amp; giải thích đúng từng câu.</p>
           <span class="module-cta">Làm bài tập</span>
         </button>
       </div>
@@ -1713,7 +1914,7 @@
             <span class="badge-dot" aria-hidden="true"></span>
             <div>
               <h2 id="headerModeTitle" class="header-mode-title">Luyện nói AI</h2>
-              <p class="subtitle" id="modeHint">Luyện phản xạ giao tiếp tiếng Anh theo cấp độ</p>
+              <p class="subtitle" id="modeHint">Nghe &amp; nhìn câu hỏi, chọn 1 trong 6 câu phản xạ hoặc nói trực tiếp</p>
             </div>
           </div>
         </div>
@@ -1783,7 +1984,7 @@
 
       <div id="reflexBar" class="reflex-bar">
         <div class="reflex-meta">
-          <span>Bấm <strong>Dịch</strong> nếu chưa hiểu (+1 lỗi).</span>
+          <span>Nghe &amp; nhìn câu hỏi, chọn <strong>1 trong 6 câu trả lời</strong> bên dưới.</span>
           <span id="reflexTimer" class="reflex-timer">0.0s</span>
           <span id="reflexErrorBadge" class="reflex-err-badge">Lỗi dịch: 0</span>
         </div>
@@ -1798,15 +1999,15 @@
 
     <div id="composerBar" class="composer">
       <form id="chatForm" class="input-row">
-        <input id="msgInput" type="text" placeholder="Nói vào mic hoặc gõ câu tiếng Anh / tiếng Việt..." autocomplete="off" />
+        <input id="msgInput" type="text" placeholder="Chọn 1 trong 6 câu phản xạ, bấm Mic hoặc gõ câu..." autocomplete="off" />
         <button id="sendBtn" class="btn-primary" type="submit">Gửi</button>
       </form>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "kkay_english_pwa_state_v11";
-    const PREFETCH_TARGET = 3;
+    const STORAGE_KEY = "kkay_english_pwa_state_v12";
+    const PREFETCH_TARGET = 4;
 
     const welcomeScreen = document.getElementById("welcomeScreen");
     const modulePickerScreen = document.getElementById("modulePickerScreen");
@@ -1844,14 +2045,193 @@
     const statWrong = document.getElementById("statWrong");
     const statStreak = document.getElementById("statStreak");
 
-    const REFLEX_PROMPTS = [
-      "What did you eat for breakfast today?",
-      "How do you usually get to work or school?",
-      "What do you do when you feel stressed?",
-      "If you had a free Sunday, what would you do?",
-      "How would you politely ask someone for directions?",
-      "Could you summarize what you did this morning?"
+    /* Ngân hàng câu hỏi phản xạ + 6 câu trả lời gợi ý cho từng tình huống */
+    const REFLEX_SCENARIOS = [
+      {
+        question: "What did you have for breakfast this morning?",
+        viHint: "Sáng nay bạn đã ăn gì cho bữa sáng?",
+        replies: [
+          { en: "I had bread and eggs this morning.", vi: "Sáng nay mình ăn bánh mì và trứng." },
+          { en: "I just had a cup of coffee.", vi: "Mình chỉ uống một ly cà phê thôi." },
+          { en: "I had rice and grilled meat.", vi: "Mình ăn cơm với thịt nướng." },
+          { en: "I skipped breakfast because I was in a rush.", vi: "Mình nhịn sáng vì hơi vội." },
+          { en: "I had noodle soup with beef.", vi: "Mình ăn phở/bún bò." },
+          { en: "I'm not sure, maybe some fruit.", vi: "Mình chưa rõ nữa, chắc ăn chút trái cây." }
+        ]
+      },
+      {
+        question: "How do you usually go to work or school?",
+        viHint: "Thường ngày bạn đi làm hoặc đi học bằng gì?",
+        replies: [
+          { en: "I usually ride my motorbike.", vi: "Mình thường đi xe máy." },
+          { en: "I go by bus or subway.", vi: "Mình đi bằng xe buýt hoặc tàu điện." },
+          { en: "I often book a ride on my phone.", vi: "Mình hay đặt xe trên điện thoại." },
+          { en: "I drive my car every morning.", vi: "Mỗi sáng mình tự lái ô tô." },
+          { en: "I walk because it's quite close.", vi: "Mình đi bộ vì khá gần." },
+          { en: "I work from home most days.", vi: "Hầu hết các ngày mình làm việc tại nhà." }
+        ]
+      },
+      {
+        question: "What do you do to relax after a busy day?",
+        viHint: "Bạn làm gì để thư giãn sau một ngày bận rộn?",
+        replies: [
+          { en: "I listen to music and take a hot shower.", vi: "Mình nghe nhạc và tắm nước ấm." },
+          { en: "I watch a movie or a show.", vi: "Mình xem phim hoặc chương trình giải trí." },
+          { en: "I go for a short walk outside.", vi: "Mình đi dạo nhẹ nhàng bên ngoài." },
+          { en: "I play games with my friends.", vi: "Mình chơi game cùng bạn bè." },
+          { en: "I read a book before sleeping.", vi: "Mình đọc sách trước khi đi ngủ." },
+          { en: "I go to bed early to recharge.", vi: "Mình đi ngủ sớm để hồi sức." }
+        ]
+      },
+      {
+        question: "How would you politely ask someone for directions?",
+        viHint: "Bạn sẽ hỏi đường ai đó một cách lịch sự thế nào?",
+        replies: [
+          { en: "Excuse me, how do I get to the station?", vi: "Xin lỗi, đi tới nhà ga thế nào ạ?" },
+          { en: "Sorry to bother you, is there a bank nearby?", vi: "Xin lỗi làm phiền, gần đây có ngân hàng không?" },
+          { en: "Could you tell me where this street is?", vi: "Bạn có thể chỉ giúp con đường này ở đâu không?" },
+          { en: "Excuse me, am I heading the right way?", vi: "Xin lỗi, mình đi đúng hướng này chưa nhỉ?" },
+          { en: "Can you show me on the map, please?", vi: "Bạn chỉ giúp mình trên bản đồ được không?" },
+          { en: "Is it far from here on foot?", vi: "Đi bộ từ đây tới đó có xa không?" }
+        ]
+      },
+      {
+        question: "What would you like to order at a restaurant?",
+        viHint: "Bạn muốn gọi món gì khi ở quán ăn hoặc nhà hàng?",
+        replies: [
+          { en: "I'd like to order this dish, please.", vi: "Cho mình gọi món này nhé." },
+          { en: "Can I get a glass of iced tea?", vi: "Cho mình một ly trà đá được không?" },
+          { en: "What do you recommend today?", vi: "Hôm nay quán gợi ý món gì ngon ạ?" },
+          { en: "Not too spicy, please.", vi: "Làm giúp mình ít cay thôi nhé." },
+          { en: "I'll have the same as my friend.", vi: "Mình gọi giống của bạn mình." },
+          { en: "Could we have the bill, please?", vi: "Cho mình xin hóa đơn thanh toán nhé." }
+        ]
+      },
+      {
+        question: "What are your plans for this weekend?",
+        viHint: "Cuối tuần này bạn có kế hoạch gì?",
+        replies: [
+          { en: "I plan to meet some close friends.", vi: "Mình dự định gặp vài người bạn thân." },
+          { en: "I just want to stay home and rest.", vi: "Mình chỉ muốn ở nhà nghỉ ngơi thôi." },
+          { en: "I might take a short trip nearby.", vi: "Có thể mình sẽ đi chơi gần gần." },
+          { en: "I need to catch up on some work.", vi: "Mình cần làm bù một chút việc." },
+          { en: "I'm going to try a new cafe.", vi: "Mình định ghé một quán cà phê mới." },
+          { en: "I haven't decided yet.", vi: "Mình vẫn chưa quyết định nữa." }
+        ]
+      }
     ];
+
+    /* Ngân hàng câu hỏi Điền chỗ trống dự phòng giúp chuyển câu ngay tức thì không chờ mạng */
+    const FALLBACK_QUIZ_BANK = {
+      "Giao tiếp hàng ngày": [
+        {
+          questionText: "Nice to meet you, ____ is my friend John.\n(Rất vui được gặp bạn, đây là bạn tôi John.)",
+          choices: [
+            { key: "A", value: "this", label: "A. this" },
+            { key: "B", value: "that", label: "B. that" },
+            { key: "C", value: "he", label: "C. he" }
+          ],
+          correctKey: "C",
+          explanation: "Chỗ trống đứng trước động từ 'is' và chỉ người bạn nam John, nên đại từ nhân xưng chủ ngữ đúng là 'C. he'.\nCâu hoàn chỉnh: Nice to meet you, he is my friend John."
+        },
+        {
+          questionText: "____ are you doing this evening?\n(Tối nay bạn đang làm gì thế?)",
+          choices: [
+            { key: "A", value: "What", label: "A. What" },
+            { key: "B", value: "Who", label: "B. Who" },
+            { key: "C", value: "When", label: "C. When" }
+          ],
+          correctKey: "A",
+          explanation: "Hỏi hành động/việc đang làm dùng từ để hỏi 'What'.\nCâu hoàn chỉnh: What are you doing this evening?"
+        },
+        {
+          questionText: "I usually ____ coffee in the morning.\n(Mình thường uống cà phê vào buổi sáng.)",
+          choices: [
+            { key: "A", value: "drink", label: "A. drink" },
+            { key: "B", value: "drinks", label: "B. drinks" },
+            { key: "C", value: "drinking", label: "C. drinking" }
+          ],
+          correctKey: "A",
+          explanation: "Chủ ngữ là 'I' ở thì hiện tại đơn nên động từ giữ nguyên dạng gốc 'drink'.\nCâu hoàn chỉnh: I usually drink coffee in the morning."
+        },
+        {
+          questionText: "Can you ____ me a hand with this bag?\n(Bạn giúp mình xách chiếc túi này một tay được không?)",
+          choices: [
+            { key: "A", value: "give", label: "A. give" },
+            { key: "B", value: "make", label: "B. make" },
+            { key: "C", value: "take", label: "C. take" }
+          ],
+          correctKey: "A",
+          explanation: "Cụm cố định 'give someone a hand' nghĩa là giúp ai đó một tay.\nCâu hoàn chỉnh: Can you give me a hand with this bag?"
+        }
+      ],
+      "Công việc & Văn phòng": [
+        {
+          questionText: "Could you ____ me the report by 5 PM?\n(Bạn gửi cho mình bản báo cáo trước 5 giờ chiều được không?)",
+          choices: [
+            { key: "A", value: "send", label: "A. send" },
+            { key: "B", value: "speak", label: "B. speak" },
+            { key: "C", value: "watch", label: "C. watch" }
+          ],
+          correctKey: "A",
+          explanation: "Sau 'Could you' là động từ nguyên mẫu; gửi tài liệu/báo cáo dùng 'send'.\nCâu hoàn chỉnh: Could you send me the report by 5 PM?"
+        },
+        {
+          questionText: "Our team meeting ____ at 9:00 AM sharp.\n(Cuộc họp nhóm của chúng ta bắt đầu đúng 9 giờ sáng.)",
+          choices: [
+            { key: "A", value: "starts", label: "A. starts" },
+            { key: "B", value: "start", label: "B. start" },
+            { key: "C", value: "starting", label: "C. starting" }
+          ],
+          correctKey: "A",
+          explanation: "Chủ ngữ số ít 'Our team meeting' ở hiện tại đơn nên động từ thêm 's' -> 'starts'.\nCâu hoàn chỉnh: Our team meeting starts at 9:00 AM sharp."
+        }
+      ],
+      "Ẩm thực & Đặt món": [
+        {
+          questionText: "I'd ____ a bowl of beef noodle soup, please.\n(Cho mình một tô phở bò nhé.)",
+          choices: [
+            { key: "A", value: "like", label: "A. like" },
+            { key: "B", value: "wanting", label: "B. wanting" },
+            { key: "C", value: "likes", label: "C. likes" }
+          ],
+          correctKey: "A",
+          explanation: "Cấu trúc gọi món lịch sự là 'I'd like + danh từ' (viết tắt của I would like).\nCâu hoàn chỉnh: I'd like a bowl of beef noodle soup, please."
+        },
+        {
+          questionText: "This soup is ____ delicious!\n(Món súp này ngon tuyệt!)",
+          choices: [
+            { key: "A", value: "really", label: "A. really" },
+            { key: "B", value: "many", label: "B. many" },
+            { key: "C", value: "few", label: "C. few" }
+          ],
+          correctKey: "A",
+          explanation: "Trạng từ 'really' đứng trước tính từ 'delicious' để nhấn mạnh mức độ.\nCâu hoàn chỉnh: This soup is really delicious!"
+        }
+      ],
+      "Du lịch & Hỏi đường": [
+        {
+          questionText: "Excuse me, where is the ____ train station?\n(Xin lỗi, nhà ga xe lửa gần nhất ở đâu ạ?)",
+          choices: [
+            { key: "A", value: "nearest", label: "A. nearest" },
+            { key: "B", value: "heaviest", label: "B. heaviest" },
+            { key: "C", value: "tallest", label: "C. tallest" }
+          ],
+          correctKey: "A",
+          explanation: "Khi hỏi địa điểm gần nhất khi đi du lịch dùng 'nearest'.\nCâu hoàn chỉnh: Excuse me, where is the nearest train station?"
+        },
+        {
+          questionText: "Turn ____ at the traffic light.\n(Rẽ trái ở đèn giao thông nhé.)",
+          choices: [
+            { key: "A", value: "left", label: "A. left" },
+            { key: "B", value: "tall", label: "B. tall" },
+            { key: "C", value: "sweet", label: "C. sweet" }
+          ],
+          correctKey: "A",
+          explanation: "Chỉ hướng rẽ dùng cụm 'turn left' hoặc 'turn right'.\nCâu hoàn chỉnh: Turn left at the traffic light."
+        }
+      ]
+    };
 
     let currentMode = "chat";
     let screenStage = "welcome";
@@ -1891,16 +2271,16 @@
       chat: {
         bodyClass: "mode-chat",
         title: "Luyện nói AI",
-        hint: "Trò chuyện giao tiếp tiếng Anh tự do (Tông Xanh Dương)",
-        placeholder: "Nói vào mic hoặc gõ câu tiếng Anh / tiếng Việt...",
-        welcome: "Chào bạn! Mình là kkay. Bấm Mic hoặc gõ câu để bắt đầu trò chuyện tiếng Anh nhé."
+        hint: "Nghe & nhìn câu hỏi, bấm 1 trong 6 câu phản xạ hoặc nói/gõ trực tiếp",
+        placeholder: "Chọn 1 trong 6 câu phản xạ, bấm Mic hoặc gõ câu...",
+        welcome: "Chào bạn! Mình là kkay. Bạn có thể nói bằng Mic, gõ câu hoặc chọn nhanh 1 trong 6 mẫu câu phản xạ bên dưới nhé."
       },
       reflex: {
         bodyClass: "mode-reflex",
         title: "Luyện nói phản xạ",
-        hint: "Không hiểu thì bấm Dịch (+1 lỗi), xong bấm Kết thúc phản xạ để chấm điểm",
-        placeholder: "Trả lời nhanh bằng tiếng Anh (hoặc bấm Mic để nói)...",
-        welcome: "Bấm 'Tình huống mới' để nhận câu hỏi. Nếu chưa hiểu, bấm 'Dịch' (+1 lỗi), rồi bấm 'Kết thúc phản xạ' để tính tổng lỗi & chấm điểm!"
+        hint: "Nghe & nhìn câu hỏi, chọn nhanh 1 trong 6 câu trả lời phản xạ",
+        placeholder: "Bấm 1 trong 6 câu gợi ý phía trên hoặc nói/gõ câu trả lời...",
+        welcome: "Bấm 'Tình huống mới' để nghe & nhìn câu hỏi, sau đó chọn nhanh 1 trong 6 câu trả lời phản xạ!"
       },
       vocab: {
         bodyClass: "mode-vocab",
@@ -1912,11 +2292,33 @@
       fill_blank: {
         bodyClass: "mode-fill_blank",
         title: "Điền chỗ trống",
-        hint: "Chọn đáp án để xem đúng/sai & giải thích đúng của câu · Bấm → để sang câu mới tức thì",
+        hint: "Chuyển câu tức thì · Chọn đáp án để xem đúng/sai & giải thích đúng từng câu",
         placeholder: "Gõ đáp án...",
         welcome: "Đang chuẩn bị câu hỏi đầu tiên..."
       }
     };
+
+    /* Chuẩn hóa & sửa các lỗi nghe nhầm phổ biến khi nói tiếng Anh trên điện thoại */
+    function normalizeSpokenTranscript(rawTranscript) {
+      let s = (rawTranscript || "").trim();
+      if (!s) return "";
+
+      const replacements = [
+        [/\bwanna\b/gi, "want to"],
+        [/\bgonna\b/gi, "going to"],
+        [/\bgotta\b/gi, "got to"],
+        [/\blemme\b/gi, "let me"],
+        [/\bgimme\b/gi, "give me"],
+        [/\bi'm good\b/gi, "I am good"],
+        [/\bhow r u\b/gi, "how are you"]
+      ];
+
+      for (const [pattern, target] of replacements) {
+        s = s.replace(pattern, target);
+      }
+
+      return s.replace(/\s+/g, " ").trim();
+    }
 
     function resetActiveSpeechUI() {
       if (activeSpeechButton) {
@@ -2010,6 +2412,104 @@
       });
     }
 
+    /* Chọn bộ 6 câu trả lời phản xạ phù hợp với câu hỏi đang đọc/hiển thị */
+    function getSixReflexRepliesForContext(contextText = "") {
+      const lower = (contextText || "").toLowerCase();
+      if (lower.includes("breakfast") || lower.includes("eat")) {
+        return REFLEX_SCENARIOS[0].replies;
+      }
+      if (lower.includes("work") || lower.includes("school") || lower.includes("get to")) {
+        return REFLEX_SCENARIOS[1].replies;
+      }
+      if (lower.includes("relax") || lower.includes("stressed") || lower.includes("busy")) {
+        return REFLEX_SCENARIOS[2].replies;
+      }
+      if (lower.includes("direction") || lower.includes("where") || lower.includes("ask someone")) {
+        return REFLEX_SCENARIOS[3].replies;
+      }
+      if (lower.includes("order") || lower.includes("food") || lower.includes("restaurant")) {
+        return REFLEX_SCENARIOS[4].replies;
+      }
+      if (lower.includes("weekend") || lower.includes("plan") || lower.includes("sunday")) {
+        return REFLEX_SCENARIOS[5].replies;
+      }
+      const idx = Math.max(0, (reflexSession.promptCount - 1) % REFLEX_SCENARIOS.length);
+      return REFLEX_SCENARIOS[idx].replies;
+    }
+
+    function createSixReflexRepliesBlock(contextText = "") {
+      const replies = getSixReflexRepliesForContext(contextText);
+      const wrap = document.createElement("div");
+      wrap.className = "reflex-6-card";
+
+      const head = document.createElement("div");
+      head.className = "reflex-6-header";
+      head.innerHTML = `
+        <span class="reflex-6-title">6 câu trả lời phản xạ nhanh</span>
+        <span class="reflex-6-sub">Bấm vào câu để trả lời ngay · Bấm Nghe để luyện âm</span>
+      `;
+      wrap.appendChild(head);
+
+      const grid = document.createElement("div");
+      grid.className = "reflex-6-grid";
+
+      replies.slice(0, 6).forEach((item, idx) => {
+        const optBtn = document.createElement("button");
+        optBtn.type = "button";
+        optBtn.className = "reflex-reply-option";
+
+        const topRow = document.createElement("div");
+        topRow.className = "reflex-opt-top";
+
+        const enSpan = document.createElement("span");
+        enSpan.className = "reflex-opt-en";
+        enSpan.textContent = `${idx + 1}. ${item.en}`;
+
+        const listenBtn = document.createElement("button");
+        listenBtn.type = "button";
+        listenBtn.className = "reflex-opt-listen";
+        listenBtn.textContent = "Nghe";
+        listenBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          toggleSpeak({
+            text: item.en,
+            lang: voiceLangSelect.value || "en-US",
+            speechKey: `six-opt-${idx}-${item.en}`,
+            buttonEl: listenBtn,
+            defaultLabel: "Nghe"
+          });
+        });
+
+        topRow.appendChild(enSpan);
+        topRow.appendChild(listenBtn);
+
+        const viSpan = document.createElement("span");
+        viSpan.className = "reflex-opt-vi";
+        viSpan.textContent = item.vi;
+
+        optBtn.appendChild(topRow);
+        optBtn.appendChild(viSpan);
+
+        optBtn.addEventListener("click", () => {
+          optBtn.classList.add("picked", "anim-tap");
+          toggleSpeak({
+            text: item.en,
+            lang: voiceLangSelect.value || "en-US",
+            speechKey: `picked-reply-${Date.now()}`
+          });
+          sendMessage(item.en, {
+            showUserBubble: true,
+            autoSpeak: false
+          });
+        });
+
+        grid.appendChild(optBtn);
+      });
+
+      wrap.appendChild(grid);
+      return wrap;
+    }
+
     function updateReflexErrorBadge() {
       reflexErrorBadge.textContent = `Lỗi dịch: ${reflexSession.translationErrors}`;
     }
@@ -2034,13 +2534,13 @@
 
     function triggerReflexPrompt() {
       reflexSession.promptCount += 1;
-      const promptText = REFLEX_PROMPTS[Math.floor(Math.random() * REFLEX_PROMPTS.length)];
-      const formatted = `Phản xạ nhanh #${reflexSession.promptCount}:\n${promptText}`;
+      const scenario = REFLEX_SCENARIOS[(reflexSession.promptCount - 1) % REFLEX_SCENARIOS.length];
+      const formatted = `Phản xạ nhanh #${reflexSession.promptCount}:\n${scenario.question}\n(${scenario.viHint})`;
       appendMessage("ai", formatted);
       histories.reflex.push({ role: "model", text: formatted });
       saveState();
       toggleSpeak({
-        text: promptText,
+        text: scenario.question,
         lang: voiceLangSelect.value || "en-US",
         speechKey: `reflex-prompt-${reflexSession.promptCount}`
       });
@@ -2053,7 +2553,7 @@
       const rawScore = Math.max(0, Math.round(100 - (errCount / totalQuestions) * 35));
 
       let rank = "Cần luyện thêm phản xạ";
-      let advice = "Bạn đã bấm dịch nhiều câu — hãy nghe chậm 0.8x trước và ghi nhớ các từ/câu dưới đây.";
+      let advice = "Bạn đã bấm dịch nhiều câu — hãy nghe chậm 0.8x trước và luyện chọn nhanh 6 mẫu câu phản xạ.";
       if (errCount === 0) {
         rank = "Xuất sắc (100/100)";
         advice = "Không cần dịch câu nào! Phản xạ nghe hiểu của bạn rất mạch lạc.";
@@ -2403,13 +2903,14 @@
     }
 
     function inferCorrectChoiceKeyForItem(item, feedbackText, selectedLabel, verdict) {
+      if (item.correctKey) return item.correctKey;
+
       const choices = item.choices || [];
       const selMatch = (selectedLabel || "").trim().match(/^([A-D])\b/i);
       const selKey = selMatch ? selMatch[1].toUpperCase() : "";
       if (verdict === "correct" && selKey) return selKey;
 
       const qText = (item.questionText || "").toLowerCase();
-
       if (qText.includes("nice to meet you") && qText.includes("is my friend")) {
         const heOpt = choices.find((c) => /\bhe\b/i.test(c.value));
         if (heOpt) return heOpt.key;
@@ -2474,20 +2975,20 @@
       const selKey = selMatch ? selMatch[1].toUpperCase() : "";
       const selOpt = (item.choices || []).find((c) => c.key === selKey) || { key: selKey, value: selectedLabel };
 
-      const isCorrect =
-        selOpt.value &&
-        blankLine &&
-        (
-          (blankLine.toLowerCase().includes("nice to meet you") && /\bhe\b/i.test(selOpt.value)) ||
-          (!isExplanationOffTopic(cleanedAi, item) && !/\b(sai|chưa đúng|không chính xác|incorrect|wrong)\b/i.test(cleanedAi))
-        );
+      let verdict = "wrong";
+      if (item.correctKey && selKey) {
+        verdict = selKey === item.correctKey ? "correct" : "wrong";
+      } else if (blankLine.toLowerCase().includes("nice to meet you") && /\bhe\b/i.test(selOpt.value || "")) {
+        verdict = "correct";
+      } else if (!isExplanationOffTopic(cleanedAi, item) && !/\b(sai|chưa đúng|không chính xác|incorrect|wrong)\b/i.test(cleanedAi)) {
+        verdict = "correct";
+      }
 
-      const verdict = isCorrect ? "correct" : "wrong";
       const correctKey = inferCorrectChoiceKeyForItem(item, cleanedAi, selectedLabel, verdict);
       const correctOpt = (item.choices || []).find((c) => c.key === correctKey) || selOpt;
 
-      let explanation = cleanedAi;
-      if (!cleanedAi || isExplanationOffTopic(cleanedAi, item)) {
+      let explanation = item.explanation || cleanedAi;
+      if (!explanation || isExplanationOffTopic(explanation, item)) {
         const completedSentence = blankLine
           ? blankLine.replace(/_{2,}/g, correctOpt.value || "").trim()
           : "";
@@ -2608,7 +3109,36 @@
         selectedLabel: "",
         verdict: null,
         feedbackText: "",
-        correctKey: null
+        correctKey: null,
+        explanation: ""
+      };
+    }
+
+    /* Lấy câu hỏi dự phòng theo chủ đề hiện tại để chuyển câu ngay lập tức */
+    function pullLocalFallbackQuizItem(topicStr) {
+      const pool =
+        FALLBACK_QUIZ_BANK[topicStr] ||
+        Object.values(FALLBACK_QUIZ_BANK).flat();
+
+      const usedTexts = new Set([
+        ...quizSession.items.map((x) => x.questionText),
+        ...quizSession.queue.map((x) => x.questionText)
+      ]);
+
+      const available = pool.filter((item) => !usedTexts.has(item.questionText));
+      const candidate =
+        (available.length > 0 ? available : pool)[
+          Math.floor(Math.random() * (available.length > 0 ? available.length : pool.length))
+        ];
+
+      return {
+        questionText: candidate.questionText,
+        choices: candidate.choices.map((c) => ({ ...c })),
+        selectedLabel: "",
+        verdict: null,
+        feedbackText: "",
+        correctKey: candidate.correctKey,
+        explanation: candidate.explanation
       };
     }
 
@@ -2621,10 +3151,14 @@
       const level = levelSelect.value;
 
       try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 4500);
+
         while (quizSession.queue.length < PREFETCH_TARGET && currentMode === "fill_blank") {
           const res = await fetch("/api/chat", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
+            signal: controller.signal,
             body: JSON.stringify({
               mode: "fill_blank",
               topic,
@@ -2658,6 +3192,7 @@
             }
           }
         }
+        clearTimeout(timeoutId);
       } catch (_) {
       } finally {
         isPrefetchingQuiz = false;
@@ -2684,11 +3219,12 @@
       }
     }
 
+    /* Chuyển câu Điền chỗ trống ngay lập tức, tự bổ sung câu mới không bị kẹt chờ */
     function goNextQuizQuestion() {
       stopSpeaking();
+      quizSession.waitingNext = false;
 
       if (quizSession.index >= 0 && quizSession.index < quizSession.items.length - 1) {
-        quizSession.waitingNext = false;
         quizSession.index += 1;
         saveState();
         renderQuizCardAtIndex();
@@ -2696,18 +3232,15 @@
         return;
       }
 
-      if (quizSession.queue.length > 0) {
-        quizSession.waitingNext = false;
-        const nextItem = quizSession.queue.shift();
-        quizSession.items.push(nextItem);
-        quizSession.index = quizSession.items.length - 1;
-        saveState();
-        renderQuizCardAtIndex();
-        prefetchQuizBatch();
-        return;
+      if (quizSession.queue.length === 0) {
+        const topic = (topicInput.value || "Giao tiếp hàng ngày").trim();
+        quizSession.queue.push(pullLocalFallbackQuizItem(topic));
       }
 
-      quizSession.waitingNext = true;
+      const nextItem = quizSession.queue.shift();
+      quizSession.items.push(nextItem);
+      quizSession.index = quizSession.items.length - 1;
+      saveState();
       renderQuizCardAtIndex();
       prefetchQuizBatch();
     }
@@ -2717,22 +3250,7 @@
       const hasItem = quizSession.index >= 0 && quizSession.index < quizSession.items.length;
 
       if (!hasItem) {
-        const emptyCard = document.createElement("div");
-        emptyCard.className = "quiz-stage";
-        emptyCard.innerHTML = `<div class="quiz-question-text">${escapeHtml(quizSession.waitingNext ? "Đang tải câu mới..." : MODE_CONFIG.fill_blank.welcome)}</div>`;
-        const row = document.createElement("div");
-        row.className = "quiz-actions-row";
-        row.style.justifyContent = "flex-end";
-        const startBtn = document.createElement("button");
-        startBtn.type = "button";
-        startBtn.className = "arrow-next-btn";
-        startBtn.textContent = "→";
-        startBtn.title = "Lấy câu hỏi";
-        startBtn.disabled = !!quizSession.waitingNext;
-        startBtn.addEventListener("click", goNextQuizQuestion);
-        row.appendChild(startBtn);
-        emptyCard.appendChild(row);
-        chatBox.appendChild(emptyCard);
+        goNextQuizQuestion();
         return;
       }
 
@@ -2800,6 +3318,7 @@
 
         btn.addEventListener("click", () => {
           if (btn.disabled || item.verdict) return;
+          btn.classList.add("anim-tap");
           choiceWrap.querySelectorAll(".choice-btn").forEach((b) => {
             b.disabled = true;
           });
@@ -2871,8 +3390,8 @@
       const nextBtn = document.createElement("button");
       nextBtn.type = "button";
       nextBtn.className = "arrow-next-btn";
-      nextBtn.title = "Chuyển sang câu tiếp theo";
-      nextBtn.setAttribute("aria-label", "Chuyển sang câu tiếp theo");
+      nextBtn.title = "Chuyển sang câu tiếp theo ngay";
+      nextBtn.setAttribute("aria-label", "Chuyển sang câu tiếp theo ngay");
       nextBtn.textContent = "→";
       nextBtn.addEventListener("click", goNextQuizQuestion);
 
@@ -3012,6 +3531,11 @@
         }
 
         div.appendChild(actionsWrap);
+
+        /* Thêm 6 câu trả lời phản xạ phía dưới khi nghe/nhìn câu hỏi ở chế độ Luyện nói AI hoặc Luyện nói phản xạ */
+        if ((currentMode === "chat" || currentMode === "reflex") && /[a-zA-Z]{2,}/.test(text)) {
+          div.appendChild(createSixReflexRepliesBlock(text));
+        }
       }
 
       chatBox.appendChild(div);
@@ -3032,9 +3556,7 @@
           quizSession.index = 0;
         }
         if (quizSession.items.length === 0) {
-          quizSession.waitingNext = true;
-          renderQuizCardAtIndex();
-          prefetchQuizBatch();
+          goNextQuizQuestion();
         } else {
           renderQuizCardAtIndex();
           prefetchQuizBatch();
@@ -3045,7 +3567,10 @@
 
       const currentHistory = histories[currentMode];
       if (currentHistory.length === 0) {
-        appendMessage("ai", cfg.welcome);
+        const welcomeBubble = appendMessage("ai", cfg.welcome);
+        if (currentMode === "chat" || currentMode === "reflex") {
+          welcomeBubble.appendChild(createSixReflexRepliesBlock(cfg.welcome));
+        }
       } else {
         currentHistory.forEach((item) => {
           appendMessage(item.role === "user" ? "user" : "ai", item.text, item.verdict || null);
@@ -3077,6 +3602,16 @@
         quizSession.index = quizTargetIndex;
         targetQuizItem.selectedLabel = cleanText;
         saveState();
+
+        const quickEval = buildAccurateExplanationForItem(targetQuizItem, "", cleanText);
+        recordVerdict(quickEval.verdict);
+        targetQuizItem.verdict = quickEval.verdict;
+        targetQuizItem.feedbackText = quickEval.explanation;
+        targetQuizItem.correctKey = quickEval.correctKey;
+        saveState();
+        renderQuizCardAtIndex();
+        prefetchQuizBatch();
+        return;
       }
 
       let elapsedSuffix = "";
@@ -3097,11 +3632,9 @@
       generateBtn.disabled = true;
 
       const apiMode = currentMode === "reflex" ? "chat" : currentMode;
-      const payloadMessage = isAnsweringQuizChoice && targetQuizItem
-        ? `Câu hỏi: "${targetQuizItem.questionText.replace(/\s+/g, " ")}"\nCác lựa chọn: ${targetQuizItem.choices.map((c) => c.label).join(" | ")}\nNgười dùng chọn: "${cleanText}". Hãy chấm đúng/sai và giải thích ngắn gọn CHỈ cho câu hỏi này.`
-        : (currentMode === "reflex"
-          ? `Hãy đóng vai luyện phản xạ nói ngắn gọn, tự nhiên và sửa lỗi nếu có cho câu trả lời này: "${cleanText}"`
-          : cleanText);
+      const payloadMessage = currentMode === "reflex"
+        ? `Hãy đóng vai luyện phản xạ nói ngắn gọn, tự nhiên và sửa lỗi nếu có cho câu trả lời này: "${cleanText}"`
+        : cleanText;
 
       const historyForApi = currentMode === "fill_blank"
         ? []
@@ -3130,11 +3663,7 @@
         let finalVerdict = verdict;
         let replyToShow = cleanReply;
 
-        if (isAnsweringQuizChoice && targetQuizItem) {
-          const evaluated = buildAccurateExplanationForItem(targetQuizItem, cleanReply, cleanText);
-          finalVerdict = verdict || evaluated.verdict;
-          replyToShow = evaluated.explanation;
-        } else if (currentMode === "fill_blank" && isNextQuestion) {
+        if (currentMode === "fill_blank" && isNextQuestion) {
           replyToShow =
             extractActiveQuestionDisplay(cleanReply) +
             (extractChoices(cleanReply).length ? "\n" + extractChoices(cleanReply).map((c) => c.label).join("\n") : "");
@@ -3150,10 +3679,7 @@
           sourceChoiceBtn.classList.add(finalVerdict === "correct" ? "selected-correct" : "selected-wrong");
         }
 
-        appendMessage("ai", replyToShow, finalVerdict, {
-          isAnsweringQuiz: isAnsweringQuizChoice,
-          quizTargetIndex
-        });
+        appendMessage("ai", replyToShow, finalVerdict);
 
         if (cleanText && currentMode !== "fill_blank") {
           histories[currentMode].push({
@@ -3175,17 +3701,7 @@
           });
         }
       } catch (err) {
-        if (isAnsweringQuizChoice && targetQuizItem) {
-          const fallbackEval = buildAccurateExplanationForItem(targetQuizItem, "", cleanText);
-          recordVerdict(fallbackEval.verdict);
-          targetQuizItem.verdict = fallbackEval.verdict;
-          targetQuizItem.feedbackText = fallbackEval.explanation;
-          targetQuizItem.correctKey = fallbackEval.correctKey;
-          saveState();
-          renderQuizCardAtIndex();
-        } else {
-          appendMessage("ai", "Lỗi kết nối máy chủ. Vui lòng thử lại.");
-        }
+        appendMessage("ai", "Lỗi kết nối máy chủ. Bạn vẫn có thể chọn 1 trong 6 câu phản xạ phía dưới để tiếp tục nhé.");
       } finally {
         sendBtn.disabled = false;
         generateBtn.disabled = false;
@@ -3331,11 +3847,9 @@
         stopSpeaking();
         topicInput.value = chip.dataset.topic;
         histories[currentMode] = [];
-        quizSession = { items: [], index: -1, queue: [], waitingNext: true };
-        chatBox.innerHTML = "";
+        quizSession = { items: [], index: -1, queue: [], waitingNext: false };
         saveState();
-        renderQuizCardAtIndex();
-        prefetchQuizBatch();
+        renderModeWelcome();
       });
     });
 
@@ -3343,11 +3857,9 @@
       stopSpeaking();
       histories[currentMode] = [];
       if (currentMode === "fill_blank") {
-        quizSession = { items: [], index: -1, queue: [], waitingNext: true };
-        chatBox.innerHTML = "";
+        quizSession = { items: [], index: -1, queue: [], waitingNext: false };
         saveState();
-        renderQuizCardAtIndex();
-        prefetchQuizBatch();
+        goNextQuizQuestion();
         return;
       }
       chatBox.innerHTML = "";
@@ -3387,6 +3899,7 @@
       const recognition = new SpeechRecognition();
       recognition.lang = voiceLangSelect.value || "en-US";
       recognition.interimResults = false;
+      recognition.maxAlternatives = 3;
 
       voiceLangSelect.addEventListener("change", () => {
         recognition.lang = voiceLangSelect.value || "en-US";
@@ -3402,15 +3915,25 @@
         micBtn.textContent = "Mic";
       };
       recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        sendMessage(transcript, {
+        const altList = [];
+        for (let i = 0; i < event.results[0].length; i++) {
+          const cand = normalizeSpokenTranscript(event.results[0][i].transcript);
+          if (cand && !altList.includes(cand)) altList.push(cand);
+        }
+        const bestTranscript = altList[0] || "";
+        if (!bestTranscript) return;
+
+        msgInput.value = bestTranscript;
+        sendMessage(bestTranscript, {
           showUserBubble: true,
           autoSpeak: currentMode === "chat" || currentMode === "reflex"
         });
       };
 
       micBtn.addEventListener("click", () => {
-        recognition.start();
+        try {
+          recognition.start();
+        } catch (_) {}
       });
     } else {
       micBtn.disabled = true;
