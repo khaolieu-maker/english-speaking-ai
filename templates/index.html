@@ -1224,7 +1224,6 @@
       box-shadow: var(--shadow-card);
     }
 
-    /* Thẻ luyện nói phản xạ: AI đưa câu/tình huống + chọn 1 trong 6 câu trả lời có chấm Đúng/Sai */
     .reflex-drill-card {
       width: 100%;
       border-radius: var(--radius-lg);
@@ -1273,9 +1272,16 @@
       line-height: 1.45;
     }
 
-    .reflex-prompt-vi {
+    /* Ẩn tiếng Việt của câu hỏi và các câu trả lời ban đầu, chỉ hiện sau khi đã chọn đáp án */
+    .reflex-vi-text {
+      display: none;
       font-size: 12.5px;
       color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .reflex-drill-card.revealed .reflex-vi-text {
+      display: block;
     }
 
     .reflex-6-grid {
@@ -1345,9 +1351,14 @@
     }
 
     .reflex-opt-vi {
+      display: none;
       font-size: 11.5px;
       font-weight: 500;
       color: var(--text-secondary);
+    }
+
+    .reflex-drill-card.revealed .reflex-opt-vi {
+      display: block;
     }
 
     .reflex-opt-tag {
@@ -2082,7 +2093,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "kkay_english_pwa_state_v16";
+    const STORAGE_KEY = "kkay_english_pwa_state_v17";
     const PREFETCH_TARGET = 4;
     const LAZY_CAT_3D_SRC = "/static/lazy-cat-3d.png";
 
@@ -2218,7 +2229,7 @@
       });
     }
 
-    /* Ngân hàng câu hỏi / tình huống phản xạ: có đáp án chuẩn (isCorrect: true) và câu sai ngữ cảnh/lạc ý/sai thì (isCorrect: false) */
+    /* Ngân hàng câu hỏi / tình huống phản xạ */
     const REFLEX_SCENARIOS = [
       {
         question: "Sorry, I didn't catch your name. Could you say it again?",
@@ -2274,7 +2285,7 @@
       }
     ];
 
-    /* Bộ từ vựng dự phòng theo chủ đề để khi API gặp sự cố vẫn học được ngay */
+    /* Bộ từ vựng dự phòng theo chủ đề */
     const VOCAB_BANK = {
       "Giao tiếp hàng ngày": [
         "1. Catch up - Gặp gỡ, trò chuyện cập nhật tình hình\nVí dụ: Let's catch up over coffee this weekend.",
@@ -2727,6 +2738,7 @@
       const card = document.createElement("div");
       card.className = "reflex-drill-card";
       if (hasAnswered) {
+        card.classList.add("revealed");
         card.classList.add(isRight ? "answered-correct" : "answered-wrong");
       }
 
@@ -2759,7 +2771,7 @@
       promptBox.className = "reflex-prompt-box";
       promptBox.innerHTML = `
         <div class="reflex-prompt-en">${escapeHtml(scenario.question)}</div>
-        <div class="reflex-prompt-vi">${escapeHtml(scenario.viHint)}</div>
+        <div class="reflex-vi-text">${escapeHtml(scenario.viHint)}</div>
       `;
       card.appendChild(promptBox);
 
@@ -3429,7 +3441,6 @@
 
       let pool = unseenInTopic.length > 0 ? unseenInTopic : unseenGlobal;
       if (pool.length === 0) {
-        // Nếu đã làm hết toàn bộ ngân hàng thì xóa danh sách đã dùng để xoay vòng lại, tránh lặp ngay câu hiện tại
         const currentKey = normalizeQuestionKey(
           (quizSession.items[quizSession.index] && quizSession.items[quizSession.index].questionText) || ""
         );
