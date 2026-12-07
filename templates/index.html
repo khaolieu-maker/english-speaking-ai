@@ -199,25 +199,10 @@
       animation: lazyBreath 3.2s ease-in-out infinite;
     }
 
-    .lazy-cat-widget.size-card {
-      width: 68px;
-      height: 52px;
-    }
-
-    .lazy-cat-widget.size-header {
-      width: 62px;
-      height: 46px;
-    }
-
-    .lazy-cat-widget.size-question {
-      width: 84px;
-      height: 62px;
-    }
-
-    .lazy-cat-widget.size-hero {
-      width: 172px;
-      height: 128px;
-    }
+    .lazy-cat-widget.size-card { width: 68px; height: 52px; }
+    .lazy-cat-widget.size-header { width: 62px; height: 46px; }
+    .lazy-cat-widget.size-question { width: 84px; height: 62px; }
+    .lazy-cat-widget.size-hero { width: 172px; height: 128px; }
 
     .lazy-cat-base {
       width: 100%;
@@ -245,13 +230,7 @@
       filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.1));
     }
 
-    .anim-enter {
-      animation: cardEnter 0.26s var(--ease-spring) both;
-    }
-
-    .anim-tap {
-      animation: tapPop 0.24s var(--ease-spring);
-    }
+    .anim-tap { animation: tapPop 0.24s var(--ease-spring); }
 
     .cat-layer {
       position: fixed;
@@ -293,16 +272,12 @@
         opacity: 0;
         transform: translate3d(0, 10px, 0) rotate(var(--rot, 0deg)) scale(0.92);
       }
-      18% {
-        opacity: var(--max-op, 0.2);
-      }
+      18% { opacity: var(--max-op, 0.2); }
       50% {
         opacity: var(--max-op, 0.2);
         transform: translate3d(var(--drift-x, 8px), var(--drift-y, -10px), 0) rotate(calc(var(--rot, 0deg) + 3deg)) scale(1);
       }
-      85% {
-        opacity: var(--max-op, 0.2);
-      }
+      85% { opacity: var(--max-op, 0.2); }
       100% {
         opacity: 0;
         transform: translate3d(0, 8px, 0) rotate(var(--rot, 0deg)) scale(0.94);
@@ -355,13 +330,8 @@
       background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%);
     }
 
-    .overlay-screen:not(.hidden) {
-      animation: cardEnter 0.24s var(--ease-spring) both;
-    }
-
-    .overlay-screen.hidden {
-      display: none;
-    }
+    .overlay-screen:not(.hidden) { animation: cardEnter 0.24s var(--ease-spring) both; }
+    .overlay-screen.hidden { display: none; }
 
     .screen-topbar {
       display: flex;
@@ -494,15 +464,8 @@
       box-shadow: 0 4px 0 #15803d, 0 10px 20px rgba(34, 197, 94, 0.24);
     }
 
-    .btn-duo-start:hover {
-      filter: brightness(1.03);
-      transform: translateY(-1px);
-    }
-
-    .btn-duo-start:active {
-      transform: translateY(2px) scale(0.98);
-      box-shadow: 0 2px 0 #15803d;
-    }
+    .btn-duo-start:hover { filter: brightness(1.03); transform: translateY(-1px); }
+    .btn-duo-start:active { transform: translateY(2px) scale(0.98); box-shadow: 0 2px 0 #15803d; }
 
     .btn-duo-secondary {
       width: 100%;
@@ -518,16 +481,8 @@
       box-shadow: 0 4px 0 #e2e8f0;
     }
 
-    .btn-duo-secondary:hover {
-      background: #f8fafc;
-      border-color: #cbd5e1;
-      transform: translateY(-1px);
-    }
-
-    .btn-duo-secondary:active {
-      transform: translateY(2px) scale(0.98);
-      box-shadow: 0 2px 0 #e2e8f0;
-    }
+    .btn-duo-secondary:hover { background: #f8fafc; border-color: #cbd5e1; transform: translateY(-1px); }
+    .btn-duo-secondary:active { transform: translateY(2px) scale(0.98); box-shadow: 0 2px 0 #e2e8f0; }
 
     .picker-screen {
       z-index: 25;
@@ -552,26 +507,9 @@
       gap: 14px;
     }
 
-    .picker-heading {
-      width: 100%;
-      text-align: center;
-      max-width: 600px;
-    }
-
-    .picker-heading h1 {
-      margin: 0 0 4px;
-      font-size: clamp(18px, 2.7vw, 28px);
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.25;
-    }
-
-    .picker-heading p {
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
+    .picker-heading { width: 100%; text-align: center; max-width: 600px; }
+    .picker-heading h1 { margin: 0 0 4px; font-size: clamp(18px, 2.7vw, 28px); font-weight: 800; color: var(--text); line-height: 1.25; }
+    .picker-heading p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
 
     .module-grid {
       width: 100%;
@@ -601,14 +539,8 @@
       transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .module-card:hover {
-      transform: translateY(-4px) scale(1.01);
-      box-shadow: 0 14px 26px rgba(15, 23, 42, 0.09);
-    }
-
-    .module-card:active {
-      transform: scale(0.96);
-    }
+    .module-card:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 14px 26px rgba(15, 23, 42, 0.09); }
+    .module-card:active { transform: scale(0.96); }
 
     .module-card.card-chat:hover { border-color: #2563eb; background: #f8fbff; }
     .module-card.card-reflex:hover { border-color: #ea580c; background: #fffaf5; }
@@ -628,9 +560,7 @@
       transition: transform 0.22s var(--ease-spring);
     }
 
-    .module-card:hover .module-illustration {
-      transform: scale(1.06) rotate(-1.5deg);
-    }
+    .module-card:hover .module-illustration { transform: scale(1.06) rotate(-1.5deg); }
 
     .card-chat .module-illustration { background: #eff6ff; border: 1.5px solid #bfdbfe; }
     .card-reflex .module-illustration { background: #fff7ed; border: 1.5px solid #fed7aa; }
@@ -638,36 +568,9 @@
     .card-quiz .module-illustration { background: #f5f3ff; border: 1.5px solid #ddd6fe; }
     .card-translate .module-illustration { background: #f0f9ff; border: 1.5px solid #bae6fd; }
 
-    .module-title {
-      width: 100%;
-      margin: 0;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.25;
-      overflow-wrap: anywhere;
-    }
-
-    .module-desc {
-      width: 100%;
-      margin: 0;
-      font-size: 11.5px;
-      line-height: 1.38;
-      color: var(--muted);
-      flex: 1;
-      overflow-wrap: anywhere;
-    }
-
-    .module-cta {
-      width: 100%;
-      padding: 8px 8px;
-      border-radius: 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #ffffff;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .module-title { width: 100%; margin: 0; font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.25; overflow-wrap: anywhere; }
+    .module-desc { width: 100%; margin: 0; font-size: 11.5px; line-height: 1.38; color: var(--muted); flex: 1; overflow-wrap: anywhere; }
+    .module-cta { width: 100%; padding: 8px 8px; border-radius: 10px; font-size: 11.5px; font-weight: 700; color: #ffffff; overflow: hidden; text-overflow: ellipsis; }
 
     .card-chat .module-cta { background: #2563eb; }
     .card-reflex .module-cta { background: #ea580c; }
@@ -696,31 +599,10 @@
       border-bottom: 1px solid var(--border-soft);
     }
 
-    .title-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      min-width: 0;
-    }
-
-    .header-cat-slot {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .header-cat-slot.hidden-in-quiz {
-      display: none;
-    }
-
-    .mode-status-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .title-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+    .header-cat-slot { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+    .header-cat-slot.hidden-in-quiz { display: none; }
+    .mode-status-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
     .badge-dot {
       width: 9px;
@@ -732,32 +614,10 @@
       transition: background-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .header-mode-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .subtitle {
-      margin: 1px 0 0;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .stats-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .header-mode-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--text); }
+    .subtitle { margin: 1px 0 0; font-size: 11.5px; color: var(--muted); }
+    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .stats-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .stat-pill {
       padding: 4px 10px;
@@ -784,11 +644,7 @@
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
-    .nav-chip-btn:hover {
-      background: var(--surface-muted);
-      color: var(--text);
-      transform: translateY(-1px);
-    }
+    .nav-chip-btn:hover { background: var(--surface-muted); color: var(--text); transform: translateY(-1px); }
 
     .section-block {
       background: var(--surface-card);
@@ -823,14 +679,8 @@
       transition: transform 0.16s var(--ease-spring), background-color 0.2s ease, color 0.2s ease;
     }
 
-    .mode-tab:hover:not(.active) {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.8);
-    }
-
-    .mode-tab:active {
-      transform: scale(0.96);
-    }
+    .mode-tab:hover:not(.active) { color: var(--text); background: rgba(255, 255, 255, 0.8); }
+    .mode-tab:active { transform: scale(0.96); }
 
     .mode-tab.active {
       background: var(--mode-accent);
@@ -839,12 +689,7 @@
       transform: translateY(-1px);
     }
 
-    .controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     .select-box {
       display: flex;
@@ -859,22 +704,9 @@
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .select-box:focus-within {
-      border-color: var(--mode-accent);
-      box-shadow: 0 0 0 3px var(--mode-glow);
-    }
-
-    .select-box.compact {
-      flex: 0 1 auto;
-      min-width: 104px;
-    }
-
-    .select-box label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      white-space: nowrap;
-    }
+    .select-box:focus-within { border-color: var(--mode-accent); box-shadow: 0 0 0 3px var(--mode-glow); }
+    .select-box.compact { flex: 0 1 auto; min-width: 104px; }
+    .select-box label { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 
     select {
       width: 100%;
@@ -898,24 +730,9 @@
       padding: 10px;
     }
 
-    .topic-bar.visible {
-      display: flex;
-      animation: cardEnter 0.22s var(--ease-spring) both;
-    }
-
-    .topic-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-
-    .topic-input-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .topic-bar.visible { display: flex; animation: cardEnter 0.22s var(--ease-spring) both; }
+    .topic-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .topic-input-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .topic-input-row input {
       flex: 1;
@@ -930,16 +747,8 @@
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .topic-input-row input:focus {
-      border-color: var(--mode-accent);
-      box-shadow: 0 0 0 3px var(--mode-glow);
-    }
-
-    .topic-chips {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .topic-input-row input:focus { border-color: var(--mode-accent); box-shadow: 0 0 0 3px var(--mode-glow); }
+    .topic-chips { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .chip {
       padding: 5px 11px;
@@ -952,14 +761,8 @@
       transition: transform 0.15s var(--ease-spring), filter 0.15s ease;
     }
 
-    .chip:hover {
-      filter: brightness(0.97);
-      transform: translateY(-1px);
-    }
-
-    .chip:active {
-      transform: scale(0.95);
-    }
+    .chip:hover { filter: brightness(0.97); transform: translateY(-1px); }
+    .chip:active { transform: scale(0.95); }
 
     button {
       border: none;
@@ -977,57 +780,19 @@
       user-select: none;
     }
 
-    button:hover:not(:disabled) {
-      transform: translateY(-1px);
-    }
+    button:hover:not(:disabled) { transform: translateY(-1px); }
+    button:active:not(:disabled) { transform: scale(0.95); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
-    button:active:not(:disabled) {
-      transform: scale(0.95);
-    }
+    .btn-primary { background: var(--mode-accent); color: #ffffff; box-shadow: 0 4px 12px var(--mode-glow); }
+    .btn-primary:hover:not(:disabled) { background: var(--mode-accent-hover); }
 
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      transform: none;
-    }
+    button.mic { background: var(--mode-soft); color: var(--mode-accent-hover); border: 1.5px solid var(--mode-border); }
+    button.mic:hover:not(:disabled) { filter: brightness(0.97); }
+    button.mic.active { background: var(--danger); color: #ffffff; border-color: var(--danger); animation: pulse 1.3s infinite; }
 
-    .btn-primary {
-      background: var(--mode-accent);
-      color: #ffffff;
-      box-shadow: 0 4px 12px var(--mode-glow);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--mode-accent-hover);
-    }
-
-    button.mic {
-      background: var(--mode-soft);
-      color: var(--mode-accent-hover);
-      border: 1.5px solid var(--mode-border);
-    }
-
-    button.mic:hover:not(:disabled) {
-      filter: brightness(0.97);
-    }
-
-    button.mic.active {
-      background: var(--danger);
-      color: #ffffff;
-      border-color: var(--danger);
-      animation: pulse 1.3s infinite;
-    }
-
-    button.secondary {
-      background: var(--surface);
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
-    }
-
-    button.secondary:hover:not(:disabled) {
-      background: var(--surface-muted);
-      color: var(--text);
-    }
+    button.secondary { background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border); }
+    button.secondary:hover:not(:disabled) { background: var(--surface-muted); color: var(--text); }
 
     @keyframes pulse {
       0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
@@ -1049,22 +814,9 @@
       color: var(--text-secondary);
     }
 
-    .reflex-bar.visible {
-      display: flex;
-      animation: cardEnter 0.22s var(--ease-spring) both;
-    }
-
-    .reflex-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .reflex-timer {
-      font-weight: 800;
-      color: var(--mode-accent-hover);
-    }
+    .reflex-bar.visible { display: flex; animation: cardEnter 0.22s var(--ease-spring) both; }
+    .reflex-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .reflex-timer { font-weight: 800; color: var(--mode-accent-hover); }
 
     .reflex-err-badge {
       padding: 3px 8px;
@@ -1074,6 +826,38 @@
       background: #fee2e2;
       color: #991b1b;
       border: 1px solid #fca5a5;
+    }
+
+    .review-freq-select {
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #ffffff;
+      color: #c2410c;
+      border: 1px solid #fdba74;
+      cursor: pointer;
+    }
+
+    .review-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .speak-trial-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0c4a6e;
+      font-size: 12.5px;
+      line-height: 1.5;
+      animation: cardEnter 0.2s var(--ease-spring) both;
     }
 
     .translation-box {
@@ -1114,13 +898,7 @@
       animation: cardEnter 0.25s var(--ease-spring) both;
     }
 
-    .reflex-score-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .reflex-score-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 
     .reflex-score-pill {
       padding: 5px 12px;
@@ -1132,11 +910,7 @@
       border: 1px solid #fed7aa;
     }
 
-    .translated-words-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
+    .translated-words-list { display: flex; flex-direction: column; gap: 7px; }
 
     .translated-word-item {
       padding: 8px 10px;
@@ -1177,9 +951,7 @@
       animation: cardEnter 0.24s var(--ease-spring) both;
     }
 
-    .msg-body {
-      white-space: pre-wrap;
-    }
+    .msg-body { white-space: pre-wrap; }
 
     .msg.user {
       background: var(--user-bg);
@@ -1225,23 +997,9 @@
       animation: cardEnter 0.24s var(--ease-spring) both;
     }
 
-    .reflex-drill-card.answered-correct {
-      border-color: var(--correct-border);
-      background: #f6fef9;
-    }
-
-    .reflex-drill-card.answered-wrong {
-      border-color: var(--wrong-border);
-      background: #fff8f8;
-    }
-
-    .reflex-drill-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .reflex-drill-card.answered-correct { border-color: var(--correct-border); background: #f6fef9; }
+    .reflex-drill-card.answered-wrong { border-color: var(--wrong-border); background: #fff8f8; }
+    .reflex-drill-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
     .reflex-prompt-box {
       padding: 12px 14px;
@@ -1253,29 +1011,11 @@
       gap: 4px;
     }
 
-    .reflex-prompt-en {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.45;
-    }
+    .reflex-prompt-en { font-size: 15.5px; font-weight: 800; color: var(--text); line-height: 1.45; }
+    .reflex-vi-text { display: none; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .reflex-drill-card.revealed .reflex-vi-text { display: block; }
 
-    .reflex-vi-text {
-      display: none;
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .reflex-drill-card.revealed .reflex-vi-text {
-      display: block;
-    }
-
-    .reflex-6-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
+    .reflex-6-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 
     .reflex-reply-option {
       width: 100%;
@@ -1303,9 +1043,7 @@
       transform: translateY(-2px);
     }
 
-    .reflex-reply-option:active:not(:disabled) {
-      transform: scale(0.96);
-    }
+    .reflex-reply-option:active:not(:disabled) { transform: scale(0.96); }
 
     .reflex-reply-option.picked-correct,
     .reflex-reply-option.reveal-correct {
@@ -1324,47 +1062,13 @@
       font-weight: 700;
     }
 
-    .reflex-opt-top {
-      width: 100%;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .reflex-opt-en {
-      font-weight: 700;
-      flex: 1;
-    }
-
-    .reflex-opt-vi {
-      display: none;
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    .reflex-drill-card.revealed .reflex-opt-vi {
-      display: block;
-    }
-
-    .reflex-opt-tag {
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-
-    .reflex-opt-tag.ok {
-      background: #bbf7d0;
-      color: #14532d;
-    }
-
-    .reflex-opt-tag.bad {
-      background: #fecaca;
-      color: #7f1d1d;
-    }
+    .reflex-opt-top { width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .reflex-opt-en { font-weight: 700; flex: 1; }
+    .reflex-opt-vi { display: none; font-size: 11.5px; font-weight: 500; color: var(--text-secondary); }
+    .reflex-drill-card.revealed .reflex-opt-vi { display: block; }
+    .reflex-opt-tag { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; flex-shrink: 0; }
+    .reflex-opt-tag.ok { background: #bbf7d0; color: #14532d; }
+    .reflex-opt-tag.bad { background: #fecaca; color: #7f1d1d; }
 
     .reflex-opt-listen {
       padding: 3px 8px;
@@ -1389,15 +1093,8 @@
       animation: cardEnter 0.24s var(--ease-spring) both;
     }
 
-    .translate-card.answered-correct {
-      border-color: var(--correct-border);
-      background: #f6fef9;
-    }
-
-    .translate-card.answered-wrong {
-      border-color: var(--wrong-border);
-      background: #fff8f8;
-    }
+    .translate-card.answered-correct { border-color: var(--correct-border); background: #f6fef9; }
+    .translate-card.answered-wrong { border-color: var(--wrong-border); background: #fff8f8; }
 
     .translate-prompt-box {
       padding: 14px 16px;
@@ -1409,20 +1106,8 @@
       gap: 4px;
     }
 
-    .translate-prompt-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--mode-accent-hover);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .translate-vn-sentence {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.4;
-    }
+    .translate-prompt-label { font-size: 12px; font-weight: 700; color: var(--mode-accent-hover); text-transform: uppercase; letter-spacing: 0.04em; }
+    .translate-vn-sentence { font-size: 18px; font-weight: 800; color: var(--text); line-height: 1.4; }
 
     .translate-input-box {
       width: 100%;
@@ -1437,10 +1122,7 @@
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .translate-input-box:focus {
-      border-color: var(--mode-accent);
-      box-shadow: 0 0 0 3px var(--mode-glow);
-    }
+    .translate-input-box:focus { border-color: var(--mode-accent); box-shadow: 0 0 0 3px var(--mode-glow); }
 
     .letter-hint-box {
       padding: 10px 12px;
@@ -1453,11 +1135,7 @@
       align-items: center;
     }
 
-    .word-slot-group {
-      display: inline-flex;
-      gap: 3px;
-      align-items: center;
-    }
+    .word-slot-group { display: inline-flex; gap: 3px; align-items: center; }
 
     .letter-tile {
       min-width: 20px;
@@ -1474,12 +1152,7 @@
       color: #0369a1;
     }
 
-    .translate-submit-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .translate-submit-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .btn-check-enter {
       flex: 1;
@@ -1493,9 +1166,7 @@
       box-shadow: 0 4px 12px var(--mode-glow);
     }
 
-    .btn-check-enter:hover:not(:disabled) {
-      background: var(--mode-accent-hover);
-    }
+    .btn-check-enter:hover:not(:disabled) { background: var(--mode-accent-hover); }
 
     .hint-toggle-btn {
       padding: 8px 12px;
@@ -1507,11 +1178,7 @@
       border: 1px solid #fde047;
     }
 
-    .hint-toggle-btn.active {
-      background: #fef08a;
-      border-color: #eab308;
-      color: #713f12;
-    }
+    .hint-toggle-btn.active { background: #fef08a; border-color: #eab308; color: #713f12; }
 
     .quiz-stage {
       width: 100%;
@@ -1528,23 +1195,9 @@
       animation: cardEnter 0.24s var(--ease-spring) both;
     }
 
-    .quiz-stage.answered-correct {
-      border-color: var(--correct-border);
-      background: #f6fef9;
-    }
-
-    .quiz-stage.answered-wrong {
-      border-color: var(--wrong-border);
-      background: #fff8f8;
-    }
-
-    .quiz-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .quiz-stage.answered-correct { border-color: var(--correct-border); background: #f6fef9; }
+    .quiz-stage.answered-wrong { border-color: var(--wrong-border); background: #fff8f8; }
+    .quiz-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
     .quiz-badge {
       padding: 4px 10px;
@@ -1556,11 +1209,7 @@
       border: 1px solid var(--mode-border);
     }
 
-    .quiz-counter-tag {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--muted);
-    }
+    .quiz-counter-tag { font-size: 12px; font-weight: 800; color: var(--muted); }
 
     .quiz-question-head {
       display: flex;
@@ -1572,14 +1221,7 @@
       border: 1px solid #ede9fe;
     }
 
-    .quiz-question-text {
-      flex: 1;
-      font-size: 15px;
-      line-height: 1.6;
-      color: var(--text);
-      white-space: pre-wrap;
-      font-weight: 600;
-    }
+    .quiz-question-text { flex: 1; font-size: 15px; line-height: 1.6; color: var(--text); white-space: pre-wrap; font-weight: 600; }
 
     .completed-sentence-box {
       padding: 10px 12px;
@@ -1601,9 +1243,7 @@
 
     .quiz-stage .sub-card,
     .reflex-drill-card .sub-card,
-    .translate-card .sub-card {
-      margin-top: 0;
-    }
+    .translate-card .sub-card { margin-top: 0; }
 
     .sub-card-title {
       font-size: 11px;
@@ -1614,11 +1254,7 @@
       margin-bottom: 8px;
     }
 
-    .choice-options {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
+    .choice-options { display: grid; grid-template-columns: 1fr; gap: 8px; }
 
     .choice-btn {
       width: 100%;
@@ -1643,9 +1279,7 @@
       box-shadow: 0 4px 12px var(--mode-glow);
     }
 
-    .choice-btn:active:not(:disabled) {
-      transform: scale(0.97);
-    }
+    .choice-btn:active:not(:disabled) { transform: scale(0.97); }
 
     .choice-btn.selected-correct,
     .choice-btn.reveal-correct {
@@ -1673,21 +1307,9 @@
       animation: cardEnter 0.2s var(--ease-spring) both;
     }
 
-    .verdict-banner.visible {
-      display: block;
-    }
-
-    .verdict-banner.correct {
-      background: var(--correct-bg);
-      color: var(--correct-text);
-      border: 1px solid var(--correct-border);
-    }
-
-    .verdict-banner.wrong {
-      background: var(--wrong-bg);
-      color: var(--wrong-text);
-      border: 1px solid var(--wrong-border);
-    }
+    .verdict-banner.visible { display: block; }
+    .verdict-banner.correct { background: var(--correct-bg); color: var(--correct-text); border: 1px solid var(--correct-border); }
+    .verdict-banner.wrong { background: var(--wrong-bg); color: var(--wrong-text); border: 1px solid var(--wrong-border); }
 
     .explanation-box {
       padding: 12px 14px;
@@ -1710,19 +1332,8 @@
       flex-wrap: wrap;
     }
 
-    .left-action-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .nav-arrow-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-left: auto;
-    }
+    .left-action-group { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-arrow-group { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
 
     .arrow-nav-btn {
       padding: 8px 14px;
@@ -1734,10 +1345,7 @@
       border: 1.5px solid var(--mode-border);
     }
 
-    .arrow-nav-btn:hover:not(:disabled) {
-      background: var(--mode-soft);
-      border-color: var(--mode-accent);
-    }
+    .arrow-nav-btn:hover:not(:disabled) { background: var(--mode-soft); border-color: var(--mode-accent); }
 
     .arrow-next-btn {
       padding: 8px 16px;
@@ -1749,15 +1357,9 @@
       box-shadow: 0 4px 12px var(--mode-glow);
     }
 
-    .arrow-next-btn:hover:not(:disabled) {
-      background: var(--mode-accent-hover);
-    }
+    .arrow-next-btn:hover:not(:disabled) { background: var(--mode-accent-hover); }
 
-    .inline-speak-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .inline-speak-list { display: flex; flex-direction: column; gap: 6px; }
 
     .inline-speak-item {
       display: flex;
@@ -1771,11 +1373,7 @@
       font-size: 12.5px;
     }
 
-    .inline-speak-text {
-      color: var(--text-secondary);
-      line-height: 1.4;
-      word-break: break-word;
-    }
+    .inline-speak-text { color: var(--text-secondary); line-height: 1.4; word-break: break-word; }
 
     .mini-speak-btn {
       padding: 4px 10px;
@@ -1787,9 +1385,7 @@
       flex-shrink: 0;
     }
 
-    .mini-speak-btn:hover {
-      filter: brightness(0.97);
-    }
+    .mini-speak-btn:hover { filter: brightness(0.97); }
 
     .msg-actions {
       display: flex;
@@ -1809,10 +1405,7 @@
       border: 1px solid #cbd5e1;
     }
 
-    .speak-btn:hover {
-      background: #e2e8f0;
-      color: var(--text);
-    }
+    .speak-btn:hover { background: #e2e8f0; color: var(--text); }
 
     .speak-btn.speaking,
     .mini-speak-btn.speaking,
@@ -1832,15 +1425,8 @@
       border: 1px solid #fed7aa;
     }
 
-    .translate-btn:hover {
-      background: #ffedd5;
-    }
-
-    .translate-btn.counted {
-      background: #fee2e2;
-      color: #991b1b;
-      border-color: #fca5a5;
-    }
+    .translate-btn:hover { background: #ffedd5; }
+    .translate-btn.counted { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
 
     .composer {
       padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
@@ -1849,9 +1435,7 @@
       transition: background 0.25s ease;
     }
 
-    .composer.hidden-for-quiz {
-      display: none;
-    }
+    .composer.hidden-for-quiz { display: none; }
 
     .input-row {
       display: flex;
@@ -1864,11 +1448,7 @@
       transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
     }
 
-    .input-row:focus-within {
-      border-color: var(--mode-accent);
-      background: var(--surface);
-      box-shadow: 0 0 0 3px var(--mode-glow);
-    }
+    .input-row:focus-within { border-color: var(--mode-accent); background: var(--surface); box-shadow: 0 0 0 3px var(--mode-glow); }
 
     .input-row input {
       flex: 1;
@@ -1882,137 +1462,41 @@
     }
 
     @media (max-width: 1024px) {
-      .module-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
+      .module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     @media (max-width: 780px) {
-      .welcome-hero {
-        grid-template-columns: minmax(0, 1fr);
-        padding: 8px 14px 20px;
-        gap: 14px;
-      }
-
-      .welcome-art {
-        padding: 12px;
-        gap: 8px;
-      }
-
-      .lazy-cat-widget.size-hero {
-        width: 138px;
-        height: 104px;
-      }
-
-      .screen-topbar {
-        padding: 10px 14px;
-      }
+      .welcome-hero { grid-template-columns: minmax(0, 1fr); padding: 8px 14px 20px; gap: 14px; }
+      .welcome-art { padding: 12px; gap: 8px; }
+      .lazy-cat-widget.size-hero { width: 138px; height: 104px; }
+      .screen-topbar { padding: 10px 14px; }
     }
 
     @media (max-width: 640px) {
-      .picker-main {
-        justify-content: flex-start;
-        padding: 6px 12px 16px;
-        gap: 10px;
-      }
-
-      .picker-heading p {
-        display: none;
-      }
-
-      .module-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .module-card {
-        padding: 11px 9px;
-        border-radius: 15px;
-        gap: 6px;
-      }
-
-      .module-illustration {
-        width: 68px;
-        height: 52px;
-        border-radius: 13px;
-      }
-
-      .lazy-cat-widget.size-card {
-        width: 58px;
-        height: 44px;
-      }
-
-      .module-title {
-        font-size: 13px;
-      }
-
-      .module-desc {
-        display: none;
-      }
-
-      .module-cta {
-        padding: 7px 6px;
-        font-size: 11px;
-        border-radius: 8px;
-      }
-
-      .reflex-6-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .quiz-question-head {
-        align-items: flex-start;
-      }
-
-      .lazy-cat-widget.size-question {
-        width: 70px;
-        height: 52px;
-      }
+      .picker-main { justify-content: flex-start; padding: 6px 12px 16px; gap: 10px; }
+      .picker-heading p { display: none; }
+      .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .module-card { padding: 11px 9px; border-radius: 15px; gap: 6px; }
+      .module-illustration { width: 68px; height: 52px; border-radius: 13px; }
+      .lazy-cat-widget.size-card { width: 58px; height: 44px; }
+      .module-title { font-size: 13px; }
+      .module-desc { display: none; }
+      .module-cta { padding: 7px 6px; font-size: 11px; border-radius: 8px; }
+      .reflex-6-grid { grid-template-columns: 1fr; }
+      .quiz-question-head { align-items: flex-start; }
+      .lazy-cat-widget.size-question { width: 70px; height: 52px; }
     }
 
     @media (max-width: 600px) {
-      body {
-        padding: 0;
-        background: #ffffff;
-      }
-
-      .app-shell {
-        height: 100dvh;
-        border-radius: 0;
-        border: none;
-        box-shadow: none;
-      }
-
-      .mode-tabs {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .app-header {
-        padding: 12px;
-        gap: 9px;
-      }
-
-      .mode-tab {
-        font-size: 12px;
-        padding: 8px 6px;
-      }
-
-      #chatBox {
-        padding: 14px 12px 18px;
-      }
-
-      .msg {
-        max-width: 93%;
-        font-size: 13.5px;
-      }
-
-      .composer {
-        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-      }
-
-      .controls button {
-        flex: 1;
-      }
+      body { padding: 0; background: #ffffff; }
+      .app-shell { height: 100dvh; border-radius: 0; border: none; box-shadow: none; }
+      .mode-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .app-header { padding: 12px; gap: 9px; }
+      .mode-tab { font-size: 12px; padding: 8px 6px; }
+      #chatBox { padding: 14px 12px 18px; }
+      .msg { max-width: 93%; font-size: 13.5px; }
+      .composer { padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+      .controls button { flex: 1; }
     }
   </style>
 </head>
@@ -2038,13 +1522,13 @@
       <div class="welcome-art">
         <div class="pill-row">
           <span class="cute-pill pill-1">Mèo lười nằm đọc sách</span>
-          <span class="cute-pill pill-2">Phản xạ chọn đáp án</span>
+          <span class="cute-pill pill-2">Phản xạ &amp; Ôn câu cũ</span>
         </div>
 
         <div id="welcomeCatHero" aria-hidden="true"></div>
 
         <div class="pill-row">
-          <span class="cute-pill pill-3">Dịch câu Việt -> Anh</span>
+          <span class="cute-pill pill-3">Dịch câu Việt → Anh</span>
           <span class="cute-pill pill-4">Nghe 0.8x &amp; 1.0x</span>
         </div>
       </div>
@@ -2087,7 +1571,7 @@
         <button type="button" class="module-card card-reflex" data-select-mode="reflex">
           <div class="module-illustration" data-card-cat aria-hidden="true"></div>
           <h3 class="module-title">Luyện nói phản xạ</h3>
-          <p class="module-desc">Ẩn nghĩa tiếng Việt ban đầu, chọn đáp án xong mới mở nghĩa.</p>
+          <p class="module-desc">Sinh câu Gemini, ôn câu cũ, nói thử qua Mic &amp; chấm điểm.</p>
           <span class="module-cta">Luyện phản xạ</span>
         </button>
 
@@ -2108,7 +1592,7 @@
         <button type="button" class="module-card card-translate" data-select-mode="translate_vn_en">
           <div class="module-illustration" data-card-cat aria-hidden="true"></div>
           <h3 class="module-title">Dịch câu (VN → EN)</h3>
-          <p class="module-desc">Dịch câu tiếng Việt sang tiếng Anh, có gợi ý ô chữ &amp; bấm Enter.</p>
+          <p class="module-desc">Dịch câu Việt → Anh, gợi ý ô chữ, nói thử &amp; bấm Enter.</p>
           <span class="module-cta">Luyện dịch câu</span>
         </button>
       </div>
@@ -2204,9 +1688,15 @@
 
       <div id="reflexBar" class="reflex-bar">
         <div class="reflex-meta">
-          <span>AI đưa câu/tình huống — chọn câu trả lời để biết <strong>Đúng / Sai</strong>.</span>
+          <span>Chọn câu trả lời hoặc bấm <strong>Nói thử câu này</strong>.</span>
           <span id="reflexTimer" class="reflex-timer">0.0s</span>
           <span id="reflexErrorBadge" class="reflex-err-badge">Lỗi dịch: 0</span>
+          <label for="reviewFreqSelect" style="font-size:11.5px;font-weight:700;color:#9a3412;">Lặp câu cũ:</label>
+          <select id="reviewFreqSelect" class="review-freq-select" aria-label="Tần suất lặp lại câu cũ">
+            <option value="low">Ít lặp</option>
+            <option value="medium" selected>Vừa</option>
+            <option value="high">Tập trung ôn</option>
+          </select>
         </div>
         <div class="reflex-meta">
           <button id="newPromptBtn" type="button" class="btn-primary" style="padding:6px 11px;font-size:12px;">Câu hỏi mới</button>
@@ -2227,6 +1717,7 @@
 
   <script>
     const STORAGE_KEY = "kkay_english_pwa_state_v18";
+    const PROGRESS_KEY = "kkay_progress_v1";
     const PREFETCH_TARGET = 4;
     const LAZY_CAT_3D_SRC = "/static/lazy-cat-3d.png";
 
@@ -2256,6 +1747,7 @@
     const reflexBar = document.getElementById("reflexBar");
     const reflexTimerEl = document.getElementById("reflexTimer");
     const reflexErrorBadge = document.getElementById("reflexErrorBadge");
+    const reviewFreqSelect = document.getElementById("reviewFreqSelect");
     const newPromptBtn = document.getElementById("newPromptBtn");
     const finishReflexBtn = document.getElementById("finishReflexBtn");
     const topicInput = document.getElementById("topicInput");
@@ -2269,7 +1761,6 @@
     const statWrong = document.getElementById("statWrong");
     const statStreak = document.getElementById("statStreak");
 
-    /* Mèo lười nằm đọc sách: dùng trực tiếp ảnh 3D và chuyển động nhẹ trên chính ảnh, không thêm đuôi/miệng rời */
     function createLazyReadingCat(sizeClass = "size-header") {
       const wrap = document.createElement("span");
       wrap.className = `lazy-cat-widget ${sizeClass}`;
@@ -2310,9 +1801,7 @@
           base.appendChild(img);
         }
       };
-      img.onerror = () => {
-        img.remove();
-      };
+      img.onerror = () => { img.remove(); };
 
       wrap.appendChild(base);
       return wrap;
@@ -2335,16 +1824,12 @@
         const badge = slot.querySelector(".kkay-tag");
         const catEl = createLazyReadingCat("size-header");
         if (!slot.querySelector(".lazy-cat-widget")) {
-          if (badge) {
-            slot.insertBefore(catEl, badge);
-          } else {
-            slot.appendChild(catEl);
-          }
+          if (badge) slot.insertBefore(catEl, badge);
+          else slot.appendChild(catEl);
         }
       });
     }
 
-    /* Ngân hàng câu hỏi / tình huống phản xạ */
     const REFLEX_SCENARIOS = [
       {
         question: "Sorry, I didn't catch your name. Could you say it again?",
@@ -2400,7 +1885,6 @@
       }
     ];
 
-    /* Ngân hàng bài Dịch câu (Việt -> Anh) theo chủ đề */
     const TRANSLATE_BANK = {
       "Giao tiếp hàng ngày": [
         {
@@ -2490,7 +1974,6 @@
       ]
     };
 
-    /* Bộ từ vựng dự phòng theo chủ đề */
     const VOCAB_BANK = {
       "Giao tiếp hàng ngày": [
         "1. Catch up - Gặp gỡ, trò chuyện cập nhật tình hình\nVí dụ: Let's catch up over coffee this weekend.",
@@ -2518,7 +2001,6 @@
       ]
     };
 
-    /* Ngân hàng câu hỏi Điền chỗ trống chuẩn xác */
     const QUIZ_BANK = {
       "Giao tiếp hàng ngày": [
         {
@@ -2694,14 +2176,32 @@
       wrong: 0,
       streak: 0
     };
+    let progressStore = {
+      byLevel: {
+        beginner: { attempts: 0, correct: 0, wrong: 0, translationErrors: 0 },
+        intermediate: { attempts: 0, correct: 0, wrong: 0, translationErrors: 0 },
+        advanced: { attempts: 0, correct: 0, wrong: 0, translationErrors: 0 }
+      },
+      byMode: {
+        chat: { attempts: 0, correct: 0, wrong: 0 },
+        reflex: { attempts: 0, correct: 0, wrong: 0 },
+        vocab: { attempts: 0, correct: 0, wrong: 0 },
+        fill_blank: { attempts: 0, correct: 0, wrong: 0 },
+        translate_vn_en: { attempts: 0, correct: 0, wrong: 0 }
+      },
+      reviewBank: []
+    };
     let reflexSession = {
       promptCount: 0,
       translationErrors: 0,
       translatedItems: [],
-      currentScenarioIndex: -1,
-      usedScenarioIndexes: [],
+      currentScenario: null,
+      isReviewItem: false,
+      reviewReason: "",
       selectedOptionIndex: null,
-      verdict: null
+      verdict: null,
+      spokenTrial: null,
+      reviewFrequency: "medium"
     };
 
     let quizSession = {
@@ -2717,11 +2217,15 @@
       items: [],
       index: -1,
       usedKeys: [],
-      hintEnabled: true
+      hintEnabled: true,
+      spokenTrial: null
     };
 
     let reflexStartTime = null;
     let reflexIntervalId = null;
+    let isLoadingGeminiPrompt = false;
+    let trialRecognition = null;
+    let activeTrialContext = null;
 
     let activeSpeechKey = null;
     let activeSpeechButton = null;
@@ -2738,9 +2242,9 @@
       reflex: {
         bodyClass: "mode-reflex",
         title: "Luyện nói phản xạ",
-        hint: "Ẩn nghĩa tiếng Việt ban đầu — chọn đáp án xong mới hiện nghĩa",
+        hint: "Sinh câu Gemini · Ôn câu cũ · Nói thử qua Mic · Ẩn nghĩa đến khi chọn",
         placeholder: "Hoặc tự gõ/nói câu trả lời phản xạ của bạn...",
-        welcome: "Bấm 'Câu hỏi mới' để AI đưa ra một câu/tình huống, sau đó chọn câu trả lời để xem Đúng/Sai và học cách phản xạ nhé!"
+        welcome: "Bấm 'Câu hỏi mới' để AI sinh tình huống phản xạ mới hoặc lặp lại câu cũ cần ôn!"
       },
       vocab: {
         bodyClass: "mode-vocab",
@@ -2759,11 +2263,117 @@
       translate_vn_en: {
         bodyClass: "mode-translate_vn_en",
         title: "Dịch câu (VN → EN)",
-        hint: "Dịch câu tiếng Việt sang tiếng Anh · Có gợi ý ô chữ & bấm Enter để kiểm tra",
+        hint: "Sinh câu Gemini · Gợi ý ô chữ · Nói thử qua Mic · Nhấn Enter để kiểm tra",
         placeholder: "Gõ câu tiếng Anh...",
         welcome: "Đang chuẩn bị câu dịch đầu tiên..."
       }
     };
+
+    function saveProgressStore() {
+      try {
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(progressStore));
+      } catch (_) {}
+    }
+
+    function loadProgressStore() {
+      try {
+        const raw = localStorage.getItem(PROGRESS_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.byLevel && typeof parsed.byLevel === "object") {
+          ["beginner", "intermediate", "advanced"].forEach((lv) => {
+            if (parsed.byLevel[lv]) {
+              progressStore.byLevel[lv] = {
+                attempts: Number(parsed.byLevel[lv].attempts) || 0,
+                correct: Number(parsed.byLevel[lv].correct) || 0,
+                wrong: Number(parsed.byLevel[lv].wrong) || 0,
+                translationErrors: Number(parsed.byLevel[lv].translationErrors) || 0
+              };
+            }
+          });
+        }
+        if (parsed.byMode && typeof parsed.byMode === "object") {
+          Object.keys(progressStore.byMode).forEach((m) => {
+            if (parsed.byMode[m]) {
+              progressStore.byMode[m] = {
+                attempts: Number(parsed.byMode[m].attempts) || 0,
+                correct: Number(parsed.byMode[m].correct) || 0,
+                wrong: Number(parsed.byMode[m].wrong) || 0
+              };
+            }
+          });
+        }
+        if (Array.isArray(parsed.reviewBank)) {
+          progressStore.reviewBank = parsed.reviewBank.slice(-60);
+        }
+      } catch (_) {}
+    }
+
+    function recordProgressAttempt(verdict, modeOverride = null) {
+      const lv = levelSelect.value || "beginner";
+      const md = modeOverride || currentMode;
+      if (!progressStore.byLevel[lv]) {
+        progressStore.byLevel[lv] = { attempts: 0, correct: 0, wrong: 0, translationErrors: 0 };
+      }
+      if (!progressStore.byMode[md]) {
+        progressStore.byMode[md] = { attempts: 0, correct: 0, wrong: 0 };
+      }
+      progressStore.byLevel[lv].attempts += 1;
+      progressStore.byMode[md].attempts += 1;
+      if (verdict === "correct") {
+        progressStore.byLevel[lv].correct += 1;
+        progressStore.byMode[md].correct += 1;
+      } else if (verdict === "wrong") {
+        progressStore.byLevel[lv].wrong += 1;
+        progressStore.byMode[md].wrong += 1;
+      }
+      saveProgressStore();
+    }
+
+    function addToReviewBank(scenarioObj, reasonText, priorityBoost = 1) {
+      if (!scenarioObj || !scenarioObj.question) return;
+      const key = normalizeQuestionKey(scenarioObj.question);
+      const existing = progressStore.reviewBank.find((it) => it.key === key);
+      if (existing) {
+        existing.priority = (existing.priority || 1) + priorityBoost;
+        existing.reason = reasonText || existing.reason;
+        existing.lastSeen = Date.now();
+        existing.scenario = scenarioObj;
+      } else {
+        progressStore.reviewBank.push({
+          key,
+          reason: reasonText || "Cần ôn lại",
+          priority: Math.max(1, priorityBoost),
+          lastSeen: Date.now(),
+          scenario: scenarioObj
+        });
+      }
+      if (progressStore.reviewBank.length > 60) {
+        progressStore.reviewBank = progressStore.reviewBank.slice(-60);
+      }
+      saveProgressStore();
+    }
+
+    function pickReviewScenarioIfDue(freq) {
+      const bank = progressStore.reviewBank || [];
+      if (!bank.length) return null;
+
+      const chanceMap = { low: 0.15, medium: 0.35, high: 0.65 };
+      const prob = chanceMap[freq] ?? 0.35;
+      if (Math.random() > prob) return null;
+
+      const sorted = [...bank].sort((a, b) => (b.priority || 1) - (a.priority || 1));
+      const topPool = sorted.slice(0, Math.min(4, sorted.length));
+      const picked = topPool[Math.floor(Math.random() * topPool.length)];
+      if (!picked || !picked.scenario) return null;
+
+      picked.priority = Math.max(1, (picked.priority || 1) - 0.5);
+      saveProgressStore();
+      return {
+        scenario: picked.scenario,
+        reason: `Ôn phản xạ câu cũ · ${picked.reason}`
+      };
+    }
 
     function normalizeQuestionKey(text) {
       return String(text || "")
@@ -2878,14 +2488,10 @@
       }
 
       utter.onend = () => {
-        if (activeSpeechKey === resolvedKey) {
-          resetActiveSpeechUI();
-        }
+        if (activeSpeechKey === resolvedKey) resetActiveSpeechUI();
       };
       utter.onerror = () => {
-        if (activeSpeechKey === resolvedKey) {
-          resetActiveSpeechUI();
-        }
+        if (activeSpeechKey === resolvedKey) resetActiveSpeechUI();
       };
 
       window.speechSynthesis.speak(utter);
@@ -2919,46 +2525,218 @@
       }
     }
 
-    function pickNextScenarioIndex() {
-      if (reflexSession.usedScenarioIndexes.length >= REFLEX_SCENARIOS.length) {
-        reflexSession.usedScenarioIndexes = [];
-      }
-      const candidates = REFLEX_SCENARIOS
-        .map((_, idx) => idx)
-        .filter((idx) => !reflexSession.usedScenarioIndexes.includes(idx));
-      const chosen = candidates[Math.floor(Math.random() * candidates.length)] ?? 0;
-      reflexSession.usedScenarioIndexes.push(chosen);
-      return chosen;
+    function pickFallbackReflexScenario() {
+      const currentQ = reflexSession.currentScenario ? reflexSession.currentScenario.question : "";
+      const candidates = REFLEX_SCENARIOS.filter((s) => s.question !== currentQ);
+      const pool = candidates.length > 0 ? candidates : REFLEX_SCENARIOS;
+      return { ...pool[Math.floor(Math.random() * pool.length)] };
     }
 
-    function triggerReflexPrompt() {
-      stopSpeaking();
-      const idx = pickNextScenarioIndex();
-      reflexSession.currentScenarioIndex = idx;
-      reflexSession.selectedOptionIndex = null;
-      reflexSession.verdict = null;
-      reflexSession.promptCount += 1;
+    async function generateReflexScenarioWithGemini() {
+      const topic = (topicInput.value || "Giao tiếp hàng ngày").trim();
+      const level = levelSelect.value || "beginner";
 
-      const scenario = REFLEX_SCENARIOS[idx];
-      saveState();
-      renderReflexDrill();
-      toggleSpeak({
-        text: scenario.question,
-        lang: voiceLangSelect.value || "en-US",
-        speechKey: `reflex-q-${reflexSession.promptCount}-${idx}`
-      });
-      startReflexTimer();
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mode: "reflex",
+            topic,
+            level,
+            history: [],
+            message: `Tạo 1 tình huống luyện nói phản xạ tiếng Anh ngắn gọn cho chủ đề "${topic}", trình độ "${level}". Trả về ĐÚNG 1 khối JSON (không dùng markdown code block) theo mẫu:
+{"question":"...","viHint":"...","bestReply":"...","options":[{"en":"...","vi":"...","isCorrect":true,"reason":"..."},{"en":"...","vi":"...","isCorrect":false,"reason":"..."},{"en":"...","vi":"...","isCorrect":false,"reason":"..."},{"en":"...","vi":"...","isCorrect":false,"reason":"..."}]}`
+          })
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        const raw = (data && data.reply) ? String(data.reply).trim() : "";
+        const jsonMatch = raw.match(/\{[\s\S]*\}/);
+        if (!jsonMatch) return null;
+
+        const parsed = JSON.parse(jsonMatch[0]);
+        if (
+          parsed &&
+          typeof parsed.question === "string" &&
+          parsed.question.trim() &&
+          Array.isArray(parsed.options) &&
+          parsed.options.length >= 4
+        ) {
+          const cleanOptions = parsed.options.slice(0, 6).map((op) => ({
+            en: String(op.en || "").trim(),
+            vi: String(op.vi || "").trim(),
+            isCorrect: Boolean(op.isCorrect),
+            reason: String(op.reason || "Phản xạ theo tình huống.").trim()
+          })).filter((op) => op.en);
+
+          if (cleanOptions.length >= 4) {
+            if (!cleanOptions.some((o) => o.isCorrect)) {
+              cleanOptions[0].isCorrect = true;
+            }
+            return {
+              question: parsed.question.trim(),
+              viHint: String(parsed.viHint || "Nghe tình huống và chọn cách phản xạ tự nhiên.").trim(),
+              bestReply: String(parsed.bestReply || cleanOptions.find((o) => o.isCorrect).en).trim(),
+              options: cleanOptions
+            };
+          }
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    async function triggerReflexPrompt(forceNew = true) {
+      if (isLoadingGeminiPrompt) return;
+      stopSpeaking();
+      isLoadingGeminiPrompt = true;
+      newPromptBtn.disabled = true;
+
+      try {
+        const freq = reviewFreqSelect ? reviewFreqSelect.value : "medium";
+        reflexSession.reviewFrequency = freq;
+
+        let chosenScenario = null;
+        let isReview = false;
+        let revReason = "";
+
+        if (forceNew) {
+          const dueReview = pickReviewScenarioIfDue(freq);
+          if (dueReview) {
+            chosenScenario = dueReview.scenario;
+            isReview = true;
+            revReason = dueReview.reason;
+          } else {
+            const aiScenario = await generateReflexScenarioWithGemini();
+            chosenScenario = aiScenario || pickFallbackReflexScenario();
+          }
+        } else {
+          chosenScenario = reflexSession.currentScenario || pickFallbackReflexScenario();
+        }
+
+        reflexSession.currentScenario = chosenScenario;
+        reflexSession.isReviewItem = isReview;
+        reflexSession.reviewReason = revReason;
+        reflexSession.selectedOptionIndex = null;
+        reflexSession.verdict = null;
+        reflexSession.spokenTrial = null;
+        reflexSession.promptCount += 1;
+
+        saveState();
+        renderReflexDrill();
+        toggleSpeak({
+          text: chosenScenario.question,
+          lang: voiceLangSelect.value || "en-US",
+          speechKey: `reflex-q-${reflexSession.promptCount}`
+        });
+        startReflexTimer();
+      } finally {
+        isLoadingGeminiPrompt = false;
+        newPromptBtn.disabled = false;
+      }
+    }
+
+    async function evaluateSpokenAttemptWithGemini({ spokenText, targetText, contextLabel }) {
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mode: "chat",
+            topic: contextLabel || "Luyện nói phản xạ",
+            level: levelSelect.value || "beginner",
+            history: [],
+            message: `Người học vừa nói thử qua micro: "${spokenText}". Câu mục tiêu/gợi ý: "${targetText}". Hãy nhận xét ngắn gọn (2-3 câu tiếng Việt) về độ sát nghĩa, sự tự nhiên và cách sửa/phát âm tốt hơn.`
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.reply) return String(data.reply).trim();
+        }
+      } catch (_) {}
+      return `Bạn vừa nói: "${spokenText}". Câu mục tiêu: "${targetText}". Hãy thử đọc to, rõ từng âm và giữ nhịp tự nhiên nhé.`;
+    }
+
+    function startTrialSpeaking(modeContext) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) return;
+
+      stopSpeaking();
+      activeTrialContext = modeContext;
+
+      if (trialRecognition) {
+        try { trialRecognition.abort(); } catch (_) {}
+      }
+
+      const rec = new SpeechRec();
+      rec.lang = voiceLangSelect.value || "en-US";
+      rec.interimResults = false;
+      rec.maxAlternatives = 3;
+
+      rec.onstart = () => {
+        micBtn.classList.add("active");
+        micBtn.textContent = "Đang nghe...";
+      };
+
+      rec.onend = () => {
+        micBtn.classList.remove("active");
+        micBtn.textContent = "Mic";
+      };
+
+      rec.onresult = async (ev) => {
+        const raw = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+        const spoken = normalizeSpokenTranscript(raw);
+        if (!spoken) return;
+
+        if (activeTrialContext === "reflex" && reflexSession.currentScenario) {
+          const target = reflexSession.currentScenario.bestReply || reflexSession.currentScenario.question;
+          reflexSession.spokenTrial = {
+            transcript: spoken,
+            feedback: "Đang nhờ AI nhận xét câu nói thử của bạn..."
+          };
+          renderReflexDrill();
+          const fb = await evaluateSpokenAttemptWithGemini({
+            spokenText: spoken,
+            targetText: target,
+            contextLabel: "Nói thử phản xạ"
+          });
+          reflexSession.spokenTrial = { transcript: spoken, feedback: fb };
+          saveState();
+          renderReflexDrill();
+        } else if (activeTrialContext === "translate_vn_en" && translateSession.items[translateSession.index]) {
+          const cur = translateSession.items[translateSession.index];
+          cur.spokenTrial = {
+            transcript: spoken,
+            feedback: "Đang nhờ AI nhận xét bản nói thử của bạn..."
+          };
+          renderTranslateCard();
+          const fb = await evaluateSpokenAttemptWithGemini({
+            spokenText: spoken,
+            targetText: cur.en,
+            contextLabel: "Nói thử dịch câu"
+          });
+          cur.spokenTrial = { transcript: spoken, feedback: fb };
+          saveState();
+          renderTranslateCard();
+        }
+      };
+
+      trialRecognition = rec;
+      try {
+        rec.start();
+      } catch (_) {}
     }
 
     function renderReflexDrill() {
       chatBox.innerHTML = "";
 
-      if (reflexSession.currentScenarioIndex < 0) {
-        triggerReflexPrompt();
+      if (!reflexSession.currentScenario) {
+        triggerReflexPrompt(true);
         return;
       }
 
-      const scenario = REFLEX_SCENARIOS[reflexSession.currentScenarioIndex] || REFLEX_SCENARIOS[0];
+      const scenario = reflexSession.currentScenario;
+      const elapsedSec = reflexStartTime ? ((Date.now() - reflexStartTime) / 1000) : 0;
       const answeredIdx = reflexSession.selectedOptionIndex;
       const hasAnswered = typeof answeredIdx === "number" && answeredIdx >= 0;
       const pickedOpt = hasAnswered ? scenario.options[answeredIdx] : null;
@@ -2974,9 +2752,23 @@
       const topBar = document.createElement("div");
       topBar.className = "reflex-drill-top";
 
+      const badgeGroup = document.createElement("div");
+      badgeGroup.style.display = "inline-flex";
+      badgeGroup.style.alignItems = "center";
+      badgeGroup.style.gap = "8px";
+      badgeGroup.style.flexWrap = "wrap";
+
       const badge = document.createElement("span");
       badge.className = "quiz-badge";
       badge.textContent = `Tình huống phản xạ #${reflexSession.promptCount}`;
+      badgeGroup.appendChild(badge);
+
+      if (reflexSession.isReviewItem) {
+        const revPill = document.createElement("span");
+        revPill.className = "review-badge";
+        revPill.textContent = reflexSession.reviewReason || "Ôn phản xạ câu cũ";
+        badgeGroup.appendChild(revPill);
+      }
 
       const listenQBtn = document.createElement("button");
       listenQBtn.type = "button";
@@ -2992,7 +2784,7 @@
         });
       });
 
-      topBar.appendChild(badge);
+      topBar.appendChild(badgeGroup);
       topBar.appendChild(listenQBtn);
       card.appendChild(topBar);
 
@@ -3018,7 +2810,6 @@
         const enSpan = document.createElement("span");
         enSpan.className = "reflex-opt-en";
         enSpan.textContent = `${idx + 1}. ${opt.en}`;
-
         topRow.appendChild(enSpan);
 
         if (hasAnswered) {
@@ -3063,11 +2854,19 @@
 
         btn.addEventListener("click", () => {
           if (hasAnswered) return;
+          const responseSec = reflexStartTime ? (Date.now() - reflexStartTime) / 1000 : elapsedSec;
           stopReflexTimer();
           reflexStartTime = null;
           reflexSession.selectedOptionIndex = idx;
           reflexSession.verdict = opt.isCorrect ? "correct" : "wrong";
           recordVerdict(opt.isCorrect ? "correct" : "wrong");
+
+          if (!opt.isCorrect) {
+            addToReviewBank(scenario, `Chọn chưa đúng (${responseSec.toFixed(1)}s)`, 2);
+          } else if (responseSec > 6.5) {
+            addToReviewBank(scenario, `Phản xạ chậm (${responseSec.toFixed(1)}s)`, 1);
+          }
+
           saveState();
           renderReflexDrill();
           toggleSpeak({
@@ -3081,6 +2880,13 @@
       });
 
       card.appendChild(grid);
+
+      if (reflexSession.spokenTrial) {
+        const trialEl = document.createElement("div");
+        trialEl.className = "speak-trial-box";
+        trialEl.innerHTML = `<strong>Bạn vừa nói thử:</strong> "${escapeHtml(reflexSession.spokenTrial.transcript)}"<div style="margin-top:4px;">${escapeHtml(reflexSession.spokenTrial.feedback)}</div>`;
+        card.appendChild(trialEl);
+      }
 
       if (hasAnswered && pickedOpt) {
         const banner = document.createElement("div");
@@ -3105,6 +2911,14 @@
       const leftGroup = document.createElement("div");
       leftGroup.className = "left-action-group";
 
+      const trySpeakBtn = document.createElement("button");
+      trySpeakBtn.type = "button";
+      trySpeakBtn.className = "mic";
+      trySpeakBtn.style.padding = "6px 12px";
+      trySpeakBtn.style.fontSize = "12px";
+      trySpeakBtn.textContent = "Nói thử câu này";
+      trySpeakBtn.addEventListener("click", () => startTrialSpeaking("reflex"));
+
       const speakBestBtn = document.createElement("button");
       speakBestBtn.type = "button";
       speakBestBtn.className = "speak-btn";
@@ -3128,6 +2942,7 @@
       trBtn.textContent = alreadySaved ? "Đã dịch (+1 lỗi)" : "Dịch câu hỏi (+1 lỗi)";
       trBtn.addEventListener("click", () => translateForReflex(scenario.question, card, trBtn));
 
+      leftGroup.appendChild(trySpeakBtn);
       leftGroup.appendChild(speakBestBtn);
       leftGroup.appendChild(trBtn);
 
@@ -3135,7 +2950,7 @@
       nextBtn.type = "button";
       nextBtn.className = "arrow-next-btn";
       nextBtn.textContent = "Câu tiếp theo →";
-      nextBtn.addEventListener("click", triggerReflexPrompt);
+      nextBtn.addEventListener("click", () => triggerReflexPrompt(true));
 
       actionsRow.appendChild(leftGroup);
       actionsRow.appendChild(nextBtn);
@@ -3145,8 +2960,8 @@
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
-    /* Logic bài học mới: Dịch câu (Việt -> Anh) */
-    function pullNextTranslateItem(topicStr) {
+    /* Dịch câu (Việt -> Anh) + Sinh câu Gemini */
+    function pullFallbackTranslateItem(topicStr) {
       const topicList = TRANSLATE_BANK[topicStr] || [];
       const allList = Object.values(TRANSLATE_BANK).flat();
 
@@ -3170,12 +2985,57 @@
         accepted: chosen.accepted || [chosen.en.toLowerCase()],
         note: chosen.note || "",
         userAnswer: "",
-        verdict: null
+        verdict: null,
+        spokenTrial: null
       };
     }
 
-    function goNextTranslateItem() {
+    async function generateTranslateItemWithGemini(topicStr) {
+      const level = levelSelect.value || "beginner";
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mode: "translate_vn_en",
+            topic: topicStr,
+            level,
+            history: [],
+            message: `Tạo 1 câu dịch từ tiếng Việt sang tiếng Anh cho chủ đề "${topicStr}", trình độ "${level}", không trùng các câu đã dùng: ${translateSession.usedKeys.slice(-8).join(" | ")}. Trả về ĐÚNG 1 khối JSON (không dùng markdown code block):
+{"vn":"...","en":"...","accepted":["..."],"note":"..."}`
+          })
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        const raw = (data && data.reply) ? String(data.reply).trim() : "";
+        const match = raw.match(/\{[\s\S]*\}/);
+        if (!match) return null;
+        const parsed = JSON.parse(match[0]);
+        if (parsed && typeof parsed.vn === "string" && typeof parsed.en === "string" && parsed.vn.trim() && parsed.en.trim()) {
+          const k = parsed.vn.trim().toLowerCase();
+          if (translateSession.usedKeys.includes(k)) return null;
+          translateSession.usedKeys.push(k);
+          const acc = Array.isArray(parsed.accepted) && parsed.accepted.length > 0
+            ? parsed.accepted.map((x) => String(x).toLowerCase())
+            : [parsed.en.trim().toLowerCase()];
+          return {
+            vn: parsed.vn.trim(),
+            en: parsed.en.trim(),
+            accepted: acc,
+            note: String(parsed.note || "").trim(),
+            userAnswer: "",
+            verdict: null,
+            spokenTrial: null
+          };
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    async function goNextTranslateItem() {
+      if (isLoadingGeminiPrompt) return;
       stopSpeaking();
+
       if (translateSession.index >= 0 && translateSession.index < translateSession.items.length - 1) {
         translateSession.index += 1;
         saveState();
@@ -3183,12 +3043,20 @@
         return;
       }
 
-      const topic = (topicInput.value || "Giao tiếp hàng ngày").trim();
-      const item = pullNextTranslateItem(topic);
-      translateSession.items.push(item);
-      translateSession.index = translateSession.items.length - 1;
-      saveState();
-      renderTranslateCard();
+      isLoadingGeminiPrompt = true;
+      generateBtn.disabled = true;
+      try {
+        const topic = (topicInput.value || "Giao tiếp hàng ngày").trim();
+        const aiItem = await generateTranslateItemWithGemini(topic);
+        const item = aiItem || pullFallbackTranslateItem(topic);
+        translateSession.items.push(item);
+        translateSession.index = translateSession.items.length - 1;
+        saveState();
+        renderTranslateCard();
+      } finally {
+        isLoadingGeminiPrompt = false;
+        generateBtn.disabled = false;
+      }
     }
 
     function goPrevTranslateItem() {
@@ -3218,8 +3086,7 @@
           const tile = document.createElement("span");
           tile.className = "letter-tile";
           if (/[a-zA-Z]/.test(ch)) {
-            tile.textContent = cIdx === 0 ? ch.toUpperCase() : `${chars.length}`;
-            if (cIdx > 0) tile.textContent = "";
+            tile.textContent = cIdx === 0 ? ch.toUpperCase() : "";
           } else {
             tile.textContent = ch;
           }
@@ -3340,6 +3207,14 @@
       checkBtn.textContent = "Kiểm tra (Enter)";
       checkBtn.disabled = hasChecked;
 
+      const speakTrialBtn = document.createElement("button");
+      speakTrialBtn.type = "button";
+      speakTrialBtn.className = "mic";
+      speakTrialBtn.style.padding = "10px 14px";
+      speakTrialBtn.style.fontSize = "12.5px";
+      speakTrialBtn.textContent = "Nói thử câu này";
+      speakTrialBtn.addEventListener("click", () => startTrialSpeaking("translate_vn_en"));
+
       const speakAnsBtn = document.createElement("button");
       speakAnsBtn.type = "button";
       speakAnsBtn.className = "speak-btn";
@@ -3380,8 +3255,16 @@
       });
 
       submitRow.appendChild(checkBtn);
+      submitRow.appendChild(speakTrialBtn);
       submitRow.appendChild(speakAnsBtn);
       card.appendChild(submitRow);
+
+      if (item.spokenTrial) {
+        const trialBox = document.createElement("div");
+        trialBox.className = "speak-trial-box";
+        trialBox.innerHTML = `<strong>Bạn vừa nói thử:</strong> "${escapeHtml(item.spokenTrial.transcript)}"<div style="margin-top:4px;">${escapeHtml(item.spokenTrial.feedback)}</div>`;
+        card.appendChild(trialBox);
+      }
 
       if (hasChecked) {
         const banner = document.createElement("div");
@@ -3540,6 +3423,14 @@
 
       if (!alreadyCounted) {
         reflexSession.translationErrors += 1;
+        const lv = levelSelect.value || "beginner";
+        if (progressStore.byLevel[lv]) {
+          progressStore.byLevel[lv].translationErrors = (progressStore.byLevel[lv].translationErrors || 0) + 1;
+          saveProgressStore();
+        }
+        if (reflexSession.currentScenario) {
+          addToReviewBank(reflexSession.currentScenario, "Đã bấm dịch câu hỏi", 1.5);
+        }
         updateReflexErrorBadge();
         btnEl.classList.add("counted");
         btnEl.textContent = "Đã dịch (+1 lỗi)";
@@ -3691,9 +3582,11 @@
           }
         }));
       } catch (_) {}
+      saveProgressStore();
     }
 
     function loadState() {
+      loadProgressStore();
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
@@ -3730,14 +3623,24 @@
           };
         }
         if (parsed.reflexSession && typeof parsed.reflexSession === "object") {
+          const rf = parsed.reflexSession;
+          const freq = ["low", "medium", "high"].includes(rf.reviewFrequency) ? rf.reviewFrequency : "medium";
+          if (reviewFreqSelect) reviewFreqSelect.value = freq;
           reflexSession = {
-            promptCount: Number(parsed.reflexSession.promptCount) || 0,
-            translationErrors: Number(parsed.reflexSession.translationErrors) || 0,
-            translatedItems: Array.isArray(parsed.reflexSession.translatedItems) ? parsed.reflexSession.translatedItems : [],
-            currentScenarioIndex: typeof parsed.reflexSession.currentScenarioIndex === "number" ? parsed.reflexSession.currentScenarioIndex : -1,
-            usedScenarioIndexes: Array.isArray(parsed.reflexSession.usedScenarioIndexes) ? parsed.reflexSession.usedScenarioIndexes : [],
-            selectedOptionIndex: typeof parsed.reflexSession.selectedOptionIndex === "number" ? parsed.reflexSession.selectedOptionIndex : null,
-            verdict: parsed.reflexSession.verdict || null
+            promptCount: Number(rf.promptCount) || 0,
+            translationErrors: Number(rf.translationErrors) || 0,
+            translatedItems: Array.isArray(rf.translatedItems) ? rf.translatedItems : [],
+            currentScenario: rf.currentScenario && typeof rf.currentScenario === "object"
+              ? rf.currentScenario
+              : (typeof rf.currentScenarioIndex === "number" && rf.currentScenarioIndex >= 0
+                ? REFLEX_SCENARIOS[rf.currentScenarioIndex] || null
+                : null),
+            isReviewItem: Boolean(rf.isReviewItem),
+            reviewReason: String(rf.reviewReason || ""),
+            selectedOptionIndex: typeof rf.selectedOptionIndex === "number" ? rf.selectedOptionIndex : null,
+            verdict: rf.verdict || null,
+            spokenTrial: rf.spokenTrial && typeof rf.spokenTrial === "object" ? rf.spokenTrial : null,
+            reviewFrequency: freq
           };
         }
         if (parsed.quizSession && typeof parsed.quizSession === "object") {
@@ -3754,7 +3657,8 @@
             items: Array.isArray(parsed.translateSession.items) ? parsed.translateSession.items : [],
             index: typeof parsed.translateSession.index === "number" ? parsed.translateSession.index : -1,
             usedKeys: Array.isArray(parsed.translateSession.usedKeys) ? parsed.translateSession.usedKeys : [],
-            hintEnabled: typeof parsed.translateSession.hintEnabled === "boolean" ? parsed.translateSession.hintEnabled : true
+            hintEnabled: typeof parsed.translateSession.hintEnabled === "boolean" ? parsed.translateSession.hintEnabled : true,
+            spokenTrial: parsed.translateSession.spokenTrial && typeof parsed.translateSession.spokenTrial === "object" ? parsed.translateSession.spokenTrial : null
           };
         }
       } catch (_) {}
@@ -3767,7 +3671,7 @@
       updateReflexErrorBadge();
     }
 
-    function recordVerdict(verdict) {
+    function recordVerdict(verdict, modeOverride = null) {
       if (verdict === "correct") {
         stats.correct += 1;
         stats.streak += 1;
@@ -3775,6 +3679,7 @@
         stats.wrong += 1;
         stats.streak = 0;
       }
+      recordProgressAttempt(verdict, modeOverride);
       updateStatsUI();
       saveState();
     }
@@ -3782,9 +3687,7 @@
     function parseResultTag(rawReply) {
       const text = rawReply || "";
       const match = text.match(/^\s*\[RESULT:\s*(CORRECT|WRONG)\]\s*\r?\n?/i);
-      if (!match) {
-        return { verdict: null, cleanReply: text };
-      }
+      if (!match) return { verdict: null, cleanReply: text };
       const verdict = match[1].toUpperCase() === "CORRECT" ? "correct" : "wrong";
       const cleanReply = text.slice(match[0].length).trim();
       return { verdict, cleanReply };
@@ -3847,9 +3750,7 @@
           if (hasVietnamese.test(part)) break;
           englishParts.push(part.trim());
         }
-        if (englishParts.length > 0) {
-          s = englishParts.join(" ");
-        }
+        if (englishParts.length > 0) s = englishParts.join(" ");
       }
       return s.replace(/\s+/g, " ").trim();
     }
@@ -3886,11 +3787,7 @@
           const key = match[1].toUpperCase();
           if (seenKeys.has(key)) break;
           seenKeys.add(key);
-          choices.push({
-            key,
-            value: match[2].trim(),
-            label: `${key}. ${match[2].trim()}`
-          });
+          choices.push({ key, value: match[2].trim(), label: `${key}. ${match[2].trim()}` });
         } else if (choices.length > 0 && /_{2,}/.test(line)) {
           break;
         }
@@ -3909,9 +3806,7 @@
           foundChoice = true;
           continue;
         }
-        if (foundChoice && /_{2,}/.test(line)) {
-          break;
-        }
+        if (foundChoice && /_{2,}/.test(line)) break;
         if (/^(câu tiếp theo|câu hỏi mới)\s*:?$/i.test(line)) break;
         if (/^đáp án đúng là\b/i.test(line)) continue;
         if (/^câu hoàn chỉnh\s*:/i.test(line)) continue;
@@ -3924,9 +3819,7 @@
         if (!l && (compact.length === 0 || compact[compact.length - 1] === "")) continue;
         compact.push(l);
       }
-      while (compact.length > 0 && compact[compact.length - 1] === "") {
-        compact.pop();
-      }
+      while (compact.length > 0 && compact[compact.length - 1] === "") compact.pop();
 
       return compact.join("\n").trim();
     }
@@ -3958,9 +3851,7 @@
     function markQuizKeyUsed(questionText) {
       const key = normalizeQuestionKey(questionText);
       if (!key) return;
-      if (!quizSession.usedKeys.includes(key)) {
-        quizSession.usedKeys.push(key);
-      }
+      if (!quizSession.usedKeys.includes(key)) quizSession.usedKeys.push(key);
     }
 
     function pullNonDuplicateQuizItem(topicStr) {
@@ -4053,9 +3944,7 @@
     function extractCurrentQuestionSpeech(displayQuestionText) {
       const lines = (displayQuestionText || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
       const blankLine = lines.find((l) => /_{2,}/.test(l));
-      if (blankLine) {
-        return blankLine.replace(/_{2,}/g, "blank").trim();
-      }
+      if (blankLine) return blankLine.replace(/_{2,}/g, "blank").trim();
       const englishLine = [...lines].reverse().find((l) => /^[A-Za-z0-9\s',.?!-]+$/.test(l) && /[a-zA-Z]{2,}/.test(l));
       return (englishLine || displayQuestionText || "").trim();
     }
@@ -4176,9 +4065,7 @@
         btn.addEventListener("click", () => {
           if (btn.disabled || item.verdict) return;
           btn.classList.add("anim-tap");
-          choiceWrap.querySelectorAll(".choice-btn").forEach((b) => {
-            b.disabled = true;
-          });
+          choiceWrap.querySelectorAll(".choice-btn").forEach((b) => { b.disabled = true; });
           sendMessage(opt.label, {
             showUserBubble: false,
             autoSpeak: false,
@@ -4388,7 +4275,11 @@
       chatBox.innerHTML = "";
 
       if (currentMode === "reflex") {
-        renderReflexDrill();
+        if (!reflexSession.currentScenario) {
+          triggerReflexPrompt(true);
+        } else {
+          renderReflexDrill();
+        }
         return;
       }
 
@@ -4605,13 +4496,9 @@
       catLayer.appendChild(catEl);
 
       const allCats = catLayer.querySelectorAll(".random-cat");
-      if (allCats.length > 6) {
-        allCats[0].remove();
-      }
+      if (allCats.length > 6) allCats[0].remove();
 
-      setTimeout(() => {
-        catEl.remove();
-      }, parseFloat(dur) * 1000);
+      setTimeout(() => catEl.remove(), parseFloat(dur) * 1000);
     }
 
     startLearningBtn.addEventListener("click", () => {
@@ -4651,7 +4538,14 @@
       });
     });
 
-    newPromptBtn.addEventListener("click", triggerReflexPrompt);
+    if (reviewFreqSelect) {
+      reviewFreqSelect.addEventListener("change", () => {
+        reflexSession.reviewFrequency = reviewFreqSelect.value;
+        saveState();
+      });
+    }
+
+    newPromptBtn.addEventListener("click", () => triggerReflexPrompt(true));
     finishReflexBtn.addEventListener("click", finishReflexSession);
 
     welcomeVoiceSelect.addEventListener("change", () => syncVoiceSelects("welcome"));
@@ -4732,7 +4626,8 @@
           items: [],
           index: -1,
           usedKeys: [],
-          hintEnabled: translateSession.hintEnabled
+          hintEnabled: translateSession.hintEnabled,
+          spokenTrial: null
         };
       }
       if (currentMode === "fill_blank") {
@@ -4743,10 +4638,13 @@
           promptCount: 0,
           translationErrors: 0,
           translatedItems: [],
-          currentScenarioIndex: -1,
-          usedScenarioIndexes: [],
+          currentScenario: null,
+          isReviewItem: false,
+          reviewReason: "",
           selectedOptionIndex: null,
-          verdict: null
+          verdict: null,
+          spokenTrial: null,
+          reviewFrequency: reviewFreqSelect ? reviewFreqSelect.value : "medium"
         };
       }
       renderModeWelcome();
