@@ -114,6 +114,22 @@
         linear-gradient(165deg, #faf8ff 0%, #f5f3ff 55%, #ede9fe 100%);
     }
 
+    body.mode-translate_vn_en {
+      --bg-page: #eff6ff;
+      --mode-accent: #0284c7;
+      --mode-accent-hover: #0369a1;
+      --mode-soft: #f0f9ff;
+      --mode-border: #bae6fd;
+      --mode-glow: rgba(2, 132, 199, 0.18);
+      --mode-surface: #f4faff;
+      --mode-dot: rgba(2, 132, 199, 0.15);
+      --user-bg: linear-gradient(135deg, #0369a1 0%, #0284c7 55%, #0ea5e9 100%);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(2, 132, 199, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 88% 16%, rgba(56, 189, 248, 0.14) 0%, transparent 40%),
+        linear-gradient(165deg, #f8fcff 0%, #eff6ff 55%, #e0f2fe 100%);
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -155,23 +171,12 @@
       100% { transform: scale(1); }
     }
 
-    @keyframes tailWag {
+    @keyframes catTailWag {
       0%, 100% {
-        transform: rotate(-10deg) translateY(0);
+        transform: rotate(-1.5deg) skewX(0deg) scale(1);
       }
       50% {
-        transform: rotate(14deg) translateY(-2px);
-      }
-    }
-
-    @keyframes mouthReadBlink {
-      0%, 100% {
-        transform: scaleY(0.25);
-        opacity: 0.72;
-      }
-      50% {
-        transform: scaleY(1.15);
-        opacity: 1;
+        transform: rotate(2deg) skewX(-1.5deg) scale(1.015);
       }
     }
 
@@ -180,7 +185,7 @@
         transform: translateY(0) scale(1);
       }
       50% {
-        transform: translateY(-2px) scale(1.015);
+        transform: translateY(-2px) scale(1.012);
       }
     }
 
@@ -210,8 +215,8 @@
     }
 
     .lazy-cat-widget.size-hero {
-      width: 168px;
-      height: 124px;
+      width: 172px;
+      height: 128px;
     }
 
     .lazy-cat-base {
@@ -227,6 +232,8 @@
       height: 100%;
       object-fit: contain;
       border-radius: 12px;
+      transform-origin: 65% 75%;
+      animation: catTailWag 2.4s ease-in-out infinite;
       filter: drop-shadow(0 5px 10px rgba(15, 23, 42, 0.12));
     }
 
@@ -236,28 +243,6 @@
       display: block;
       overflow: visible;
       filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.1));
-    }
-
-    .lazy-cat-tail {
-      position: absolute;
-      right: 1px;
-      bottom: 7px;
-      width: 28%;
-      height: 34%;
-      transform-origin: 15% 80%;
-      animation: tailWag 1.35s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    .lazy-cat-mouth {
-      position: absolute;
-      left: 34%;
-      bottom: 33%;
-      width: 10%;
-      height: 8%;
-      transform-origin: center center;
-      animation: mouthReadBlink 0.42s ease-in-out infinite;
-      pointer-events: none;
     }
 
     .anim-enter {
@@ -280,7 +265,7 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 900px;
+      max-width: 920px;
       min-width: 0;
       height: calc(100dvh - 32px);
       min-height: 560px;
@@ -555,7 +540,7 @@
 
     .picker-main {
       flex: 1;
-      max-width: 1080px;
+      max-width: 1120px;
       width: 100%;
       min-width: 0;
       margin: 0 auto;
@@ -593,8 +578,8 @@
       max-width: 100%;
       min-width: 0;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
     }
 
     .module-card {
@@ -605,7 +590,7 @@
       background: #ffffff;
       border: 2px solid var(--border);
       border-radius: 18px;
-      padding: 15px 12px;
+      padding: 14px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -629,10 +614,11 @@
     .module-card.card-reflex:hover { border-color: #ea580c; background: #fffaf5; }
     .module-card.card-vocab:hover { border-color: #0d9488; background: #f4fdf9; }
     .module-card.card-quiz:hover { border-color: #7c3aed; background: #faf7ff; }
+    .module-card.card-translate:hover { border-color: #0284c7; background: #f0f9ff; }
 
     .module-illustration {
-      width: 82px;
-      height: 64px;
+      width: 78px;
+      height: 60px;
       border-radius: 16px;
       display: flex;
       align-items: center;
@@ -650,11 +636,12 @@
     .card-reflex .module-illustration { background: #fff7ed; border: 1.5px solid #fed7aa; }
     .card-vocab .module-illustration { background: #f0fdfa; border: 1.5px solid #99f6e4; }
     .card-quiz .module-illustration { background: #f5f3ff; border: 1.5px solid #ddd6fe; }
+    .card-translate .module-illustration { background: #f0f9ff; border: 1.5px solid #bae6fd; }
 
     .module-title {
       width: 100%;
       margin: 0;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--text);
       line-height: 1.25;
@@ -664,7 +651,7 @@
     .module-desc {
       width: 100%;
       margin: 0;
-      font-size: 12px;
+      font-size: 11.5px;
       line-height: 1.38;
       color: var(--muted);
       flex: 1;
@@ -675,7 +662,7 @@
       width: 100%;
       padding: 8px 8px;
       border-radius: 10px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #ffffff;
       overflow: hidden;
@@ -686,6 +673,7 @@
     .card-reflex .module-cta { background: #ea580c; }
     .card-vocab .module-cta { background: #0d9488; }
     .card-quiz .module-cta { background: #7c3aed; }
+    .card-translate .module-cta { background: #0284c7; }
 
     .app-header {
       padding: 14px 18px;
@@ -815,7 +803,7 @@
 
     .mode-tabs {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 5px;
       background: var(--surface-muted);
       padding: 4px;
@@ -825,9 +813,9 @@
     .mode-tab {
       background: transparent;
       color: var(--muted);
-      padding: 8px 8px;
+      padding: 8px 6px;
       border-radius: 8px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       min-width: 0;
       overflow: hidden;
@@ -1272,7 +1260,6 @@
       line-height: 1.45;
     }
 
-    /* Ẩn tiếng Việt của câu hỏi và các câu trả lời ban đầu, chỉ hiện sau khi đã chọn đáp án */
     .reflex-vi-text {
       display: none;
       font-size: 12.5px;
@@ -1389,6 +1376,143 @@
       flex-shrink: 0;
     }
 
+    .translate-card {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      border: 1.5px solid var(--mode-border);
+      box-shadow: var(--shadow-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: cardEnter 0.24s var(--ease-spring) both;
+    }
+
+    .translate-card.answered-correct {
+      border-color: var(--correct-border);
+      background: #f6fef9;
+    }
+
+    .translate-card.answered-wrong {
+      border-color: var(--wrong-border);
+      background: #fff8f8;
+    }
+
+    .translate-prompt-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--mode-soft);
+      border: 1px solid var(--mode-border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .translate-prompt-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mode-accent-hover);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .translate-vn-sentence {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .translate-input-box {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #93c5fd;
+      background: #ffffff;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .translate-input-box:focus {
+      border-color: var(--mode-accent);
+      box-shadow: 0 0 0 3px var(--mode-glow);
+    }
+
+    .letter-hint-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .word-slot-group {
+      display: inline-flex;
+      gap: 3px;
+      align-items: center;
+    }
+
+    .letter-tile {
+      min-width: 20px;
+      height: 24px;
+      padding: 0 4px;
+      border-bottom: 2px solid #0284c7;
+      background: #ffffff;
+      border-radius: 4px 4px 0 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0369a1;
+    }
+
+    .translate-submit-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-check-enter {
+      flex: 1;
+      min-width: 180px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      background: var(--mode-accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px var(--mode-glow);
+    }
+
+    .btn-check-enter:hover:not(:disabled) {
+      background: var(--mode-accent-hover);
+    }
+
+    .hint-toggle-btn {
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 999px;
+      background: #fefce8;
+      color: #854d0e;
+      border: 1px solid #fde047;
+    }
+
+    .hint-toggle-btn.active {
+      background: #fef08a;
+      border-color: #eab308;
+      color: #713f12;
+    }
+
     .quiz-stage {
       width: 100%;
       max-width: 100%;
@@ -1476,7 +1600,8 @@
     }
 
     .quiz-stage .sub-card,
-    .reflex-drill-card .sub-card {
+    .reflex-drill-card .sub-card,
+    .translate-card .sub-card {
       margin-top: 0;
     }
 
@@ -1756,9 +1881,9 @@
       outline: none;
     }
 
-    @media (max-width: 980px) {
+    @media (max-width: 1024px) {
       .module-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
@@ -1775,8 +1900,8 @@
       }
 
       .lazy-cat-widget.size-hero {
-        width: 136px;
-        height: 102px;
+        width: 138px;
+        height: 104px;
       }
 
       .screen-topbar {
@@ -1919,13 +2044,13 @@
         <div id="welcomeCatHero" aria-hidden="true"></div>
 
         <div class="pill-row">
-          <span class="cute-pill pill-3">Điền chỗ trống không trùng</span>
+          <span class="cute-pill pill-3">Dịch câu Việt -> Anh</span>
           <span class="cute-pill pill-4">Nghe 0.8x &amp; 1.0x</span>
         </div>
       </div>
 
       <div class="welcome-copy">
-        <h1>Học nói, phản xạ và từ vựng tiếng Anh cùng mèo lười kkay!</h1>
+        <h1>Học nói, phản xạ và dịch câu tiếng Anh cùng mèo lười kkay!</h1>
         <div class="welcome-actions">
           <button id="startLearningBtn" type="button" class="btn-duo-start">Bắt đầu học</button>
           <button id="continueLearningBtn" type="button" class="btn-duo-secondary">Vào thẳng mục học</button>
@@ -1962,22 +2087,29 @@
         <button type="button" class="module-card card-reflex" data-select-mode="reflex">
           <div class="module-illustration" data-card-cat aria-hidden="true"></div>
           <h3 class="module-title">Luyện nói phản xạ</h3>
-          <p class="module-desc">AI đưa câu/tình huống, chọn câu trả lời để biết Đúng/Sai &amp; cách phản xạ.</p>
+          <p class="module-desc">Ẩn nghĩa tiếng Việt ban đầu, chọn đáp án xong mới mở nghĩa.</p>
           <span class="module-cta">Luyện phản xạ</span>
         </button>
 
         <button type="button" class="module-card card-vocab" data-select-mode="vocab">
           <div class="module-illustration" data-card-cat aria-hidden="true"></div>
           <h3 class="module-title">Từ vựng chủ đề</h3>
-          <p class="module-desc">Học từ vựng &amp; ví dụ theo chủ đề, có sẵn dữ liệu dự phòng khi lỗi mạng.</p>
+          <p class="module-desc">Học từ vựng &amp; ví dụ theo chủ đề, có sẵn dữ liệu dự phòng.</p>
           <span class="module-cta">Học từ vựng</span>
         </button>
 
         <button type="button" class="module-card card-quiz" data-select-mode="fill_blank">
           <div class="module-illustration" data-card-cat aria-hidden="true"></div>
           <h3 class="module-title">Điền chỗ trống</h3>
-          <p class="module-desc">Không trùng câu lặp lại, ghép câu hoàn chỉnh &amp; nghe đọc sau khi chọn.</p>
+          <p class="module-desc">Không trùng câu lặp lại, ghép câu hoàn chỉnh &amp; nghe đọc.</p>
           <span class="module-cta">Làm bài tập</span>
+        </button>
+
+        <button type="button" class="module-card card-translate" data-select-mode="translate_vn_en">
+          <div class="module-illustration" data-card-cat aria-hidden="true"></div>
+          <h3 class="module-title">Dịch câu (VN → EN)</h3>
+          <p class="module-desc">Dịch câu tiếng Việt sang tiếng Anh, có gợi ý ô chữ &amp; bấm Enter.</p>
+          <span class="module-cta">Luyện dịch câu</span>
         </button>
       </div>
     </div>
@@ -2022,6 +2154,7 @@
           <button type="button" class="mode-tab" data-mode="reflex">Luyện nói phản xạ</button>
           <button type="button" class="mode-tab" data-mode="vocab">Từ vựng chủ đề</button>
           <button type="button" class="mode-tab" data-mode="fill_blank">Điền chỗ trống</button>
+          <button type="button" class="mode-tab" data-mode="translate_vn_en">Dịch câu</button>
         </div>
 
         <div class="controls">
@@ -2093,7 +2226,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "kkay_english_pwa_state_v17";
+    const STORAGE_KEY = "kkay_english_pwa_state_v18";
     const PREFETCH_TARGET = 4;
     const LAZY_CAT_3D_SRC = "/static/lazy-cat-3d.png";
 
@@ -2136,7 +2269,7 @@
     const statWrong = document.getElementById("statWrong");
     const statStreak = document.getElementById("statStreak");
 
-    /* Mèo lười nằm đọc sách với đuôi ve vẩy & miệng nhấp nháy như đang đọc */
+    /* Mèo lười nằm đọc sách: dùng trực tiếp ảnh 3D và chuyển động nhẹ trên chính ảnh, không thêm đuôi/miệng rời */
     function createLazyReadingCat(sizeClass = "size-header") {
       const wrap = document.createElement("span");
       wrap.className = `lazy-cat-widget ${sizeClass}`;
@@ -2181,25 +2314,7 @@
         img.remove();
       };
 
-      const tailSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      tailSvg.setAttribute("viewBox", "0 0 36 36");
-      tailSvg.setAttribute("class", "lazy-cat-tail");
-      tailSvg.innerHTML = `
-        <path d="M6 28 Q20 26 28 14 Q32 8 27 6 Q23 5 22 11 Q19 20 6 23 Z" fill="#fdba74" stroke="#9a3412" stroke-width="2" stroke-linejoin="round"/>
-      `;
-
-      const mouthSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      mouthSvg.setAttribute("viewBox", "0 0 20 14");
-      mouthSvg.setAttribute("class", "lazy-cat-mouth");
-      mouthSvg.innerHTML = `
-        <ellipse cx="10" cy="7" rx="5.2" ry="4" fill="#fb7185" stroke="#881337" stroke-width="1.6"/>
-        <path d="M6.5 6.5 Q10 10.5 13.5 6.5" fill="#be123c"/>
-      `;
-
       wrap.appendChild(base);
-      wrap.appendChild(img);
-      wrap.appendChild(tailSvg);
-      wrap.appendChild(mouthSvg);
       return wrap;
     }
 
@@ -2284,6 +2399,96 @@
         ]
       }
     ];
+
+    /* Ngân hàng bài Dịch câu (Việt -> Anh) theo chủ đề */
+    const TRANSLATE_BANK = {
+      "Giao tiếp hàng ngày": [
+        {
+          vn: "Giá xăng đã giảm.",
+          en: "Gas prices have gone down.",
+          accepted: ["gas prices have gone down", "gas prices went down", "gas prices dropped", "petrol prices have gone down", "petrol prices dropped"],
+          note: "Dùng 'Gas prices have gone down' hoặc 'Gas prices dropped' để nói giá xăng giảm tự nhiên."
+        },
+        {
+          vn: "Hôm nay trời mát mẻ thật.",
+          en: "The weather is really nice today.",
+          accepted: ["the weather is really nice today", "it is really nice today", "the weather is nice today", "today's weather is nice"],
+          note: "Cấu trúc 'The weather is really nice today' dùng để khen thời tiết dễ chịu."
+        },
+        {
+          vn: "Cuối tuần này bạn rảnh không?",
+          en: "Are you free this weekend?",
+          accepted: ["are you free this weekend", "do you have free time this weekend", "are you free on the weekend"],
+          note: "Hỏi ai đó có rảnh không dùng 'Are you free + thời gian?'."
+        },
+        {
+          vn: "Mình đang trên đường đến đó.",
+          en: "I am on my way there.",
+          accepted: ["i am on my way there", "i'm on my way there", "i am on my way", "i'm on my way"],
+          note: "Cụm 'on my way' nghĩa là đang trên đường đi tới."
+        }
+      ],
+      "Công việc & Văn phòng": [
+        {
+          vn: "Chúng ta cần nộp báo cáo trước 5 giờ chiều.",
+          en: "We need to submit the report by 5 PM.",
+          accepted: ["we need to submit the report by 5 pm", "we need to send the report by 5 pm", "we have to submit the report by 5 pm"],
+          note: "'By + mốc giờ' nghĩa là trước hoặc chậm nhất vào lúc đó."
+        },
+        {
+          vn: "Bạn có thể dời cuộc họp sang ngày mai không?",
+          en: "Can you move the meeting to tomorrow?",
+          accepted: ["can you move the meeting to tomorrow", "could you move the meeting to tomorrow", "can we move the meeting to tomorrow"],
+          note: "Dời lịch sang thời điểm khác dùng 'move + cuộc họp + to + ngày/giờ'."
+        },
+        {
+          vn: "Tôi đã gửi email cho khách hàng rồi.",
+          en: "I have already sent the email to the client.",
+          accepted: ["i have already sent the email to the client", "i already sent the email to the client", "i've already sent the email to the client"],
+          note: "Quá khứ phân từ của 'send' là 'sent'."
+        }
+      ],
+      "Ẩm thực & Đặt món": [
+        {
+          vn: "Cho mình một tô phở bò ít hành nhé.",
+          en: "I would like a bowl of beef noodle soup with less green onion.",
+          accepted: ["i would like a bowl of beef noodle soup with less green onion", "i'd like a bowl of beef pho with less green onion", "a bowl of beef noodle soup with less onion please"],
+          note: "Gọi món lịch sự dùng 'I would like / I'd like + món ăn'."
+        },
+        {
+          vn: "Món này hơi cay một chút.",
+          en: "This dish is a bit spicy.",
+          accepted: ["this dish is a bit spicy", "it is a bit spicy", "this is a bit spicy", "this food is a bit spicy"],
+          note: "'A bit spicy' nghĩa là hơi cay một chút."
+        },
+        {
+          vn: "Cho mình xin hóa đơn thanh toán nhé.",
+          en: "Could I have the bill, please?",
+          accepted: ["could i have the bill please", "can i have the bill please", "the bill please"],
+          note: "Trong nhà hàng/quán ăn dùng 'have the bill' hoặc 'have the check'."
+        }
+      ],
+      "Du lịch & Hỏi đường": [
+        {
+          vn: "Đi thẳng rồi rẽ trái ở ngã tư.",
+          en: "Go straight and turn left at the intersection.",
+          accepted: ["go straight and turn left at the intersection", "go straight and turn left at the crossroads", "go straight then turn left at the intersection"],
+          note: "'Go straight' là đi thẳng, 'turn left' là rẽ trái."
+        },
+        {
+          vn: "Đi bộ tới đó mất bao lâu?",
+          en: "How long does it take to get there on foot?",
+          accepted: ["how long does it take to get there on foot", "how long does it take to walk there", "how long to get there on foot"],
+          note: "'On foot' nghĩa là đi bộ."
+        },
+        {
+          vn: "Nhà ga ở gần đây không?",
+          en: "Is the train station near here?",
+          accepted: ["is the train station near here", "is the station near here", "is there a train station near here"],
+          note: "Hỏi địa điểm ở gần dùng 'near here'."
+        }
+      ]
+    };
 
     /* Bộ từ vựng dự phòng theo chủ đề */
     const VOCAB_BANK = {
@@ -2481,7 +2686,8 @@
       chat: [],
       reflex: [],
       vocab: [],
-      fill_blank: []
+      fill_blank: [],
+      translate_vn_en: []
     };
     let stats = {
       correct: 0,
@@ -2507,6 +2713,13 @@
     };
     let isPrefetchingQuiz = false;
 
+    let translateSession = {
+      items: [],
+      index: -1,
+      usedKeys: [],
+      hintEnabled: true
+    };
+
     let reflexStartTime = null;
     let reflexIntervalId = null;
 
@@ -2525,7 +2738,7 @@
       reflex: {
         bodyClass: "mode-reflex",
         title: "Luyện nói phản xạ",
-        hint: "AI đưa câu/tình huống — chọn câu trả lời để biết Đúng/Sai & cách phản xạ",
+        hint: "Ẩn nghĩa tiếng Việt ban đầu — chọn đáp án xong mới hiện nghĩa",
         placeholder: "Hoặc tự gõ/nói câu trả lời phản xạ của bạn...",
         welcome: "Bấm 'Câu hỏi mới' để AI đưa ra một câu/tình huống, sau đó chọn câu trả lời để xem Đúng/Sai và học cách phản xạ nhé!"
       },
@@ -2542,6 +2755,13 @@
         hint: "Không trùng câu · Ghép câu hoàn chỉnh & nghe đọc sau khi chọn",
         placeholder: "Gõ đáp án...",
         welcome: "Đang chuẩn bị câu hỏi đầu tiên..."
+      },
+      translate_vn_en: {
+        bodyClass: "mode-translate_vn_en",
+        title: "Dịch câu (VN → EN)",
+        hint: "Dịch câu tiếng Việt sang tiếng Anh · Có gợi ý ô chữ & bấm Enter để kiểm tra",
+        placeholder: "Gõ câu tiếng Anh...",
+        welcome: "Đang chuẩn bị câu dịch đầu tiên..."
       }
     };
 
@@ -2551,6 +2771,15 @@
         .replace(/\([^)]*\)/g, " ")
         .replace(/_{2,}/g, "___")
         .replace(/[^a-z0-9_]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function normalizeEnglishAnswer(text) {
+      return String(text || "")
+        .toLowerCase()
+        .replace(/[’']/g, "'")
+        .replace(/[^a-z0-9'\s]+/g, " ")
         .replace(/\s+/g, " ")
         .trim();
     }
@@ -2916,6 +3145,292 @@
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
+    /* Logic bài học mới: Dịch câu (Việt -> Anh) */
+    function pullNextTranslateItem(topicStr) {
+      const topicList = TRANSLATE_BANK[topicStr] || [];
+      const allList = Object.values(TRANSLATE_BANK).flat();
+
+      let unseen = topicList.filter((it) => !translateSession.usedKeys.includes(it.vn.toLowerCase()));
+      if (unseen.length === 0) {
+        unseen = allList.filter((it) => !translateSession.usedKeys.includes(it.vn.toLowerCase()));
+      }
+      if (unseen.length === 0) {
+        translateSession.usedKeys = [];
+        unseen = topicList.length > 0 ? topicList : allList;
+      }
+
+      const chosen = unseen[Math.floor(Math.random() * unseen.length)] || allList[0];
+      if (!translateSession.usedKeys.includes(chosen.vn.toLowerCase())) {
+        translateSession.usedKeys.push(chosen.vn.toLowerCase());
+      }
+
+      return {
+        vn: chosen.vn,
+        en: chosen.en,
+        accepted: chosen.accepted || [chosen.en.toLowerCase()],
+        note: chosen.note || "",
+        userAnswer: "",
+        verdict: null
+      };
+    }
+
+    function goNextTranslateItem() {
+      stopSpeaking();
+      if (translateSession.index >= 0 && translateSession.index < translateSession.items.length - 1) {
+        translateSession.index += 1;
+        saveState();
+        renderTranslateCard();
+        return;
+      }
+
+      const topic = (topicInput.value || "Giao tiếp hàng ngày").trim();
+      const item = pullNextTranslateItem(topic);
+      translateSession.items.push(item);
+      translateSession.index = translateSession.items.length - 1;
+      saveState();
+      renderTranslateCard();
+    }
+
+    function goPrevTranslateItem() {
+      if (translateSession.index > 0) {
+        stopSpeaking();
+        translateSession.index -= 1;
+        saveState();
+        renderTranslateCard();
+      }
+    }
+
+    function buildLetterHintElement(targetSentence) {
+      const box = document.createElement("div");
+      box.className = "letter-hint-box";
+
+      const words = String(targetSentence || "")
+        .replace(/[.!?]+$/g, "")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+
+      words.forEach((word, wIdx) => {
+        const group = document.createElement("span");
+        group.className = "word-slot-group";
+        const chars = word.split("");
+        chars.forEach((ch, cIdx) => {
+          const tile = document.createElement("span");
+          tile.className = "letter-tile";
+          if (/[a-zA-Z]/.test(ch)) {
+            tile.textContent = cIdx === 0 ? ch.toUpperCase() : `${chars.length}`;
+            if (cIdx > 0) tile.textContent = "";
+          } else {
+            tile.textContent = ch;
+          }
+          group.appendChild(tile);
+        });
+        box.appendChild(group);
+        if (wIdx < words.length - 1) {
+          const spaceDot = document.createElement("span");
+          spaceDot.style.color = "#94a3b8";
+          spaceDot.style.fontWeight = "800";
+          spaceDot.textContent = "·";
+          box.appendChild(spaceDot);
+        }
+      });
+
+      return box;
+    }
+
+    function checkTranslateAnswer(item, rawInput) {
+      const cleanUser = normalizeEnglishAnswer(rawInput);
+      const acceptedList = (item.accepted || [item.en]).map((x) => normalizeEnglishAnswer(x));
+      const targetNorm = normalizeEnglishAnswer(item.en);
+
+      if (!cleanUser) return false;
+      if (cleanUser === targetNorm || acceptedList.includes(cleanUser)) return true;
+
+      const userTokens = cleanUser.split(" ").filter((t) => t.length > 1);
+      const targetTokens = targetNorm.split(" ").filter((t) => t.length > 1);
+      if (targetTokens.length >= 2) {
+        const matched = userTokens.filter((t) => targetTokens.includes(t)).length;
+        return matched / targetTokens.length >= 0.75;
+      }
+      return false;
+    }
+
+    function renderTranslateCard() {
+      chatBox.innerHTML = "";
+      if (translateSession.index < 0 || translateSession.index >= translateSession.items.length) {
+        goNextTranslateItem();
+        return;
+      }
+
+      const item = translateSession.items[translateSession.index];
+      const hasChecked = item.verdict === "correct" || item.verdict === "wrong";
+      const isRight = item.verdict === "correct";
+
+      const card = document.createElement("div");
+      card.className = "translate-card";
+      if (hasChecked) {
+        card.classList.add(isRight ? "answered-correct" : "answered-wrong");
+      }
+
+      const topBar = document.createElement("div");
+      topBar.className = "quiz-top-bar";
+
+      const badge = document.createElement("span");
+      badge.className = "quiz-badge";
+      badge.textContent = "Dịch sang tiếng Anh (VN → EN)";
+
+      const rightTop = document.createElement("div");
+      rightTop.style.display = "inline-flex";
+      rightTop.style.alignItems = "center";
+      rightTop.style.gap = "8px";
+
+      const hintBtn = document.createElement("button");
+      hintBtn.type = "button";
+      hintBtn.className = translateSession.hintEnabled ? "hint-toggle-btn active" : "hint-toggle-btn";
+      hintBtn.textContent = `Gợi ý ô chữ: ${translateSession.hintEnabled ? "Bật" : "Tắt"}`;
+      hintBtn.addEventListener("click", () => {
+        translateSession.hintEnabled = !translateSession.hintEnabled;
+        saveState();
+        renderTranslateCard();
+      });
+
+      const counter = document.createElement("span");
+      counter.className = "quiz-counter-tag";
+      counter.textContent = `Câu ${translateSession.index + 1}`;
+
+      rightTop.appendChild(hintBtn);
+      rightTop.appendChild(counter);
+      topBar.appendChild(badge);
+      topBar.appendChild(rightTop);
+      card.appendChild(topBar);
+
+      const promptBox = document.createElement("div");
+      promptBox.className = "translate-prompt-box";
+      promptBox.innerHTML = `
+        <div class="translate-prompt-label">Dịch sang tiếng Anh:</div>
+        <div class="translate-vn-sentence">${escapeHtml(item.vn)}</div>
+      `;
+      card.appendChild(promptBox);
+
+      if (translateSession.hintEnabled) {
+        const hintWrap = document.createElement("div");
+        hintWrap.className = "sub-card";
+        const hTitle = document.createElement("div");
+        hTitle.className = "sub-card-title";
+        hTitle.textContent = "Gợi ý ô chữ (chữ cái đầu từng từ)";
+        hintWrap.appendChild(hTitle);
+        hintWrap.appendChild(buildLetterHintElement(item.en));
+        card.appendChild(hintWrap);
+      }
+
+      const inputEl = document.createElement("input");
+      inputEl.type = "text";
+      inputEl.className = "translate-input-box";
+      inputEl.placeholder = "Gõ bản dịch tiếng Anh rồi nhấn Enter...";
+      inputEl.value = item.userAnswer || "";
+      inputEl.disabled = hasChecked;
+      card.appendChild(inputEl);
+
+      const submitRow = document.createElement("div");
+      submitRow.className = "translate-submit-row";
+
+      const checkBtn = document.createElement("button");
+      checkBtn.type = "button";
+      checkBtn.className = "btn-check-enter";
+      checkBtn.textContent = "Kiểm tra (Enter)";
+      checkBtn.disabled = hasChecked;
+
+      const speakAnsBtn = document.createElement("button");
+      speakAnsBtn.type = "button";
+      speakAnsBtn.className = "speak-btn";
+      speakAnsBtn.textContent = "Nghe đáp án";
+      speakAnsBtn.addEventListener("click", () => {
+        toggleSpeak({
+          text: item.en,
+          lang: voiceLangSelect.value || "en-US",
+          speechKey: `tr-ans-${translateSession.index}-${item.en}`,
+          buttonEl: speakAnsBtn,
+          defaultLabel: "Nghe đáp án"
+        });
+      });
+
+      const runCheck = () => {
+        if (hasChecked) return;
+        const val = inputEl.value.trim();
+        if (!val) return;
+        item.userAnswer = val;
+        const ok = checkTranslateAnswer(item, val);
+        item.verdict = ok ? "correct" : "wrong";
+        recordVerdict(ok ? "correct" : "wrong");
+        saveState();
+        renderTranslateCard();
+        toggleSpeak({
+          text: item.en,
+          lang: voiceLangSelect.value || "en-US",
+          speechKey: `tr-auto-${translateSession.index}-${item.en}`
+        });
+      };
+
+      checkBtn.addEventListener("click", runCheck);
+      inputEl.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          runCheck();
+        }
+      });
+
+      submitRow.appendChild(checkBtn);
+      submitRow.appendChild(speakAnsBtn);
+      card.appendChild(submitRow);
+
+      if (hasChecked) {
+        const banner = document.createElement("div");
+        banner.className = `verdict-banner visible ${isRight ? "correct" : "wrong"}`;
+        banner.textContent = isRight
+          ? `ĐÚNG — Bản dịch chuẩn: "${item.en}"`
+          : `SAI — Bạn gõ: "${item.userAnswer}". Đáp án chuẩn: "${item.en}"`;
+        card.appendChild(banner);
+
+        const expBox = document.createElement("div");
+        expBox.className = "explanation-box";
+        expBox.innerHTML = `
+          <div class="sub-card-title" style="margin-bottom:2px;">Đáp án chuẩn &amp; Ghi chú</div>
+          <div class="msg-body">Câu chuẩn: ${escapeHtml(item.en)}${item.note ? `\nGhi chú: ${escapeHtml(item.note)}` : ""}</div>
+        `;
+        card.appendChild(expBox);
+      }
+
+      const actionsRow = document.createElement("div");
+      actionsRow.className = "quiz-actions-row";
+
+      const arrowGroup = document.createElement("div");
+      arrowGroup.className = "nav-arrow-group";
+
+      const prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "arrow-nav-btn";
+      prevBtn.textContent = "←";
+      prevBtn.disabled = translateSession.index <= 0;
+      prevBtn.addEventListener("click", goPrevTranslateItem);
+
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "arrow-next-btn";
+      nextBtn.textContent = "Câu tiếp theo →";
+      nextBtn.addEventListener("click", goNextTranslateItem);
+
+      arrowGroup.appendChild(prevBtn);
+      arrowGroup.appendChild(nextBtn);
+      actionsRow.appendChild(arrowGroup);
+      card.appendChild(actionsRow);
+
+      chatBox.appendChild(card);
+      if (!hasChecked) {
+        setTimeout(() => inputEl.focus(), 40);
+      }
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
     function computeReflexEvaluation() {
       const totalQuestions = Math.max(1, reflexSession.promptCount);
       const errCount = reflexSession.translationErrors;
@@ -3130,18 +3645,19 @@
 
     function applyModeTheme() {
       const cfg = MODE_CONFIG[currentMode] || MODE_CONFIG.chat;
-      document.body.classList.remove("mode-chat", "mode-reflex", "mode-vocab", "mode-fill_blank");
+      document.body.classList.remove("mode-chat", "mode-reflex", "mode-vocab", "mode-fill_blank", "mode-translate_vn_en");
       document.body.classList.add(cfg.bodyClass);
       headerModeTitle.textContent = cfg.title;
       modeHint.textContent = cfg.hint;
 
+      const isStandaloneCardMode = currentMode === "fill_blank" || currentMode === "translate_vn_en";
       if (headerCatSlot) {
-        headerCatSlot.classList.toggle("hidden-in-quiz", currentMode === "fill_blank");
+        headerCatSlot.classList.toggle("hidden-in-quiz", isStandaloneCardMode);
       }
 
-      topicBar.classList.toggle("visible", currentMode === "vocab" || currentMode === "fill_blank");
+      topicBar.classList.toggle("visible", currentMode === "vocab" || currentMode === "fill_blank" || currentMode === "translate_vn_en");
       reflexBar.classList.toggle("visible", currentMode === "reflex");
-      composerBar.classList.toggle("hidden-for-quiz", currentMode === "fill_blank");
+      composerBar.classList.toggle("hidden-for-quiz", isStandaloneCardMode);
       msgInput.placeholder = cfg.placeholder;
       modeTabs.forEach((t) => {
         t.classList.toggle("active", t.dataset.mode === currentMode);
@@ -3166,6 +3682,12 @@
             index: quizSession.index,
             queue: quizSession.queue,
             usedKeys: quizSession.usedKeys
+          },
+          translateSession: {
+            items: translateSession.items,
+            index: translateSession.index,
+            usedKeys: translateSession.usedKeys,
+            hintEnabled: translateSession.hintEnabled
           }
         }));
       } catch (_) {}
@@ -3196,7 +3718,8 @@
             chat: Array.isArray(parsed.histories.chat) ? parsed.histories.chat : [],
             reflex: Array.isArray(parsed.histories.reflex) ? parsed.histories.reflex : [],
             vocab: Array.isArray(parsed.histories.vocab) ? parsed.histories.vocab : [],
-            fill_blank: Array.isArray(parsed.histories.fill_blank) ? parsed.histories.fill_blank : []
+            fill_blank: Array.isArray(parsed.histories.fill_blank) ? parsed.histories.fill_blank : [],
+            translate_vn_en: Array.isArray(parsed.histories.translate_vn_en) ? parsed.histories.translate_vn_en : []
           };
         }
         if (parsed.stats && typeof parsed.stats === "object") {
@@ -3224,6 +3747,14 @@
             queue: Array.isArray(parsed.quizSession.queue) ? parsed.quizSession.queue : [],
             usedKeys: Array.isArray(parsed.quizSession.usedKeys) ? parsed.quizSession.usedKeys : [],
             waitingNext: false
+          };
+        }
+        if (parsed.translateSession && typeof parsed.translateSession === "object") {
+          translateSession = {
+            items: Array.isArray(parsed.translateSession.items) ? parsed.translateSession.items : [],
+            index: typeof parsed.translateSession.index === "number" ? parsed.translateSession.index : -1,
+            usedKeys: Array.isArray(parsed.translateSession.usedKeys) ? parsed.translateSession.usedKeys : [],
+            hintEnabled: typeof parsed.translateSession.hintEnabled === "boolean" ? parsed.translateSession.hintEnabled : true
           };
         }
       } catch (_) {}
@@ -3861,6 +4392,16 @@
         return;
       }
 
+      if (currentMode === "translate_vn_en") {
+        if (translateSession.index < 0 || translateSession.items.length === 0) {
+          goNextTranslateItem();
+        } else {
+          renderTranslateCard();
+        }
+        saveState();
+        return;
+      }
+
       if (currentMode === "fill_blank") {
         if (quizSession.items.length === 0 && quizSession.queue.length > 0) {
           const firstItem = quizSession.queue.shift();
@@ -3996,7 +4537,7 @@
       } finally {
         sendBtn.disabled = false;
         generateBtn.disabled = false;
-        if (currentMode !== "fill_blank") {
+        if (currentMode !== "fill_blank" && currentMode !== "translate_vn_en") {
           msgInput.focus();
         }
       }
@@ -4139,6 +4680,8 @@
         topicInput.value = chip.dataset.topic;
         histories[currentMode] = [];
         quizSession = { items: [], index: -1, queue: [], usedKeys: quizSession.usedKeys || [], waitingNext: false };
+        translateSession.items = [];
+        translateSession.index = -1;
         saveState();
         renderModeWelcome();
       });
@@ -4148,6 +4691,13 @@
       stopSpeaking();
       const topic = (topicInput.value || "Giao tiếp hàng ngày").trim();
       histories[currentMode] = [];
+      if (currentMode === "translate_vn_en") {
+        translateSession.items = [];
+        translateSession.index = -1;
+        saveState();
+        goNextTranslateItem();
+        return;
+      }
       if (currentMode === "fill_blank") {
         quizSession = { items: [], index: -1, queue: [], usedKeys: quizSession.usedKeys || [], waitingNext: false };
         saveState();
@@ -4177,6 +4727,14 @@
       stopReflexTimer();
       reflexStartTime = null;
       histories[currentMode] = [];
+      if (currentMode === "translate_vn_en") {
+        translateSession = {
+          items: [],
+          index: -1,
+          usedKeys: [],
+          hintEnabled: translateSession.hintEnabled
+        };
+      }
       if (currentMode === "fill_blank") {
         quizSession = { items: [], index: -1, queue: [], usedKeys: [], waitingNext: false };
       }
@@ -4222,6 +4780,15 @@
         }
         const bestTranscript = altList[0] || "";
         if (!bestTranscript) return;
+
+        if (currentMode === "translate_vn_en") {
+          const activeInput = chatBox.querySelector(".translate-input-box:not(:disabled)");
+          if (activeInput) {
+            activeInput.value = bestTranscript;
+            activeInput.focus();
+          }
+          return;
+        }
 
         msgInput.value = bestTranscript;
         sendMessage(bestTranscript, {
