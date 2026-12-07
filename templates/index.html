@@ -155,14 +155,8 @@
     }
 
     @keyframes cardEnter {
-      0% {
-        opacity: 0;
-        transform: translateY(10px) scale(0.985);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(10px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes tapPop {
@@ -172,21 +166,13 @@
     }
 
     @keyframes catTailWag {
-      0%, 100% {
-        transform: rotate(-1.5deg) skewX(0deg) scale(1);
-      }
-      50% {
-        transform: rotate(2deg) skewX(-1.5deg) scale(1.015);
-      }
+      0%, 100% { transform: rotate(-1.5deg) skewX(0deg) scale(1); }
+      50% { transform: rotate(2deg) skewX(-1.5deg) scale(1.015); }
     }
 
     @keyframes lazyBreath {
-      0%, 100% {
-        transform: translateY(0) scale(1);
-      }
-      50% {
-        transform: translateY(-2px) scale(1.012);
-      }
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-2px) scale(1.012); }
     }
 
     .lazy-cat-widget {
@@ -268,20 +254,11 @@
     }
 
     @keyframes catFloat {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, 10px, 0) rotate(var(--rot, 0deg)) scale(0.92);
-      }
+      0% { opacity: 0; transform: translate3d(0, 10px, 0) rotate(var(--rot, 0deg)) scale(0.92); }
       18% { opacity: var(--max-op, 0.2); }
-      50% {
-        opacity: var(--max-op, 0.2);
-        transform: translate3d(var(--drift-x, 8px), var(--drift-y, -10px), 0) rotate(calc(var(--rot, 0deg) + 3deg)) scale(1);
-      }
+      50% { opacity: var(--max-op, 0.2); transform: translate3d(var(--drift-x, 8px), var(--drift-y, -10px), 0) rotate(calc(var(--rot, 0deg) + 3deg)) scale(1); }
       85% { opacity: var(--max-op, 0.2); }
-      100% {
-        opacity: 0;
-        transform: translate3d(0, 8px, 0) rotate(var(--rot, 0deg)) scale(0.94);
-      }
+      100% { opacity: 0; transform: translate3d(0, 8px, 0) rotate(var(--rot, 0deg)) scale(0.94); }
     }
 
     .kkay-logo {
@@ -1501,7 +1478,6 @@
   </style>
 </head>
 <body class="mode-chat">
-  <!-- MÀN 1: CHÀO MỪNG KIỂU DUOLINGO -->
   <section id="welcomeScreen" class="overlay-screen" aria-label="Màn hình chào mừng kkay">
     <div class="screen-topbar">
       <div class="kkay-logo" data-cat-slot="welcome">
@@ -1543,7 +1519,6 @@
     </div>
   </section>
 
-  <!-- MÀN 2: CHỌN MỤC HỌC SINH ĐỘNG -->
   <section id="modulePickerScreen" class="overlay-screen picker-screen hidden" aria-label="Chọn mục học">
     <div class="screen-topbar">
       <div class="kkay-logo" data-cat-slot="picker">
@@ -1599,10 +1574,8 @@
     </div>
   </section>
 
-  <!-- LỚP MÈO NGẪU NHIÊN TRÊN NỀN -->
   <div id="catLayer" class="cat-layer" aria-hidden="true"></div>
 
-  <!-- MÀN 3: KHÔNG GIAN HỌC CHÍNH -->
   <div class="app-shell">
     <div class="app-header">
       <div class="title-row">
@@ -1839,9 +1812,7 @@
           { en: "Sure, my name is Minh. Nice to meet you!", vi: "Tất nhiên, tên mình là Minh. Rất vui được gặp bạn!", isCorrect: true, reason: "Trả lời tự nhiên và đúng ý khi người khác nhờ nhắc lại tên." },
           { en: "I bought this shirt yesterday.", vi: "Hôm qua mình mua chiếc áo này.", isCorrect: false, reason: "Lạc ý — câu này nói về chuyện mua áo thay vì giới thiệu tên." },
           { en: "Yes, I went to Hanoi last week.", vi: "Ừ, tuần trước mình đi Hà Nội.", isCorrect: false, reason: "Sai ngữ cảnh — không trả lời câu hỏi nhờ nhắc lại tên." },
-          { en: "My name was eat rice.", vi: "Tên mình là ăn cơm.", isCorrect: false, reason: "Sai ngữ pháp và nghĩa — không dùng động từ ăn để nói tên." },
-          { en: "Of course, I'm Minh.", vi: "Được chứ, mình là Minh.", isCorrect: true, reason: "Ngắn gọn, lịch sự và đúng ngữ cảnh giới thiệu tên." },
-          { en: "It costs five dollars.", vi: "Nó có giá năm đô la.", isCorrect: false, reason: "Lạc ý — dùng để trả lời câu hỏi về giá tiền." }
+          { en: "Of course, I'm Minh.", vi: "Được chứ, mình là Minh.", isCorrect: true, reason: "Ngắn gọn, lịch sự và đúng ngữ cảnh giới thiệu tên." }
         ]
       },
       {
@@ -1850,11 +1821,9 @@
         bestReply: "I usually ride my motorbike to work.",
         options: [
           { en: "I usually ride my motorbike to work.", vi: "Mình thường đi xe máy đi làm.", isCorrect: true, reason: "Đúng thì hiện tại đơn cho thói quen và đúng phương tiện di chuyển." },
-          { en: "I am riding a book every day.", vi: "Mỗi ngày mình đang cưỡi một cuốn sách.", isCorrect: false, reason: "Sai ngữ nghĩa/cụm từ — không thể 'ride a book'." },
           { en: "Because I like coffee.", vi: "Vì mình thích cà phê.", isCorrect: false, reason: "Lạc ý — không trả lời cách thức/phương tiện di chuyển." },
           { en: "I often take the bus.", vi: "Mình hay đi xe buýt.", isCorrect: true, reason: "Câu trả lời phản xạ tự nhiên, đúng cách nói phương tiện đi lại." },
-          { en: "Tomorrow is Monday.", vi: "Ngày mai là thứ Hai.", isCorrect: false, reason: "Sai ngữ cảnh — không liên quan đến phương tiện đi làm." },
-          { en: "She is sleeping now.", vi: "Cô ấy đang ngủ bây giờ.", isCorrect: false, reason: "Lạc ý — không trả lời câu hỏi dành cho bạn." }
+          { en: "Tomorrow is Monday.", vi: "Ngày mai là thứ Hai.", isCorrect: false, reason: "Sai ngữ cảnh — không liên quan đến phương tiện đi làm." }
         ]
       },
       {
@@ -1865,9 +1834,7 @@
           { en: "Iced tea, please. Thank you!", vi: "Cho mình trà đá nhé. Cảm ơn bạn!", isCorrect: true, reason: "Lịch sự, tự nhiên và chọn đúng một trong hai món được mời." },
           { en: "I have two older brothers.", vi: "Mình có hai anh trai.", isCorrect: false, reason: "Lạc ý — không trả lời lời mời đồ uống." },
           { en: "I drink a glass of water, please.", vi: "Cho mình một ly nước lọc nhé.", isCorrect: true, reason: "Đúng ngữ cảnh và lịch sự khi chọn đồ uống." },
-          { en: "The meeting starts at 2 PM.", vi: "Cuộc họp bắt đầu lúc 2 giờ chiều.", isCorrect: false, reason: "Sai ngữ cảnh — nói về giờ họp thay vì đồ uống." },
-          { en: "I wear shoes every day.", vi: "Mỗi ngày mình đi giày.", isCorrect: false, reason: "Lạc ý — không liên quan tới đồ uống." },
-          { en: "Yesterday it rained heavily.", vi: "Hôm qua trời mưa to.", isCorrect: false, reason: "Sai thì và lạc ý." }
+          { en: "The meeting starts at 2 PM.", vi: "Cuộc họp bắt đầu lúc 2 giờ chiều.", isCorrect: false, reason: "Sai ngữ cảnh — nói về giờ họp thay vì đồ uống." }
         ]
       },
       {
@@ -1878,12 +1845,56 @@
           { en: "Yes, go straight and turn left at the corner.", vi: "Có, bạn đi thẳng rồi rẽ trái ở góc đường.", isCorrect: true, reason: "Trả lời thẳng câu hỏi có/không và chỉ đường rõ ràng." },
           { en: "I cooked noodles for dinner.", vi: "Mình nấu mì cho bữa tối.", isCorrect: false, reason: "Lạc ý — không liên quan đến hỏi đường." },
           { en: "Yes, there is one just two blocks away.", vi: "Có, có một chỗ cách đây khoảng hai dãy nhà.", isCorrect: true, reason: "Phản xạ đúng ngữ cảnh hỏi địa điểm gần đây." },
-          { en: "My phone battery is full.", vi: "Pin điện thoại mình đầy rồi.", isCorrect: false, reason: "Sai ngữ cảnh — không liên quan đến địa điểm." },
-          { en: "I study English at night.", vi: "Mình học tiếng Anh vào buổi tối.", isCorrect: false, reason: "Lạc ý — không chỉ đường." },
-          { en: "He is a doctor.", vi: "Anh ấy là bác sĩ.", isCorrect: false, reason: "Lạc ý — không trả lời câu hỏi địa điểm." }
+          { en: "My phone battery is full.", vi: "Pin điện thoại mình đầy rồi.", isCorrect: false, reason: "Sai ngữ cảnh — không liên quan đến địa điểm." }
+        ]
+      },
+      {
+        question: "What time do you usually finish work?",
+        viHint: "Bạn thường tan làm lúc mấy giờ?",
+        bestReply: "I usually finish work at 5:30 PM.",
+        options: [
+          { en: "I usually finish work at 5:30 PM.", vi: "Mình thường tan làm lúc 5 rưỡi chiều.", isCorrect: true, reason: "Trả lời đúng mốc thời gian tan làm." },
+          { en: "It is a blue pen.", vi: "Đó là một cây bút màu xanh.", isCorrect: false, reason: "Lạc ý — không trả lời câu hỏi về giờ giấc." },
+          { en: "Around 6 PM on weekdays.", vi: "Khoảng 6 giờ tối các ngày trong tuần.", isCorrect: true, reason: "Tự nhiên, ngắn gọn và đúng ngữ cảnh." },
+          { en: "I went to the market yesterday.", vi: "Hôm qua mình đi chợ.", isCorrect: false, reason: "Sai ngữ cảnh và thì." }
+        ]
+      },
+      {
+        question: "Can I pay by card or cash here?",
+        viHint: "Ở đây mình có thể thanh toán bằng thẻ hay tiền mặt?",
+        bestReply: "We accept both card and cash.",
+        options: [
+          { en: "We accept both card and cash.", vi: "Bên mình nhận cả thẻ và tiền mặt.", isCorrect: true, reason: "Trả lời rõ ràng hình thức thanh toán được chấp nhận." },
+          { en: "My favorite color is green.", vi: "Màu yêu thích của mình là màu xanh lá.", isCorrect: false, reason: "Lạc ý — không liên quan đến thanh toán." },
+          { en: "Cash is fine, thank you.", vi: "Tiền mặt cũng được, cảm ơn bạn.", isCorrect: true, reason: "Phản xạ tự nhiên khi chọn một hình thức thanh toán." },
+          { en: "She is my younger sister.", vi: "Cô ấy là em gái mình.", isCorrect: false, reason: "Sai ngữ cảnh." }
+        ]
+      },
+      {
+        question: "Are you free this Friday evening?",
+        viHint: "Tối thứ Sáu tuần này bạn có rảnh không?",
+        bestReply: "Yes, I'm free after 7 PM.",
+        options: [
+          { en: "Yes, I'm free after 7 PM.", vi: "Có, mình rảnh sau 7 giờ tối.", isCorrect: true, reason: "Trả lời thẳng tình trạng rảnh và kèm khung giờ cụ thể." },
+          { en: "I have three apples in my bag.", vi: "Trong túi mình có ba quả táo.", isCorrect: false, reason: "Lạc ý — không trả lời câu hỏi về lịch rảnh." },
+          { en: "Sorry, I already have plans.", vi: "Xin lỗi, mình có lịch hẹn mất rồi.", isCorrect: true, reason: "Từ chối lịch sự, tự nhiên khi bận." },
+          { en: "The train arrived at noon.", vi: "Tàu đến lúc giữa trưa.", isCorrect: false, reason: "Sai ngữ cảnh." }
+        ]
+      },
+      {
+        question: "How much does this bowl of noodles cost?",
+        viHint: "Tô mì này giá bao nhiêu tiền?",
+        bestReply: "It's 45,000 dong.",
+        options: [
+          { en: "It's 45,000 dong.", vi: "Giá 45.000 đồng.", isCorrect: true, reason: "Trả lời trực tiếp mức giá của món ăn." },
+          { en: "I live in a small apartment.", vi: "Mình sống ở một căn hộ nhỏ.", isCorrect: false, reason: "Lạc ý — không trả lời câu hỏi về giá." },
+          { en: "It costs five dollars.", vi: "Nó có giá năm đô la.", isCorrect: true, reason: "Đúng cấu trúc khi nói giá tiền." },
+          { en: "We met two years ago.", vi: "Chúng mình gặp nhau hai năm trước.", isCorrect: false, reason: "Sai ngữ cảnh." }
         ]
       }
     ];
+
+    let recentReflexQuestions = [];
 
     const TRANSLATE_BANK = {
       "Giao tiếp hàng ngày": [
@@ -2527,14 +2538,24 @@
 
     function pickFallbackReflexScenario() {
       const currentQ = reflexSession.currentScenario ? reflexSession.currentScenario.question : "";
-      const candidates = REFLEX_SCENARIOS.filter((s) => s.question !== currentQ);
-      const pool = candidates.length > 0 ? candidates : REFLEX_SCENARIOS;
-      return { ...pool[Math.floor(Math.random() * pool.length)] };
+      const candidates = REFLEX_SCENARIOS.filter(
+        (s) => s.question !== currentQ && !recentReflexQuestions.includes(s.question)
+      );
+      const pool = candidates.length > 0
+        ? candidates
+        : REFLEX_SCENARIOS.filter((s) => s.question !== currentQ);
+      const sourcePool = pool.length > 0 ? pool : REFLEX_SCENARIOS;
+      const chosen = { ...sourcePool[Math.floor(Math.random() * sourcePool.length)] };
+      recentReflexQuestions.push(chosen.question);
+      if (recentReflexQuestions.length > 5) recentReflexQuestions.shift();
+      return chosen;
     }
 
     async function generateReflexScenarioWithGemini() {
       const topic = (topicInput.value || "Giao tiếp hàng ngày").trim();
       const level = levelSelect.value || "beginner";
+      const avoidList = recentReflexQuestions.slice(-6).join(" | ");
+      const seedTag = `Lần sinh #${reflexSession.promptCount + 1}-${Date.now().toString().slice(-4)}`;
 
       try {
         const res = await fetch("/api/chat", {
@@ -2545,13 +2566,15 @@
             topic,
             level,
             history: [],
-            message: `Tạo 1 tình huống luyện nói phản xạ tiếng Anh ngắn gọn cho chủ đề "${topic}", trình độ "${level}". Trả về ĐÚNG 1 khối JSON (không dùng markdown code block) theo mẫu:
+            message: `[${seedTag}] Tạo MỘT tình huống hỏi đáp tiếng Anh hoàn toàn mới cho chủ đề "${topic}", cấp độ "${level}". Không lặp lại các câu: ${avoidList || "không có"}. Chỉ trả về 1 JSON hợp lệ duy nhất (không kèm markdown):
 {"question":"...","viHint":"...","bestReply":"...","options":[{"en":"...","vi":"...","isCorrect":true,"reason":"..."},{"en":"...","vi":"...","isCorrect":false,"reason":"..."},{"en":"...","vi":"...","isCorrect":false,"reason":"..."},{"en":"...","vi":"...","isCorrect":false,"reason":"..."}]}`
           })
         });
         if (!res.ok) return null;
         const data = await res.json();
         const raw = (data && data.reply) ? String(data.reply).trim() : "";
+        if (!raw || /^lỗi:/i.test(raw)) return null;
+
         const jsonMatch = raw.match(/\{[\s\S]*\}/);
         if (!jsonMatch) return null;
 
@@ -2563,6 +2586,9 @@
           Array.isArray(parsed.options) &&
           parsed.options.length >= 4
         ) {
+          const qClean = parsed.question.trim();
+          if (recentReflexQuestions.includes(qClean)) return null;
+
           const cleanOptions = parsed.options.slice(0, 6).map((op) => ({
             en: String(op.en || "").trim(),
             vi: String(op.vi || "").trim(),
@@ -2574,8 +2600,11 @@
             if (!cleanOptions.some((o) => o.isCorrect)) {
               cleanOptions[0].isCorrect = true;
             }
+            recentReflexQuestions.push(qClean);
+            if (recentReflexQuestions.length > 5) recentReflexQuestions.shift();
+
             return {
-              question: parsed.question.trim(),
+              question: qClean,
               viHint: String(parsed.viHint || "Nghe tình huống và chọn cách phản xạ tự nhiên.").trim(),
               bestReply: String(parsed.bestReply || cleanOptions.find((o) => o.isCorrect).en).trim(),
               options: cleanOptions
@@ -2651,7 +2680,9 @@
         });
         if (res.ok) {
           const data = await res.json();
-          if (data && data.reply) return String(data.reply).trim();
+          if (data && data.reply && !/^lỗi:/i.test(String(data.reply).trim())) {
+            return String(data.reply).trim();
+          }
         }
       } catch (_) {}
       return `Bạn vừa nói: "${spokenText}". Câu mục tiêu: "${targetText}". Hãy thử đọc to, rõ từng âm và giữ nhịp tự nhiên nhé.`;
@@ -2960,7 +2991,6 @@
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
-    /* Dịch câu (Việt -> Anh) + Sinh câu Gemini */
     function pullFallbackTranslateItem(topicStr) {
       const topicList = TRANSLATE_BANK[topicStr] || [];
       const allList = Object.values(TRANSLATE_BANK).flat();
@@ -2992,6 +3022,7 @@
 
     async function generateTranslateItemWithGemini(topicStr) {
       const level = levelSelect.value || "beginner";
+      const seedTag = `Lần sinh #${translateSession.items.length + 1}-${Date.now().toString().slice(-4)}`;
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
@@ -3001,13 +3032,14 @@
             topic: topicStr,
             level,
             history: [],
-            message: `Tạo 1 câu dịch từ tiếng Việt sang tiếng Anh cho chủ đề "${topicStr}", trình độ "${level}", không trùng các câu đã dùng: ${translateSession.usedKeys.slice(-8).join(" | ")}. Trả về ĐÚNG 1 khối JSON (không dùng markdown code block):
+            message: `[${seedTag}] Tạo 1 câu dịch từ tiếng Việt sang tiếng Anh cho chủ đề "${topicStr}", trình độ "${level}", không trùng các câu đã dùng: ${translateSession.usedKeys.slice(-8).join(" | ")}. Chỉ trả về 1 JSON hợp lệ duy nhất (không kèm markdown):
 {"vn":"...","en":"...","accepted":["..."],"note":"..."}`
           })
         });
         if (!res.ok) return null;
         const data = await res.json();
         const raw = (data && data.reply) ? String(data.reply).trim() : "";
+        if (!raw || /^lỗi:/i.test(raw)) return null;
         const match = raw.match(/\{[\s\S]*\}/);
         if (!match) return null;
         const parsed = JSON.parse(match[0]);
@@ -4379,7 +4411,7 @@
           body: JSON.stringify({
             mode: currentMode,
             topic,
-            message: cleanText,
+            message: cleanText || `Tạo nội dung mới cho chủ đề: ${topic}`,
             level: levelSelect.value,
             history: historyForApi
           })
